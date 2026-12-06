@@ -10,7 +10,7 @@ Ist Blender nicht installiert oder nicht im PATH, sag das und frag nach dem Pfad
 **Regeln:**
 - Keine echte Marke: kein Lidl-Name, kein Lidl-Logo, kein Logo-Farbkreis. Alle Schilder zeigen den fiktiven Namen „SPARFIX“.
 - 1 Einheit = 1 m, Z oben. Ursprung = vordere linke Außenecke des Gebäudes. Die Front mit dem Eingang liegt bei y = 0 und zeigt nach −Y.
-- Low-Poly: Boxen und Zylinder. Drahtgitter als dünne Stäbe (Ø 4 mm).
+- Low-Poly: Boxen und Zylinder (12 Segmente). Drahtgitter als Flächen mit Gitter-Alpha-Textur, nicht als Einzelstäbe. Regeln für flüssige Ansicht: Abschnitt 10a.
 - Gleiche Objekte als Linked Duplicates. Nur Principled-BSDF-Materialien. Meshes lieber über `bpy.data` als über viele `bpy.ops`.
 - Collections: ARCH, FACADE, ENTRANCE, FIREWORKS, PRODUCE, AISLES, COOLING, CHECKOUT, BACKROOM, CARTS, EXTERIOR, LIGHTS.
 - `loc` = Mittelpunkt (x, y, z), `dim` = Größe (x, y, z), in m. Bei Möbeln steht z = 0 für „auf dem Boden“.
@@ -26,20 +26,20 @@ Ist Blender nicht installiert oder nicht im PATH, sag das und frag nach dem Pfad
 - Lager und Nebenräume x 45–62,7. Wandstärke 0,3 m.
 
 ## 2. Grundriss
+Verbindliche Lage aller Möbel: `docs/regalplan.md` (Version 2). Kurzfassung:
 ```
- y=31 ┌──────────────────────────────────────────────┬──────────────┐
-      │ KÜHLREGALE an der Rückwand                    │              │
-      │ OBST/   ║ ║ ║ ║ ║ ║ ║ ║  Längsregale     TK   │  LAGER       │
-      │ GEMÜSE  ║ ║ ║ ║ ║ ║ ║ ║                  ┃ ┃  │              │
-      │ (Back)  ║ ║ ║ ║ ║ ║ ║ ║                  ┃ ┃  │              │
- y=11 │ ┌───────────────┐                             │              │
-      │ │ FEUERWERK     │          K1 K2 K3 K4 SB SB  │              │
-      │ └───────────────┘                             │              │
-      │ [Windfang]                                    │              │
- y=0  └──┬──────┬─────────── Glasfront ─────┬──────┬──┴──────────────┘
-       x=2 EING. x=8                      x=36 AUSG. x=40           x=63
+ y=30,7 ┌─────────────────────────────────────────────────┬─────────────┐
+        │ KÜHLWAND x 1–43,5 (Front y 29,6)                 │             │
+        │ Back ←──── hinterer Quergang y 26,95–29,6 ──→ Tür│             │
+        │ (Ro) ║01║02║03║04║05║06║07║08║  Pal.   ┃W┃ ┃O┃  │  LAGER      │
+        │ OBST ║  ║  ║  ║  ║  ║  ║  ║  ║  Wühl.  ┃ ┃ ┃ ┃  │  x 45–62,7  │
+        │      ║  ║  ║  ║  ║  ║  ║  ║  ║         TK-Gasse │             │
+        │  ↑   ←──── vorderer Quergang y 9–12 ─────→   ↓   │             │
+        │  │ Gang │ FEUERWERK x 9,5–21,5 │AKTION│ K1 K2 K3 K4 SB         │
+ y=0    └──┴─Windf.─┴──────────── Glasfront ───────┴Ausg.┴──┴─────────────┘
+         x=2      x=8                             x=37,4–38,6          x=63
 ```
-Rundlauf: Eingang → Feuerwerk → Obst/Gemüse mit Backstation links → Längsregale → Kühlregale hinten → hohe Tiefkühlschränke als Gasse zur Kasse → Kassen vorne → Ausgang.
+Rundlauf: Eingang → freier Eingangsgang (x 2–8,5), rechts davon Feuerwerk → Obst/Gemüse mit Backstation links → Gänge zwischen den Längsregalen → Kühlwand hinten → Tiefkühl-Gasse nach Süden → Warteraum → Kassen → Ausgang.
 
 ## 3. Hülle und Fassade
 | Name | loc | dim | Material |
@@ -75,22 +75,22 @@ Rundlauf: Eingang → Feuerwerk → Obst/Gemüse mit Backstation links → Läng
 | ENT_Mat | (5, 2, 0.012) | (6, 3.4, 0.01) | Mat_Dark |
 | ENT_Exit_Door_L / _R | (37.4 / 38.6, 0.1, 1.2) | (1.2, 0.04, 2.4) | Glass |
 
-## 5. Feuerwerk-Bereich (drinnen, direkt hinter dem Windfang, x 1–17, y 4–11)
-Feuerwerk steht drinnen in Regalen, auf Truhen und in Aufstellern.
+## 5. Feuerwerk-Bereich (drinnen, gleich rechts vom Eingangsgang, x 9,5–21,5, y 0,6–9,0)
+Feuerwerk steht drinnen in Regalen, auf Truhen und in Aufstellern. Der Eingangsgang x 2–8,5 bleibt frei, die Gänge des Bereichs öffnen sich zum Eingang (Westen) und zum Aktionsfeld (Osten).
 
 **Regalmodul FW_Shelf (2,0 × 0,9 × 1,6 m):**
 - 2 Seitenwangen (0.04, 0.9, 1.6) und Sockel (2.0, 0.9, 0.12) in Shelf_DarkMetal. Rückwand (2.0, 0.02, 1.5) in Shelf_WoodBack.
 - 3 Böden auf z 0.12 / 0.62 / 1.12, je (2.0, 0.85, 0.03).
-- Je Boden 3 schräge Drahtkörbe (0.64 × 0.8, vorne 0.10 und hinten 0.22 hoch) mit 2 Trennstäben. Je Korb ein Preisschild (0.10, 0.005, 0.06) an der Kante, Material PriceTag.
+- Je Boden 3 schräge Drahtkörbe (0.64 × 0.8, vorne 0.10 und hinten 0.22 hoch) mit 2 Trennstäben. Korbwände als Flächen mit Gitter-Alpha-Textur, nicht als Einzelstäbe (siehe Abschnitt 10a). Je Korb ein Preisschild (0.10, 0.005, 0.06) an der Kante, Material PriceTag.
 
 | Name | loc | Aufbau | Material |
 |---|---|---|---|
-| FW_Shelf_Row_A | (9, 10.5, 0), Rot. Z 180° | 6 Module einseitig, 12 m | s. o. |
-| FW_Shelf_Row_B | (10, 7.2, 0) | 4 Module doppelseitig, 8 m × 1,8 m | s. o. |
-| FW_Extinguisher_01/02 | (5.9, 7.2, 0.9) und (14.1, 7.2, 0.9) | Zylinder Ø 0.15 × 0.55 an den Stirnseiten | Extinguisher_Red |
-| FW_PromoChest_01..03 | x 10 / 12.5 / 15, y 4.8, z 0.425 | (2.2, 0.9, 0.85), oben 0.15 tiefe Mulde | Promo_Yellow, Front mit blauen Kreisen Promo_Blue |
-| FW_Display_01..04 | (1.6, 5.0) (1.6, 6.0) (16.4, 5.0) (16.4, 6.0), z 0.8 | (0.6, 0.4, 1.6) Karton-Aufsteller | 2× Display_Purple, 2× Promo_Yellow |
-| FW_Sign_Hanging | (10, 8.8, 3.4) | (3, 0.02, 0.6) an 2 Seilen, Text „SILVESTER“ | Brand_Orange |
+| FW_Shelf_Row_A | (15.5, 8.55, 0), Rot. Z 180° (Front nach −Y) | 6 Module einseitig, 12 m, x 9.5–21.5, y 8.1–9.0 | s. o. |
+| FW_Shelf_Row_B | (15.5, 4.8, 0) | 4 Module doppelseitig, 8 m × 1,8 m, x 11.5–19.5, y 3.9–5.7 | s. o. |
+| FW_Extinguisher_01/02 | (9.45, 8.55, 0.9) und (21.55, 8.55, 0.9) | Zylinder Ø 0.15 × 0.55 an den Stirnseiten von Reihe A | Extinguisher_Red |
+| FW_PromoChest_01..03 | x 12.8 / 15.5 / 18.2, y 1.05, z 0.425 (an der Glasfront) | (2.2, 0.9, 0.85), oben 0.15 tiefe Mulde | Promo_Yellow, Front mit blauen Kreisen Promo_Blue |
+| FW_Display_01..04 | (11.0, 4.4) (11.0, 5.2) (20.0, 4.4) (20.0, 5.2), z 0.8, an den Enden von Reihe B | (0.6, 0.4, 1.6) Karton-Aufsteller | 2× Display_Purple, 2× Promo_Yellow |
+| FW_Sign_Hanging | (15.5, 6.9, 3.4) | (3, 0.02, 0.6) an 2 Seilen, Text „SILVESTER“ | Brand_Orange |
 
 **Kartons (Linked Duplicates, zufällig ±5° gedreht):**
 - FW_Box_S (0.25, 0.25, 0.2), FW_Black mit Kante FW_Pink: 2–4 je Korb.
@@ -102,21 +102,25 @@ Feuerwerk steht drinnen in Regalen, auf Truhen und in Aufstellern.
 ## 6. Restlicher Verkaufsraum
 | Name | Anordnung | dim | Material |
 |---|---|---|---|
-| PRD_Produce_Shelf_01..04 | linke Wand, x 1.0, y 12–24 | je (1.2, 3.0, 1.4), schräge Auslage | Wood_Light (Holzoptik in der Obstabteilung) |
-| PRD_Produce_Table_01..04 | frei stehend, x 4–7, y 13–23 | je (1.6, 1.2, 0.9) | Wood_Light |
+| PRD_Produce_Shelf_01..05 | linke Wand, x 0.3–1.6, y 12–24 | je (1.3, 2.4, 1.4), schräge Auslage | Wood_Light (Holzoptik in der Obstabteilung) |
+| PRD_Produce_Table_01..03 | frei stehend, x 4.6–6.2, Mitte y 14 / 18 / 22 | je (1.6, 2.4, 0.9) | Wood_Light |
 | PRD_Bake_Rondell | (4.5, 25.5, 0) | Zylinder Ø 2.4 × 1.9 mit Fächern | Wood_Light + Glass (Brötchen-Rondell neben Obst) |
-| AIS_Gondola_01..08 | entlang Y, Mittellinie x = 11 + n·3.2 (11 … 33.4), y 13–26.75 | je (1.0, 13.75, 1.8), 11 Module à 1,25 (wie Einrichtungsdatei) | Shelf_DarkMetal + Shelf_WoodBack (Längsregale) |
-| AIS_Endcap_## | an jedem Gondel-Ende vorne und hinten | (1.8, 0.9, 1.6) | Banderolen Promo_Red / Promo_Yellow (Aktionsware an Kopfgondeln) |
+| AIS_Gondola_01..08 | entlang Y, Mittellinie x = 9.7 + n·3.6 (9.7 … 34.9), y 12.6–26.35 | je (1.0, 13.75, 1.8), 11 Module à 1,25 (wie Einrichtungsdatei) | Shelf_DarkMetal + Shelf_WoodBack (Längsregale) |
+| AIS_Endcap_## | an jedem Gondel-Ende: vorn y 12.0–12.6, hinten y 26.35–26.95 | (1.0, 0.6, 1.6) | Banderolen Promo_Red / Promo_Yellow (Aktionsware an Kopfgondeln) |
 | AIS_PriceRail_## | an allen Regalböden | Leiste 0.04 hoch | ESL (elektronische Preisschilder) |
 | PROD_Box_## | auf allen Böden | 0.2–0.5 m | Cardboard + 5 Akzentfarben |
-| COOL_Wall_## | Rückwand, y 29.6–30.6, x 1–44 | Module (2.5, 1.0, 2.2) mit Glastüren | Cooler_White + Glass |
-| COOL_Freezer_L / _R | Reihen bei x 38.5 und 42.5, y 12–26, Türen zueinander | Module (1.0, 2.5, 2.2) | Cooler_White + Glass |
-| CHK_Counter_K1..K4 | x 22 / 25 / 28 / 31, y 4.5 | je (1.0, 4.5, 0.9), Band (0.5, 2.5, 0.02) | Counter, Belt_Dark |
-| CHK_SelfCheckout_01/02 | x 34 / 35.5, y 5 | je (1.0, 0.7, 1.4) mit Bildschirm | Counter, Screen (Selfscanning) |
-| BCK_Door | (45.15, 27, 1.1) | Schwingtür (1.8, 0.05, 2.2) | Frame_DarkGrey |
+| COOL_Wall_01..17 | Rückwand, y 29.6–30.6, x 1.0–43.5 (Module 11–13 = Fleisch-Kühlmöbel) | Module (2.5, 1.0, 2.1) mit Glastüren | Cooler_White + Glass |
+| COOL_Freezer_W / _O | Reihe West x 39.8–40.75, Reihe Ost x 43.75–44.7, y 11.8–26.2, Türen zueinander, Gasse 3.0 m | je 18 Module (0.95, 0.8, 2.1) | Cooler_White + Glass |
+| CHK_Counter_K1..K4 | x 29 / 32 / 35 / 38, y 2.5–7.0 (Mitte y 4.75) | je (1.0, 4.5, 0.9), Band (0.5, 2.4, 0.02) am Nordende | Counter, Belt_Dark |
+| CHK_SelfCheckout_01..04 | x 41.5 / 43.0, y 3.5 / 5.5 | je (0.6, 0.6, 1.0) mit Bildschirm |
+| CHK_Rack_01..04 | Kassenregale je an der Ostseite des Kassengangs, y 5.6–6.85 | je (0.4, 1.25, 1.6) |
+| PROMO_Block_01/02 | Aktionsfeld, Mitte (25.25, 4.3) und (25.25, 7.3) | je (2.4, 1.6, 1.4) |
+| PROMO_Table_01..03 | (25.25, 1.6) lange Seite x; (39.3, 20.5) und (39.3, 23.5) lange Seite y | je (2.0, 1.0, 0.8) |
+| DRK_Pallet_01..06 | x 38.6–39.8, y 12.6–17.5, an der Rückseite der TK-Reihe West | je (1.2, 0.8, 0.144) | Counter, Screen (Selfscanning) |
+| BCK_Door | (45.15, 27.9, 1.1) | Schwingtür (1.8, 0.05, 2.2) | Frame_DarkGrey |
 | BCK_Rack_01..06 | im Lager | (6, 1.1, 3.5) | Shelf_DarkMetal |
 
-Gänge 2,2 m zwischen den Längsregalen, 3,0 m vor Kühlwand und Kassen. Echte Filialen haben „breitere Gänge“.
+Gänge 2,6 m zwischen den Längsregalen, vorderer Quergang 3,0 m, hinterer Quergang 2,65 m, Tiefkühl-Gasse 3,0 m. Echte Filialen haben „breitere Gänge“.
 
 ## 7. Außen und Einkaufswagen
 | Name | loc | dim / Anzahl | Material |
@@ -129,8 +133,8 @@ Gänge 2,2 m zwischen den Längsregalen, 3,0 m vor Kühlwand und Kassen. Echte F
 | EXT_Pylon_Sign | (80, -40, 3.5) | (1.2, 0.4, 7), Leuchtkasten „SPARFIX“ | Brand_Green, Emission |
 | CART_Shelter | (-5, -2.5, 1.2) | Dach (8, 2.5, 0.08) auf 4 Stützen, 2,4 m | Frame_DarkGrey, Dach Glass |
 | CART_Shopping | Vorlage, ausgeblendet | Gitterkorb (1.0, 0.55, 0.45) auf z 0.45–0.9, Griff z 1.0, Gestell, 4 Räder Ø 0.12 | Cart_Wire, Griff Cart_Handle |
-| CART_Row_01..24 | ab (-1.5, -2.5) Richtung −X, Abstand 0,30 m (ineinander) | 24 Duplikate | (Wagen stehen vor dem Eingang) |
-| CART_Inside_01..05 | locker im Feuerwerk-Bereich | 5 Duplikate | — |
+| CART_Row_01..24 | ab (-1.5, -2.5) Richtung −X, Abstand 0,187 m (ineinander geschoben) | 24 Duplikate | (Wagen stehen vor dem Eingang) |
+| CART_Inside_01..05 | locker in den Gängen des Feuerwerk-Bereichs (y 1.5–3.9 und 5.7–8.1) | 5 Duplikate | — |
 | EXT_Car_## | 40 auf zufälligen Plätzen | Box (4.4, 1.8, 1.0) + Kabine (2.2, 1.6, 0.5) | zufällige Farben |
 
 ## 8. Materialien (Principled BSDF, Name immer mit Präfix MAT_)
@@ -163,11 +167,11 @@ Gänge 2,2 m zwischen den Längsregalen, 3,0 m vor Kühlwand und Kassen. Echte F
 | Asphalt / Line_White / Concrete | #2B2B2B / #E0E0E0 / #9A9A9A | Asphalt Rough 0.3 |
 
 ## 9. Licht, Welt, Kameras
-- LIGHT_Spot_##: Spots nach unten im 3-m-Raster auf z 4.45 im Verkaufsraum, 4000–5000 K, 90°, ca. 60 W (LED-Spots).
+- Grundlicht über die LED-Lichtlinien der Einrichtungsdatei (9 Area-Lights über den Gangmitten). Zusätzlich höchstens 24 Spots nach unten im 6-m-Raster auf z 4.45 für Eingang, Feuerwerk, Kassen und Querläufe, 4000–5000 K, 90°, ca. 60 W, Schatten nur an den 8 Spots über dem Feuerwerk.
 - Über Obst und Backstation warmweiße Spots mit 3000 K. In Kühl- und TK-Modulen Emission der Stärke 3.
 - An jeder Laterne ein Spot mit 3000 K, ca. 800 W, 100°. In der Portal-Unterseite 4 Downlights mit 4000 K.
 - World: Nacht #05070D, Stärke 0.3. Optional leichter Nebel als Principled Volume mit Density 0.02.
-- Kameras: CAM_Top (orthografisch von oben), CAM_Front (20, -30, 1.7) mit Blick auf Front und Portal, CAM_Entrance_Inside (5, 3, 1.7) mit Blick in den Feuerwerk-Bereich, CAM_Aisle (20, 27, 1.7) mit Blick durch die Regale nach vorn.
+- Kameras: CAM_Top (orthografisch von oben), CAM_Front (20, -30, 1.7) mit Blick auf Front und Portal, CAM_Entrance_Inside (5, 4.5, 1.7) mit Blick nach +X in den Feuerwerk-Bereich, CAM_Aisle (18.7, 28, 1.7) mit Blick nach −Y durch den Gang zwischen Gondel 03 und 04.
 
 ## 10. Skript-Aufbau
 ```
@@ -179,8 +183,20 @@ save .blend; render 4 previews; apply scale; bpy.ops.export_scene.gltf(filepath=
 ```
 Schreibe die verwendete Blender-Version als Kommentar oben ins Skript.
 
+## 10a. Leistung (Ansicht soll beim Drehen nicht ruckeln)
+- **Echte Instanzen:** Jede Ware und jedes Möbelmodul nur einmal als Mesh. Duplikate als Linked Duplicates (Alt+D) **ohne eigene Modifier**. Alle Modifier (Fase, Subdivision, Displace, Array) auf der Vorlage anwenden (Apply), bevor sie vervielfältigt wird.
+- **Regal mit Waren als Collection-Instanz:** Ein voll belegtes Gondelmodul (Regal plus Waren) als Collection bauen und für gleiche Module per Collection-Instanz einsetzen. Große Mengen gleicher Ware (Wasser-Paletten, Dosenreihen, Kartonstapel) per Geometry Nodes „Instance on Points“ statt als einzelne Objekte.
+- **Einfache Geometrie:** Kartons 8 Ecken (Fase nur, wenn sie aus 1 m Abstand sichtbar ist), Flaschen und Dosen 12 Segmente, Gläser und Becher 12 Segmente, Gitter und Drahtkörbe als Flächen mit Alpha-Textur, Schrift auf Waren nur im Etikett-Bild (keine Text-Objekte auf Waren). Text-Objekte nur für große Schilder, danach in Mesh umwandeln.
+- **Budget:** ganze Szene unter 3 Mio. Dreiecke, eine Ware unter 300 Dreiecke, ein Möbelmodul unter 2.000.
+- **Materialien:** wenige gemeinsame Materialien, Etiketten in Texture-Atlanten (2048 × 2048 je Abteilung) statt einer Textur pro Ware. Glas im Viewport als einfache Transparenz (Eevee: Blend Mode „Alpha Blend“, keine Refraktion).
+- **Viewport:** Scene › Simplify an (Max Subdivision 0, Texture Limit 1024). Waren-Collections beim Bearbeiten ausblenden oder auf „Display As: Bounds“ stellen. Shading „Solid“ oder „Material Preview“ statt „Rendered“. Clip End der Viewport-Kamera 80 m.
+- **Lichter:** wenige große Area-Lights statt vieler Spots, Schatten nur wo nötig (siehe Abschnitt 9). Innenlicht der Kühlmöbel als Emission, nicht als Lampen.
+- **Prüfung:** Am Ende des Skripts die Dreiecke der Szene zählen und mit dem Budget ausgeben.
+
 ## 11. Abnahme
 - [ ] Skript läuft fehlerfrei. Nirgends Lidl-Name oder Logo, nur „SPARFIX“.
 - [ ] Außen: 63 × 31 m, Pultdach, 7-m-Portal, Glasfront mit dunklen Profilen, Alu-Paneele, Parkplatz, Wagenunterstand mit Wagen.
-- [ ] Innen: Feuerwerk gleich hinter dem Windfang in Regalen mit schrägen Körben, auf Truhen und in Aufstellern. Obst und Backstation links, Längsregale, Kühlwand hinten, TK-Gasse zu den Kassen.
+- [ ] Innen: freier Eingangsgang, rechts davon Feuerwerk in Regalen mit schrägen Körben, auf Truhen und in Aufstellern. Obst und Backstation links, Längsregale, Kühlwand hinten, TK-Gasse endet vor den Kassen.
+- [ ] Lage aller Möbel wie in `docs/regalplan.md`, keine Überschneidungen (Bounding-Boxen im Skript prüfen).
+- [ ] Szene unter 3 Mio. Dreiecken, Viewport dreht flüssig (Abschnitt 10a).
 - [ ] sparfix.blend, sparfix.glb und 4 Renders liegen vor.

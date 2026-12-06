@@ -9,16 +9,17 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Obst & Gemüse**:
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage bauen (Collection `PRODUCT_TEMPLATES`, ausgeblendet), aufstellen als **Linked Duplicates**. Sichtbares in Collection `PRODUCE_GOODS`.
-- Loses Obst und Gemüse als Low-Poly-Formen (8–16 Segmente) mit leichter Zufallsverformung (Displace, Stärke 3 %), damit nicht alle Stücke gleich aussehen. Zufallsdrehung in allen Achsen.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
+- Loses Obst und Gemüse als Low-Poly-Formen (8–12 Segmente) mit leichter Zufallsverformung (Displace, Stärke 3 %), damit nicht alle Stücke gleich aussehen. Zufallsdrehung in allen Achsen.
 - Füllung der Kisten: Stücke als Haufen, der zur Mitte 20 % höher ist als der Kistenrand. Für Performance nur die oberste Lage als Einzelstücke, darunter eine flache Füllfläche in der Warenfarbe.
-- Etiketten auf Beuteln und Schalen als im Skript erzeugtes Bild (256 × 128 px): Farbflächen und Text als Text-Objekt, kein Text unter 1 cm.
+- Etiketten auf Beuteln und Schalen als im Skript erzeugtes Bild (256 × 128 px): Farbflächen und Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Fast alle Maße und Farben sind **Schätzungen** nach Fotos. Gesichert sind nur die Verkaufseinheiten (z. B. Kartoffeln im 2,5-kg-Netz, Zwiebeln im 1-kg-Beutel, Erdbeeren in der 500-g-Schale) und die Art der Verpackung. Die Belegung ist eine Annahme.
 
 ---
 
 ## 1. Lage im Laden
-- 5 Stufenregale an der linken Wand (x 0,3–1,6, y 12,0–24,0, Front nach +X), 3 Obst-Inseln (Mitte x = 5,5, y = 14 / 18 / 22), 1 Saison-Palette bei (8,5, 12,5).
+- 5 Stufenregale an der linken Wand (x 0,3–1,6, y 12,0–24,0, Front nach +X), 3 Obst-Inseln (x 4,6–6,2, Mitte y = 14 / 18 / 22), 1 Saison-Palette bei (7,4, 10,8) am Ende des Eingangsgangs.
 - Jedes Stufenregal hat 3 Stufen (unten, Mitte, oben) mit je 4 grünen Kisten (60 × 40 × 18). Jede Insel hat 4 Fächer pro Seite.
 
 ## 2. Möbel (nur bauen, falls noch nicht vorhanden)
@@ -103,7 +104,7 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Obst & Gemüse**:
 - Insel y = 18: NUSSTRUPP Walnüsse, Zuckermais, Radieschen
 - Insel y = 22: Saisonware: Clementinen in Kisten (wie Orangen, Ø 6, #F28C1E), Granatäpfel
 
-**Saison-Palette (8,5, 12,5):** Clementinen in 2-kg-Pappsteigen 40 × 30 × 12 mit orangem Aufdruck „Clementinen“ in weißer Schrift. Im Dezember typisch, *Annahme*.
+**Saison-Palette (7,4, 10,8):** Clementinen in 2-kg-Pappsteigen 40 × 30 × 12 mit orangem Aufdruck „Clementinen“ in weißer Schrift. Im Dezember typisch, *Annahme*.
 
 Preisschilder: je Kiste ein weißes Schild 20 × 10 an der schwarzen Leiste über dem Regal, Ziffern schwarz. Angebote rot #E30613.
 Füllgrad: 80–95 % je Kiste, zufällig.

@@ -2,24 +2,25 @@
 
 Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Frühstück & Backzutaten** (Kaffee, Tee, Kakao, Kaffeesahne, Müsli, Cerealien, Haferflocken, Konfitüre, Nuss-Nougat-Creme, Honig, Backzutaten, Backmischungen):
 1. Gibt es `build_sparfix.py` schon, ergänze eine Funktion `build_breakfast()` und rufe sie nach den Möbeln auf. Gibt es das Skript nicht, schreibe `build_breakfast.py`, das die Gondeln aus Abschnitt 2 und alle Waren in eine leere Szene baut.
-2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbilder `renders/fruehstueck_a.png` (Kamera (19.0, 16, 1.5), Blick nach −X auf Gondel 03 O) und `renders/fruehstueck_b.png` (Kamera (22.2, 16, 1.5), Blick nach −X auf Gondel 04 O).
+2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbilder `renders/fruehstueck_a.png` (Kamera (18.7, 16, 1.5), Blick nach −X auf Gondel 03 O) und `renders/fruehstueck_b.png` (Kamera (22.3, 16, 1.5), Blick nach −X auf Gondel 04 O).
 3. Abnahme in Abschnitt 7 prüfen.
 
 **Regeln:**
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage (Collection `PRODUCT_TEMPLATES`, ausgeblendet), aufstellen als **Linked Duplicates**. Sichtbares in Collection `BREAKFAST`.
-- Kartons als Box mit 2 mm Fase. Vakuum-Kaffeepacks als Box mit 4 mm Fase und leicht unebener Oberfläche (Displace-Stärke 1 mm). Beutel als Kissenform (Box mit Subdivision 2, an den Siegelnähten flach gedrückt). Gläser als Rotationskörper aus einem Profil (Lathe), 24 Segmente, Material Glas (Transmission 1, Roughness 0,05) mit Inhalt als innerem Körper 2 mm kleiner.
-- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Text als Text-Objekt, kein Text unter 1 cm.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
+- Kartons als Box mit 2 mm Fase. Vakuum-Kaffeepacks als Box mit 4 mm Fase und leicht unebener Oberfläche (Displace-Stärke 1 mm). Beutel als Kissenform (Box mit Subdivision 2, an den Siegelnähten flach gedrückt). Gläser als Rotationskörper aus einem Profil (Lathe), 12 Segmente, Material Glas (Transmission 1, Roughness 0,05) mit Inhalt als innerem Körper 2 mm kleiner.
+- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Gesichert sind Produkte, Füllmengen und Verpackungsart nach Fotos, dazu die Grundfarben. Alle Maße, Farbwerte und die Belegung sind **Schätzungen**.
 
 ---
 
 ## 1. Lage im Laden
-- **Gondel 03, Ostseite** (Front bei x = 17,9, zeigt nach +X), y 13,0–26,75: Kaffee, Tee, Kakao, Kaffeesahne und Kondensmilch.
-- **Gondel 04, Ostseite** (Front bei x = 21,1, zeigt nach +X), y 13,0–26,75: Müsli, Cerealien, Haferflocken, Aufstriche, Honig, Backzutaten, Backmischungen.
-- Böden z = 0,12 / 0,45 / 0,80 / 1,15 / 1,50. Je 11 Module à 125 cm, Modul 1 bei y 13,0.
+- **Gondel 03, Ostseite** (Front bei x = 17,4, zeigt nach +X), y 12,6–26,35: Kaffee, Tee, Kakao, Kaffeesahne und Kondensmilch.
+- **Gondel 04, Ostseite** (Front bei x = 21,0, zeigt nach +X), y 12,6–26,35: Müsli, Cerealien, Haferflocken, Aufstriche, Honig, Backzutaten, Backmischungen.
+- Böden z = 0,12 / 0,45 / 0,80 / 1,15 / 1,50. Je 11 Module à 125 cm, Modul 1 bei y 12,6.
 - Zucker und Mehl stehen bei den Grundnahrungsmitteln (Gondel 02 O), nicht hier.
 
 ## 2. Möbel

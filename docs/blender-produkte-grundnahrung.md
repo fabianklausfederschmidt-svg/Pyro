@@ -2,24 +2,25 @@
 
 Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Grundnahrungsmittel** (Nudeln, Reis, Mehl, Öl, Saucen, Gewürze, Suppen, Fixprodukte):
 1. Gibt es `build_sparfix.py` schon, ergänze eine Funktion `build_staples()` und rufe sie nach den Möbeln auf. Gibt es das Skript nicht, schreibe `build_staples.py`, das die Gondeln aus Abschnitt 2 und alle Waren in eine leere Szene baut.
-2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbilder `renders/grundnahrung_a.png` (Kamera (15.8, 16, 1.5), Blick nach −X auf Gondel 02 O) und `renders/grundnahrung_b.png` (gleiche Stelle, Blick nach +X auf Gondel 03 W).
+2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbilder `renders/grundnahrung_a.png` (Kamera (15.1, 16, 1.5), Blick nach −X auf Gondel 02 O) und `renders/grundnahrung_b.png` (gleiche Stelle, Blick nach +X auf Gondel 03 W).
 3. Abnahme in Abschnitt 7 prüfen.
 
 **Regeln:**
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage (Collection `PRODUCT_TEMPLATES`, ausgeblendet), aufstellen als **Linked Duplicates**. Sichtbares in Collection `STAPLES`.
-- Kartons als Box mit 2 mm Fase. Beutel als Kissenform (Box mit Subdivision 2, an den Siegelnähten flach gedrückt). Flaschen als Rotationskörper aus einem Profil (Lathe), 24 Segmente.
-- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Text als Text-Objekt, kein Text unter 1 cm.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
+- Kartons als Box mit 2 mm Fase. Beutel als Kissenform (Box mit Subdivision 2, an den Siegelnähten flach gedrückt). Flaschen als Rotationskörper aus einem Profil (Lathe), 12 Segmente.
+- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Gesichert sind Produkte, Füllmengen und Verpackungsart nach Fotos. Alle Maße, Farbwerte und die Belegung sind **Schätzungen**.
 
 ---
 
 ## 1. Lage im Laden
-- **Gondel 02, Ostseite** (Front bei x = 14,7, zeigt nach +X), y 13,0–26,75: Nudeln, Reis, Mehl, Zucker.
-- **Gondel 03, Westseite** (Front bei x = 16,9, zeigt nach −X), y 13,0–26,75: Öl, Essig, Saucen, Ketchup, Mayonnaise, Gewürze.
-- **Gondel 04, Westseite**, y 18,0–26,75 (hinter den Fertiggerichten): Suppen, Brühen, Fixprodukte.
+- **Gondel 02, Ostseite** (Front bei x = 13,8, zeigt nach +X), y 12,6–26,35: Nudeln, Reis, Mehl, Zucker.
+- **Gondel 03, Westseite** (Front bei x = 16,4, zeigt nach −X), y 12,6–26,35: Öl, Essig, Saucen, Ketchup, Mayonnaise, Gewürze.
+- **Gondel 04, Westseite**, y 17,6–26,35 (hinter den Fertiggerichten): Suppen, Brühen, Fixprodukte.
 - Böden z = 0,12 / 0,45 / 0,80 / 1,15 / 1,50.
 
 ## 2. Möbel
@@ -68,7 +69,7 @@ Hausmarke **KANJA** (Saucen, Ketchup, Gewürze; Vorbild ist die Lidl-Marke für 
 | **KANJA Gewürze** (Paprika, Pfeffer, Zimt, Curry, Oregano) | Gewürzstreuer | Kunststoff-Streuer Ø 5 × 10, Klappdeckel | Deckel rot, Etikett weiß mit Kanja-Feld, Inhalt sichtbar: Paprika #C8361E, Pfeffer #3A3A3A, Zimt #8A5A2A, Curry #E8B23A, Oregano #5A6B2A |
 | **KANJA Pfeffermühle**, 35 g | Gewürzmühle | Glas Ø 5 × 11 mit Mahlkopf schwarz | Inhalt schwarz-grau |
 
-## 5. Suppen, Brühen, Fix (Gondel 04 W, y 18–26,75)
+## 5. Suppen, Brühen, Fix (Gondel 04 W, y 17,6–26,35)
 
 | Name im Spiel | Vorbild-Typ | Form / Maß (cm) | Design |
 |---|---|---|---|
@@ -86,7 +87,7 @@ Hausmarke **KANJA** (Saucen, Ketchup, Gewürze; Vorbild ist die Lidl-Marke für 
 
 ## 6. Belegung
 
-**Gondel 02 O** (11 Module, Modul 1 bei y 13,0):
+**Gondel 02 O** (11 Module, Modul 1 bei y 12,6):
 
 | Boden (z) | Modul 1–3 | Modul 4–6 | Modul 7–9 | Modul 10–11 |
 |---|---|---|---|---|
@@ -106,7 +107,7 @@ Hausmarke **KANJA** (Saucen, Ketchup, Gewürze; Vorbild ist die Lidl-Marke für 
 | 0,45 | VITA D'ORO Rapsöl | KANJA Mayonnaise (Tray) | COMBELLO Pasta-Sauce (Tray) | Senf (Tray) |
 | 0,12 | Öl im Umkarton (6 Flaschen, 25 × 17 × 29) | Ketchup im Umkarton | Umkartons | Umkartons |
 
-**Gondel 04 W, y 18–26,75 (7 Module):**
+**Gondel 04 W, y 17,6–26,35 (7 Module):**
 
 | Boden (z) | Modul 1–3 | Modul 4–5 | Modul 6–7 |
 |---|---|---|---|

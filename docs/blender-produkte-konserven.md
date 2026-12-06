@@ -2,16 +2,17 @@
 
 Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Konserven** (Gemüse, Obst, Sauerkonserven, Hülsenfrüchte, Fisch, Wurst):
 1. Gibt es `build_sparfix.py` schon, ergänze eine Funktion `build_canned_goods()` und rufe sie nach den Möbeln auf. Gibt es das Skript nicht, schreibe `build_canned_goods.py`, das die Gondel aus Abschnitt 2 und alle Waren in eine leere Szene baut.
-2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbild `renders/konserven.png` (Kamera (12.7, 16, 1.5), Blick nach −X auf Gondel 02 W, und ein zweites (12.7, 22, 1.5) nach +X auf Gondel 01 O).
+2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbild `renders/konserven.png` (Kamera (11.5, 16, 1.5), Blick nach +X auf Gondel 02 W, und ein zweites (11.5, 22, 1.5) nach −X auf Gondel 01 O).
 3. Abnahme in Abschnitt 6 prüfen.
 
 **Regeln:**
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Etikettaufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage (Collection `PRODUCT_TEMPLATES`, ausgeblendet), im Regal nur **Linked Duplicates**. Sichtbares in Collection `CANNED_GOODS`.
-- **Dosen**: Zylinder 16 Segmente, Rand oben und unten 3 mm wulstig, Deckel Silber #C8CCD0 (Metallic 1.0, Rough 0.3), Aufreißring wo angegeben. Etikett umlaufend, Höhe = Dosenhöhe − 1 cm.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
+- **Dosen**: Zylinder 12 Segmente, Rand oben und unten 3 mm wulstig, Deckel Silber #C8CCD0 (Metallic 1.0, Rough 0.3), Aufreißring wo angegeben. Etikett umlaufend, Höhe = Dosenhöhe − 1 cm.
 - **Gläser**: Zylinder mit gerundeter Schulter, Glas (Transmission 1.0), Inhalt als zweiter, leicht kleinerer Körper in der Inhaltsfarbe. Twist-off-Deckel Ø = Glas-Ø − 1 cm, 1,2 cm hoch, Farbe wie angegeben.
-- Etiketten als im Skript erzeugtes Bild (512 × 256 px): Farbflächen, Bänder, einfache Formen als „Bild“ der Ware. Text als Text-Objekt, kein Text unter 1 cm.
+- Etiketten als im Skript erzeugtes Bild (512 × 256 px): Farbflächen, Bänder, einfache Formen als „Bild“ der Ware. Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Gesichert sind Füllmengen, Verpackungsart und grobe Farben nach Fotos sowie die Standarddose 850 ml (Ø 9,9 × 11,9 cm). Alle anderen Maße, Farbwerte und die Belegung sind **Schätzungen**.
 
@@ -32,8 +33,8 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Konserven** (Gemüse,
 ---
 
 ## 1. Lage im Laden
-- **Gondel 01, Ostseite** (Front bei x = 11,5, zeigt nach +X), y 13,0–26,75: Gemüse-, Obst- und Sauerkonserven.
-- **Gondel 02, Westseite** (Front bei x = 13,7, zeigt nach −X), y 13,0–26,75: Tomaten, Hülsenfrüchte, Fisch- und Wurstkonserven.
+- **Gondel 01, Ostseite** (Front bei x = 10,2, zeigt nach +X), y 12,6–26,35: Gemüse-, Obst- und Sauerkonserven.
+- **Gondel 02, Westseite** (Front bei x = 12,8, zeigt nach −X), y 12,6–26,35: Tomaten, Hülsenfrüchte, Fisch- und Wurstkonserven.
 - Böden z = 0,12 / 0,45 / 0,80 / 1,15 / 1,50. Schwere Dosen und Gläser unten, kleine Dosen oben.
 
 ## 2. Möbel
@@ -84,7 +85,7 @@ Hausmarke Gemüse **FRISCHONA**: Etikett hellgrün #8CC63F mit weißem Feld, obe
 
 ## 5. Belegung
 
-**Gondel 01 O** (y 13,0–26,75, 11 Module à 1,25 m, Modul 1 vorne):
+**Gondel 01 O** (y 12,6–26,35, 11 Module à 1,25 m, Modul 1 vorne):
 
 | Boden (z) | Modul 1–3 | Modul 4–6 | Modul 7–9 | Modul 10–11 |
 |---|---|---|---|---|

@@ -9,9 +9,10 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilungen **Frischfleisch** (Fl
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage (Collection `PRODUCT_TEMPLATES`, ausgeblendet), aufstellen als **Linked Duplicates**. Sichtbares in Collection `MEAT_CHEESE`.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
 - **Fleischschalen:** Box mit 5 mm Fase, Wände 3 mm nach außen geneigt (Taper 5 %), Material Kunststoff klar oder schwarz. Oben Siegelfolie (glänzend, leicht nach oben gewölbt, 5 mm). Inhalt als eigener Körper: Hack als unregelmäßige Fläche (Noise-Displace 4 mm, Farbe #B8424A mit hellen Punkten #E8B4B0), Filets als abgeflachte Ellipsoide, Würste als Kapseln.
 - **Wurst- und Käse-Aufschnitt:** flache Packung (Box 2 mm Fase), oberer Teil klar, darunter Scheiben als gestapelte Kreise oder Rechtecke 2 mm dick, leicht versetzt. Etikett als Banderole oder Aufkleber oben.
-- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Text als Text-Objekt, kein Text unter 1 cm.
+- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Gesichert sind Produkte, Füllmengen, Verpackungsart und grobe Farben nach Fotos. Alle Maße, Farbwerte und die Belegung sind **Schätzungen**.
 

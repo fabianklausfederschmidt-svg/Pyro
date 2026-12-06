@@ -2,15 +2,16 @@
 
 Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Fertiggerichte** mit Produkten:
 1. Gibt es `build_sparfix.py` / `sparfix.blend` schon, erweitere das Skript um eine Funktion `build_ready_meals()` und rufe sie nach `build_sales_floor()` auf. Gibt es sie nicht, schreibe `build_ready_meals.py`, das nur das Regal und die Kühlmodule aus Abschnitt 2 plus alle Produkte in eine leere Szene baut.
-2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, eine Kontrollaufnahme `renders/fertiggerichte.png` rendern (Kamera auf (17.5, 15.5, 1.5), Blick nach +X auf das Regal).
+2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, eine Kontrollaufnahme `renders/fertiggerichte.png` rendern (Kamera auf (17.6, 15.1, 1.5), Blick nach +X auf das Regal).
 3. Prüfe die Abnahme in Abschnitt 6.
 
 **Regeln:**
 - Alle Produkte sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Man soll am Aussehen (Form, Größe, Farben, Aufbau der Packung) erkennen, welches Produkt gemeint ist, aber Name und Design sind geändert.
 - 1 Einheit = 1 m. Maße unten in **cm**, im Skript durch 100 teilen.
 - Jedes Produkt einmal als Vorlage bauen (Collection `PRODUCT_TEMPLATES`, ausgeblendet), im Regal nur **Linked Duplicates**. Collection für alles Sichtbare: `READY_MEALS`.
-- Etiketten: pro Produkt ein kleines Bild (256 × 256 px) im Skript über `bpy.data.images.new` erzeugen und mit Pixeln füllen: Farbflächen und Bänder wie beschrieben, das „Essensbild“ als einfache Formen (Kreis = Teller, kleine Flecken = Essen). Schrift als Blender-Text-Objekt, in Mesh umwandeln, 0,5 mm vor der Packung. Kein Text kleiner als 1 cm, sonst weglassen.
-- Low-Poly: Dosen 16 Segmente, Becher 16 Segmente, Kartons als Box mit 2 mm Fase.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
+- Etiketten: pro Produkt ein kleines Bild (256 × 256 px) im Skript über `bpy.data.images.new` erzeugen und mit Pixeln füllen: Farbflächen und Bänder wie beschrieben, das „Essensbild“ als einfache Formen (Kreis = Teller, kleine Flecken = Essen). Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren, sonst ruckelt die Ansicht). Kein Text kleiner als 1 cm, sonst weglassen.
+- Low-Poly: Dosen 12 Segmente, Becher 12 Segmente, Kartons als Box mit 2 mm Fase.
 
 **Hinweis:** Fast alle Maße und alle Farbwerte sind **Schätzungen** nach Fotos. Gesichert sind nur die Füllmengen und die Standarddose für 800 g (Ø 9,9 × 11,9 cm). Die genaue Regalbelegung ist eine Annahme.
 
@@ -18,7 +19,7 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Fertiggerichte** mit 
 
 ## 1. Lage im Laden
 
-- **Trockene Fertiggerichte und Konserven:** Längsregal `AIS_Gondola_04` (x = 20,6 m, y 13–26), Westseite (Regalfront zeigt nach −X, Front bei x = 20,1). Abschnitt **y 13,0–18,0** (5 m). *Annahme.*
+- **Trockene Fertiggerichte und Konserven:** Längsregal `AIS_Gondola_04` (x = 20,5 m, y 12,6–26,35), Westseite (Regalfront zeigt nach −X, Front bei x = 20,0). Abschnitt **y 12,6–17,6** (5 m, Modul 1–4). *Annahme.*
 - **Gekühlte Fertiggerichte:** Kühlwand an der Rückwand, Module `COOL_Wall_05` und `_06` (x 11–16, y 29,6–30,6). *Annahme.*
 - Dosen stehen unten in offenen Papp-Trays, Kartons und Beutel weiter oben, Becher in Augenhöhe.
 
@@ -87,9 +88,9 @@ Dose 800 g: **Ø 9,9 × 11,9 cm** (Standarddose). Dose 400 g: Ø 7,3 × 11,0 cm 
 
 ## 5. Regalbelegung
 
-Regal `AIS_Gondola_04`, Westseite, y 13,0–18,0 (y wächst nach rechts, wenn man vor dem Regal steht). Front bei x = 20,1. Produkte stehen bis 2 cm hinter der Bodenkante, Reihen nach hinten auffüllen (Tiefe 0,85 m). Abstand zwischen Produkten 1 cm, zwischen Sorten 3 cm.
+Regal `AIS_Gondola_04`, Westseite, y 12,6–17,6 (y wächst nach rechts, wenn man vor dem Regal steht). Front bei x = 20,0. Produkte stehen bis 2 cm hinter der Bodenkante, Reihen nach hinten auffüllen (Tiefe 0,85 m). Abstand zwischen Produkten 1 cm, zwischen Sorten 3 cm.
 
-| Boden (z) | y 13,0–14,25 | y 14,25–15,5 | y 15,5–16,75 | y 16,75–18,0 |
+| Boden (z) | y 12,6–13,85 | y 13,85–15,1 | y 15,1–16,35 | y 16,35–17,6 |
 |---|---|---|---|---|
 | 1,50 | MIRABELLI Spaghetti | COMBELLO Spaghetti | KANTIA Pasta al gusto (Bolognese + 2 Varianten) | MOGGI Mystic Asia, VITASIO Gebratene Nudeln |
 | 1,15 | KANTIA Fix-Terrine (4 Sorten, je 2 Reihen gestapelt) | McKENLEY Noodles | VITASIO Thai Chicken Panong | KANTIA Asia-Menü (2 Sorten) |

@@ -9,8 +9,9 @@ Fülle im Blender-Discounter „SPARFIX“ die **Kühlwand** mit den Abteilungen
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage (Collection `PRODUCT_TEMPLATES`, ausgeblendet), aufstellen als **Linked Duplicates**. Sichtbares in Collection `COOLING`.
-- Becher als Rotationskörper (Lathe, 24 Segmente, Kegelstumpf, oben breiter), Deckel als flache Scheibe 2 mm mit 3 mm Überstand. Schalen mit Siegelfolie als Box mit 3 mm Fase, Folie als eigene Fläche 1 mm darüber, leicht glänzend. Getränkekartons als Box mit Giebel oder flacher Oberseite und Schraubkappe (Zylinder Ø 3 × 1,5). Butter als Box mit 1 mm Fase und gefalteten Enden (zwei flache Dreiecke an den Stirnseiten).
-- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Text als Text-Objekt, kein Text unter 1 cm.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
+- Becher als Rotationskörper (Lathe, 12 Segmente, Kegelstumpf, oben breiter), Deckel als flache Scheibe 2 mm mit 3 mm Überstand. Schalen mit Siegelfolie als Box mit 3 mm Fase, Folie als eigene Fläche 1 mm darüber, leicht glänzend. Getränkekartons als Box mit Giebel oder flacher Oberseite und Schraubkappe (Zylinder Ø 3 × 1,5). Butter als Box mit 1 mm Fase und gefalteten Enden (zwei flache Dreiecke an den Stirnseiten).
+- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Gesichert sind Produkte, Füllmengen, Verpackungsart und grobe Farben nach Fotos. Alle Maße, Farbwerte und die Belegung sind **Schätzungen**.
 
@@ -32,7 +33,7 @@ Böden innen auf z = 0,30 / 0,65 / 1,00 / 1,35 / 1,70, nutzbare Tiefe 85 cm. Unt
 Kühlwand wie in der Einrichtungsdatei (`FX_Cooler_Doors`, 4 Glastüren je Modul). Zusätzlich:
 - **Blendentext:** über Modul 01–04 „FEINKOST & FISCH“, über 07–10 „MILCHPRODUKTE“ (3D-Buchstaben wie Einrichtungsdatei).
 - **Regalstopper:** an jedem Boden vorne eine durchsichtige Kante 3 cm hoch, mit Preisschiene 4 cm (weiß, schwarze Ziffern).
-- **Milch-Rollcontainer** vor Modul 07: Stahlgitterwagen 70 × 80 × 160, 4 Böden, mit Milchkartons gefüllt, 1 Stück, direkt vor der Kühlwand (y 28,3–29,1). *Annahme.*
+- Kein Rollcontainer im Gang: Der hintere Quergang (y 26,95–29,6) bleibt frei. Milch steht nur in der Kühlwand.
 
 ---
 

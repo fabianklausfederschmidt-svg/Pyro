@@ -2,15 +2,16 @@
 
 Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Brot & Backwaren**:
 1. Gibt es `build_sparfix.py` schon, ergänze eine Funktion `build_bakery_goods()` und rufe sie nach den Möbeln auf. Gibt es das Skript nicht, schreibe `build_bakery_goods.py`, das die Möbel aus Abschnitt 2 und alle Waren in eine leere Szene baut.
-2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, 2 Kontrollbilder: `renders/backstation.png` (Kamera (4, 26.8, 1.6), Blick nach −X) und `renders/brotregal.png` (Kamera (9, 19, 1.5), Blick nach +X).
+2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, 2 Kontrollbilder: `renders/backstation.png` (Kamera (4, 26.8, 1.6), Blick nach −X) und `renders/brotregal.png` (Kamera (7.7, 19, 1.5), Blick nach +X).
 3. Abnahme in Abschnitt 6 prüfen.
 
 **Regeln:**
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage (Collection `PRODUCT_TEMPLATES`, ausgeblendet), aufstellen als **Linked Duplicates**. Sichtbares in Collection `BAKERY_GOODS`.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
 - Backwaren: Low-Poly-Formen mit Subdivision 1, Kruste als Farbverlauf (Vertex-Farbe hell→dunkel nach oben), Mehl- oder Salzpunkte als kleine helle Flecken in der Textur.
-- Beutel aus Klarfolie: leicht glänzend (Transmission 0.9, Rough 0.15), Ware darin sichtbar, bedruckte Flächen als Bild (256 × 256 px, im Skript erzeugt). Text als Text-Objekt, kein Text unter 1 cm.
+- Beutel aus Klarfolie: leicht glänzend (Transmission 0.9, Rough 0.15), Ware darin sichtbar, bedruckte Flächen als Bild (256 × 256 px, im Skript erzeugt). Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Fast alle Maße und Farben sind **Schätzungen** nach Fotos. Gesichert sind die Füllmengen und die Verpackungsart. Die Belegung ist eine Annahme.
 
@@ -18,7 +19,7 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Brot & Backwaren**:
 
 ## 1. Lage im Laden
 - **Backstation** an der linken Wand (Wandmodul x 0,3–1,0, y 25,0–28,6, Front nach +X) und **Brötchen-Rondell** bei (4,5, 25,5). Lose Ware, im Markt gebacken.
-- **Verpacktes Brot und Kuchen:** Gondel 01, Westseite (Front bei x = 10,5, zeigt nach −X), y 13,0–26,75. Böden z = 0,12 / 0,45 / 0,80 / 1,15 / 1,50.
+- **Verpacktes Brot und Kuchen:** Gondel 01, Westseite (Front bei x = 9,2, zeigt nach −X), y 12,6–26,35. Böden z = 0,12 / 0,45 / 0,80 / 1,15 / 1,50.
 
 ## 2. Möbel (nur bauen, falls noch nicht vorhanden)
 - **Backstation-Wandmodul** 360 × 70 × 210, Holzoptik #CDAE7E. 4 Spalten × 5 Reihen Fächer (je 80 × 60 × 35), Front jeweils eine Glasklappe 80 × 35 mit schwarzem Rahmen #1C1C1C, Scharnier oben, Griffleiste unten. Gitterboden in jedem Fach. Unterstes Fach offen: Papiertüten und Zangen. Oben Schild „BACKSTUBE“ 360 × 5 × 35, #8A6A45 mit weißer Schrift.
@@ -90,7 +91,7 @@ Füllung: Brötchen 15–25 Stück pro Fach als lockerer Haufen. Brote 3–4 pro
 
 ## 5. Belegung Gondel 01 W
 
-Modulbreite 1,25 m, 11 Module von y 13,0 (Modul 1) bis y 26,75 (Modul 11).
+Modulbreite 1,25 m, 11 Module von y 12,6 (Modul 1) bis y 26,35 (Modul 11).
 
 | Boden (z) | Modul 1–3 | Modul 4–6 | Modul 7–9 | Modul 10–11 |
 |---|---|---|---|---|

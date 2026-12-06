@@ -2,17 +2,18 @@
 
 Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Tiefkühl** (Eis, Torten, Pizza, Pommes, Gemüse, Fisch, Fleisch, Geflügel, Fertiggerichte, Backwaren):
 1. Gibt es `build_sparfix.py` schon, ergänze eine Funktion `build_frozen()` und rufe sie nach den Möbeln auf. Gibt es das Skript nicht, schreibe `build_frozen.py`, das die Tiefkühl-Hochschränke aus Abschnitt 2 und alle Waren in eine leere Szene baut.
-2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbilder `renders/tiefkuehl_a.png` (Kamera (40.5, 11.0, 1.6), Blick nach +Y in die Gasse) und `renders/tiefkuehl_b.png` (Kamera (41.0, 19.0, 1.5), Blick nach −X auf die West-Reihe). Glastüren für die Bilder ganz durchsichtig, leicht beschlagen am unteren Rand (Rauheit 0,4 auf den unteren 15 cm).
+2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbilder `renders/tiefkuehl_a.png` (Kamera (42.25, 10.5, 1.6), Blick nach +Y in die Gasse) und `renders/tiefkuehl_b.png` (Kamera (42.6, 19.0, 1.5), Blick nach −X auf die West-Reihe). Glastüren für die Bilder ganz durchsichtig, leicht beschlagen am unteren Rand (Rauheit 0,4 auf den unteren 15 cm).
 3. Abnahme in Abschnitt 5 prüfen.
 
 **Regeln:**
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
 - 1 Einheit = 1 m, Maße unten in **cm**.
 - Jede Ware einmal als Vorlage (Collection `PRODUCT_TEMPLATES`, ausgeblendet), aufstellen als **Linked Duplicates**. Sichtbares in Collection `FROZEN`.
+- **Flüssige Ansicht:** Modifier (Fase, Subdivision, Displace) nur auf der Vorlage und dort anwenden (Apply); Duplikate tragen keine Modifier. Lange gleiche Reihen (Dosen, Flaschen, Kartons, Palettenlagen) per Geometry Nodes „Instance on Points“. Eine Ware unter 300 Dreiecke, Rundkörper 12 Segmente, Etiketten einer Abteilung in einem gemeinsamen Texture-Atlas.
 - Kartons als Box mit 2 mm Fase. Beutel als Kissenform (Box mit Subdivision 2, Siegelnähte flach), in Körben **liegend und leicht durcheinander** (Drehung ±15° um Z, ±5° um X/Y). Pizzen in Schrumpffolie als flacher Zylinder mit Folien-Material (Transmission 0,6, Roughness 0,2) über einem bedruckten Karton-Kreis.
 - Eis-Schalen als Box mit 8 mm Fase (abgerundete Ecken), Deckel 1 cm mit Überstand.
 - Leichter Raureif auf allen Waren: Material-Overlay weiß, Stärke 0,08, nur oben.
-- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Text als Text-Objekt, kein Text unter 1 cm.
+- Etiketten als im Skript erzeugtes Bild (512 × 256 px), Schrift direkt ins Etikett-Bild malen (keine Text-Objekte auf Waren), kein Text unter 1 cm.
 
 **Hinweis:** Gesichert sind Produkte, Füllmengen, Verpackungsart und grobe Farben nach Fotos. Alle Maße, Farbwerte und die Belegung sind **Schätzungen**.
 
@@ -20,15 +21,14 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Tiefkühl** (Eis, Tor
 
 ## 1. Lage im Laden
 Tiefkühl-Hochschränke als Gasse vor den Kassen (Einrichtungsdatei 3.3):
-- **Reihe West:** Rückseite x = 37,5, Front x = 38,45, Türen nach +X.
-- **Reihe Ost:** Rückseite x = 43,5, Front x = 42,55, Türen nach −X.
-- Je 18 Module à 80 cm, Modul m von y = 12,0 + 0,8 × (m − 1) bis + 0,8. Modul 1 liegt kassennah (y 12,0).
-- **Truhen** (Einrichtungsdatei 3.4, optional): Mitte x = 40,5, y = 16 und 21.
+- **Reihe West:** Rückseite x = 39,8, Front x = 40,75, Türen nach +X.
+- **Reihe Ost:** Rückseite x = 44,7 (an der Wand), Front x = 43,75, Türen nach −X. Gasse 3,0 m.
+- Je 18 Module à 80 cm, Modul m von y = 11,8 + 0,8 × (m − 1) bis + 0,8. Modul 1 liegt kassennah (y 11,8), Modul 18 endet bei y 26,2 am hinteren Quergang.
+- **Keine Truhen:** In der 3,0-m-Gasse ist dafür kein Platz (Einrichtungsdatei 3.4).
 
 ## 2. Möbel
 - **Körbe innen:** 5 Gitterkörbe je Modul, Unterkante z = 0,10 / 0,50 / 0,90 / 1,30 / 1,70, Korb 76 × 80 × 30, vorn 15 cm niedriger (Schrägschnitt), damit die Ware sichtbar ist.
 - **Türschilder:** an jeder Tür oben ein Sortenstreifen 76 × 6, Farbe nach Gruppe (Eis hellblau #8EC9F0, Pizza rot #D2232A, Gemüse grün #4CAF50, Fisch dunkelblau #1F3D8A, Fleisch braun #8A4B2A, Backwaren beige #D8B98A), weiße Schrift.
-- **Truhen-Füllung:** in der Saison *Annahme* Enten und TK-Pizza (siehe Abschnitt 4).
 
 ---
 
@@ -125,8 +125,6 @@ Tiefkühl-Hochschränke als Gasse vor den Kassen (Einrichtungsdatei 3.3):
 | 8–10 | Geflügel | Knusper-Ente | Knusper-Ente | Junge Ente | Junge Ente | Junge Ente |
 | 11–13 | Backwaren | Croissants | Croissants | Brötchen (Beutel wie Brot-Datei) | Brötchen | Brötchen |
 | 14–18 | Leer-/Reserve | Mischung aus allen Gruppen, Füllgrad 50 % | | | | |
-
-**Truhen** (falls gebaut): Truhe y 16 mit GRAFENBRÜCK Enten (8 Stück, kreuz und quer), Truhe y 21 mit CULINARA Knusper-Ente und Pizza 3er.
 
 Füllgrad 80 %, Eis und Pizza 70 % (am 29.12. stark gefragt). *Annahme.*
 
