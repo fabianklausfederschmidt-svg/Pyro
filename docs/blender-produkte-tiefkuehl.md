@@ -28,7 +28,7 @@ Tiefkühl-Hochschränke als Gasse vor den Kassen (Einrichtungsdatei 3.3):
 ## 2. Möbel
 - **Körbe innen:** 5 Gitterkörbe je Modul, Unterkante z = 0,10 / 0,50 / 0,90 / 1,30 / 1,70, Korb 76 × 80 × 30, vorn 15 cm niedriger (Schrägschnitt), damit die Ware sichtbar ist.
 - **Türschilder:** an jeder Tür oben ein Sortenstreifen 76 × 6, Farbe nach Gruppe (Eis hellblau #8EC9F0, Pizza rot #D2232A, Gemüse grün #4CAF50, Fisch dunkelblau #1F3D8A, Fleisch braun #8A4B2A, Backwaren beige #D8B98A), weiße Schrift.
-- **Truhen-Füllung:** in der Saison *Annahme* Enten, Gänse und Fondue-Fleisch (siehe Abschnitt 4).
+- **Truhen-Füllung:** in der Saison *Annahme* Enten und TK-Pizza (siehe Abschnitt 4).
 
 ---
 

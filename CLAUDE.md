@@ -7,6 +7,8 @@ Story-Game, das den Feuerwerkseinkauf am 29.12. mit Freunden simuliert.
 - Blender-Bauanleitung Discounter-Level: `docs/blender-discounter-29-12.md`
 - Blender-Produkte Fertiggerichte: `docs/blender-fertiggerichte.md` (Recherche: `docs/recherche-fertiggerichte.md`)
 - Blender-Einrichtung (Regale, Kühlung, Kassen …): `docs/blender-einrichtung.md` (Recherche: `docs/recherche-einrichtung.md`)
+- Regalplan (welche Abteilung steht wo, verbindlich): `docs/regalplan.md`
+- Blender-Produkte je Abteilung: `docs/blender-produkte-*.md` (obst-gemuese, brot, konserven, grundnahrung, fruehstueck, kuehlung, fleisch-wurst, tiefkuehl; Quellen in `docs/recherche-*.md`)
 - Coding-Agent: `.claude/agents/pyro-game-dev.md`
 - Engine/Tech-Stack: **noch offen** (wird mit Fabian festgelegt, dann hier eintragen)
 
