@@ -105,7 +105,7 @@ Feuerwerk steht drinnen in Regalen, auf Truhen und in Aufstellern.
 | PRD_Produce_Shelf_01..04 | linke Wand, x 1.0, y 12–24 | je (1.2, 3.0, 1.4), schräge Auslage | Wood_Light (Holzoptik in der Obstabteilung) |
 | PRD_Produce_Table_01..04 | frei stehend, x 4–7, y 13–23 | je (1.6, 1.2, 0.9) | Wood_Light |
 | PRD_Bake_Rondell | (4.5, 25.5, 0) | Zylinder Ø 2.4 × 1.9 mit Fächern | Wood_Light + Glass (Brötchen-Rondell neben Obst) |
-| AIS_Gondola_01..08 | entlang Y, x = 11 + n·3.2 (11 … 33.4), y 13–26 | je (1.8, 13, 1.8) | Shelf_DarkMetal + Shelf_WoodBack (Längsregale) |
+| AIS_Gondola_01..08 | entlang Y, Mittellinie x = 11 + n·3.2 (11 … 33.4), y 13–26.75 | je (1.0, 13.75, 1.8), 11 Module à 1,25 (wie Einrichtungsdatei) | Shelf_DarkMetal + Shelf_WoodBack (Längsregale) |
 | AIS_Endcap_## | an jedem Gondel-Ende vorne und hinten | (1.8, 0.9, 1.6) | Banderolen Promo_Red / Promo_Yellow (Aktionsware an Kopfgondeln) |
 | AIS_PriceRail_## | an allen Regalböden | Leiste 0.04 hoch | ESL (elektronische Preisschilder) |
 | PROD_Box_## | auf allen Böden | 0.2–0.5 m | Cardboard + 5 Akzentfarben |

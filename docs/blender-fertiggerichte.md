@@ -18,7 +18,7 @@ Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Fertiggerichte** mit 
 
 ## 1. Lage im Laden
 
-- **Trockene Fertiggerichte und Konserven:** Längsregal `AIS_Gondola_04` (x = 20,6 m, y 13–26), Westseite (Regalfront zeigt nach −X, Front bei x = 19,7). Abschnitt **y 13,0–18,0** (5 m). *Annahme.*
+- **Trockene Fertiggerichte und Konserven:** Längsregal `AIS_Gondola_04` (x = 20,6 m, y 13–26), Westseite (Regalfront zeigt nach −X, Front bei x = 20,1). Abschnitt **y 13,0–18,0** (5 m). *Annahme.*
 - **Gekühlte Fertiggerichte:** Kühlwand an der Rückwand, Module `COOL_Wall_05` und `_06` (x 11–16, y 29,6–30,6). *Annahme.*
 - Dosen stehen unten in offenen Papp-Trays, Kartons und Beutel weiter oben, Becher in Augenhöhe.
 
@@ -87,7 +87,7 @@ Dose 800 g: **Ø 9,9 × 11,9 cm** (Standarddose). Dose 400 g: Ø 7,3 × 11,0 cm 
 
 ## 5. Regalbelegung
 
-Regal `AIS_Gondola_04`, Westseite, y 13,0–18,0 (y wächst nach rechts, wenn man vor dem Regal steht). Front bei x = 19,7. Produkte stehen bis 2 cm hinter der Bodenkante, Reihen nach hinten auffüllen (Tiefe 0,85 m). Abstand zwischen Produkten 1 cm, zwischen Sorten 3 cm.
+Regal `AIS_Gondola_04`, Westseite, y 13,0–18,0 (y wächst nach rechts, wenn man vor dem Regal steht). Front bei x = 20,1. Produkte stehen bis 2 cm hinter der Bodenkante, Reihen nach hinten auffüllen (Tiefe 0,85 m). Abstand zwischen Produkten 1 cm, zwischen Sorten 3 cm.
 
 | Boden (z) | y 13,0–14,25 | y 14,25–15,5 | y 15,5–16,75 | y 16,75–18,0 |
 |---|---|---|---|---|
