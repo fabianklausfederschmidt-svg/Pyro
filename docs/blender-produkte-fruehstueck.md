@@ -102,7 +102,7 @@ Hausmarke Backen **BELBACK** (gleich wie beim Mehl): blaues Logo-Feld #1F4E9A mi
 | **BELBACK Zuckerdekor**, 80 g | dito | Streudose Ø 5 × 10 | Bunt, durchsichtig mit farbigen Streuseln |
 | **BELBACK Kuchenteig in Aluschale Marmor**, 400 g | dito | Karton 26 × 12 × 8 | Weiß-blau mit Foto Marmorkuchen-Scheiben, blaues Logo |
 | **BELBACK Brotbackmischung Bauernbrot**, 1 kg | dito | Papierbeutel 12 × 8 × 24, oben gefaltet | Beige-braun #C9A877 mit Brotlaib-Bild, Schrift dunkelbraun |
-| **GRAFENHOF Backmischung Vollkornbrot**, 1 kg | Bäckerei-Marke (wie Brot-Abteilung) | Papierbeutel 12 × 8 × 24 | Gelbes Banner #F2C200 oben, Brotbild |
+| **GRAFENBRÜCK Backmischung Vollkornbrot**, 1 kg | Bäckerei-Marke (wie Brot-Abteilung) | Papierbeutel 12 × 8 × 24 | Gelbes Banner #F2C200 oben, Brotbild |
 | **SÜSSWERK Würfelzucker**, 1 kg | bekannter Markenzucker | Karton 18 × 11 × 9 | Weiß mit rotem Feld #D2232A, zwei Kaffeetassen-Bilder, Schrift „Würfel“ |
 | **DR. OTTKER Tortenguss rot**, 3 × 12 g | bekannte Backzutatenmarke | Hülle 13 × 9 × 1,5 | Weiß mit rotem Feld und eigenem ovalen Logo ° |
 
@@ -128,7 +128,7 @@ Hausmarke Backen **BELBACK** (gleich wie beim Mehl): blaues Logo-Feld #1F4E9A mi
 | 1,15 | CROWNVALE Choco Planets | CROWNVALE Premium-Müsli | CHOCO NUSSINA | MARILOU Waldhonig | Hakenleiste (2. und 3. Reihe) |
 | 0,80 | CROWNVALE Cornflakes | CROWNVALE Knusper-Müsli | MARILOU Konfitüren (4 Sorten nebeneinander) | MARILOU Cremiger Blütenhonig | Backpulver, Vanillinzucker, Tortenguss in Schütten; Zuckerdekor |
 | 0,45 | CROWNVALE Cornflakes (2 Reihen hoch) | KÖHLER Haferflocken | MARILOU Orange Marmelade | MARILOU Honig flüssig (kopfstehend) | Kuchenteig Aluschale, SÜSSWERK Würfelzucker |
-| 0,12 | CROWNVALE Haferflocken im Umkarton (Deckel ab) | Umkartons | Konfitüre im Tray 6 Gläser | Honig im Tray | BELBACK und GRAFENHOF Brotbackmischungen |
+| 0,12 | CROWNVALE Haferflocken im Umkarton (Deckel ab) | Umkartons | Konfitüre im Tray 6 Gläser | Honig im Tray | BELBACK und GRAFENBRÜCK Brotbackmischungen |
 
 Abstand zwischen Waren 1 cm, zwischen Sorten 3 cm. Briefchen-Hüllen stehen in Schütten (Kunststoffbox 16 × 30 × 10, transparent). Füllgrad 85 %, bei Kaffee 70 % (gut verkauft).
 

@@ -68,16 +68,16 @@ Füllung: Brötchen 15–25 Stück pro Fach als lockerer Haufen. Brote 3–4 pro
 
 | Name im Spiel | Vorbild-Typ | Form / Maß (cm) | Design |
 |---|---|---|---|
-| **GRAFENHOF Pfundsschnitten**, 500 g | Discounter-Eigenmarke Roggenmischbrot, halber Laib geschnitten | Halbrunder Laib 22 × 9 × 12 (Scheiben sichtbar) in Klarbeutel mit Clip | Beutel klar, Druck creme #EFE3C8, oben gelbes Banner #F2C200 mit roter Schrift „GRAFENHOF“, braune Schrift „Pfundsschnitten“ |
-| **GRAFENHOF Roggenvollkornbrot**, 500 g | dunkles Vollkornbrot in Scheiben | Quader 20 × 10 × 8, dichte Scheiben, im Beutel | Brot #3E2A1A, Beutel mit braunem Feld #6E4A2A und Gelb-Banner |
-| **GRAFENHOF Vollkorn-Toast**, 500 g | Discounter-Eigenmarke Toast | Toastlaib 26 × 11 × 11, Scheiben sichtbar, Beutel mit Clip oben | Beutel klar mit blauem Band #1F4E9A und gelbem Banner, Toast #B88A55 |
+| **GRAFENBRÜCK Pfundsschnitten**, 500 g | Discounter-Eigenmarke Roggenmischbrot, halber Laib geschnitten | Halbrunder Laib 22 × 9 × 12 (Scheiben sichtbar) in Klarbeutel mit Clip | Beutel klar, Druck creme #EFE3C8, oben gelbes Banner #F2C200 mit roter Schrift „GRAFENBRÜCK“, braune Schrift „Pfundsschnitten“ |
+| **GRAFENBRÜCK Roggenvollkornbrot**, 500 g | dunkles Vollkornbrot in Scheiben | Quader 20 × 10 × 8, dichte Scheiben, im Beutel | Brot #3E2A1A, Beutel mit braunem Feld #6E4A2A und Gelb-Banner |
+| **GRAFENBRÜCK Vollkorn-Toast**, 500 g | Discounter-Eigenmarke Toast | Toastlaib 26 × 11 × 11, Scheiben sichtbar, Beutel mit Clip oben | Beutel klar mit blauem Band #1F4E9A und gelbem Banner, Toast #B88A55 |
 | **GOLDKRUME Butter-Toast**, 500 g | bekannte Toastmarke | Toastlaib 26 × 11 × 11 | Beutel mit großen gelben Flächen #F5C400 und rotem Band #D52B1E, große weiß umrandete Buchstaben „GOLDKRUME“, kleines Fenster |
-| **GRAFENHOF American Sandwich**, 750 g | Sandwich-Toast | Laib 30 × 12 × 12 | Beutel weiß-blau, rotes Abzeichen „American Style“ |
-| **GRAFENHOF Weißbrot**, 750 g | Weißbrot geschnitten | Kastenlaib 30 × 12 × 11 | Folie mit gelb-orangem Druck #F2A51E |
-| **GRAFENHOF Feiner Stuten**, 400 g | Hefestuten | Kastenlaib 22 × 10 × 10, glänzend braun | Beutel klar, beige Fläche, rote Schreibschrift „Feiner Stuten“ #C8102E, Gelb-Banner |
-| **GRAFENHOF Bauernbrötchen zum Fertigbacken**, 6 Stück | Aufbackbrötchen | Beutel 30 × 20 × 8 mit 6 hellen Brötchen (2 × 3) | dunkelbraunes Etikett #4A3020 mit goldener Schrift |
-| **GRAFENHOF Hamburger-Brötchen**, 6 × 50 g | Burger-Brötchen | Beutel 30 × 20 × 8, 6 Brötchen Ø 10 mit Sesam | Druck blau #1F4E9A mit gelbem Banner, weiße Schrift „Hamburger“ |
-| **GRAFENHOF Roggen-Knäckebrot**, 250 g | Knäckebrot im Karton | flacher Karton 25 × 11 × 5 | grau-braun #8C8478, oben Gelb-Banner, braune Schrift „Roggen Vollkorn-Knäckebrot“, Bild einer Scheibe |
+| **GRAFENBRÜCK American Sandwich**, 750 g | Sandwich-Toast | Laib 30 × 12 × 12 | Beutel weiß-blau, rotes Abzeichen „American Style“ |
+| **GRAFENBRÜCK Weißbrot**, 750 g | Weißbrot geschnitten | Kastenlaib 30 × 12 × 11 | Folie mit gelb-orangem Druck #F2A51E |
+| **GRAFENBRÜCK Feiner Stuten**, 400 g | Hefestuten | Kastenlaib 22 × 10 × 10, glänzend braun | Beutel klar, beige Fläche, rote Schreibschrift „Feiner Stuten“ #C8102E, Gelb-Banner |
+| **GRAFENBRÜCK Bauernbrötchen zum Fertigbacken**, 6 Stück | Aufbackbrötchen | Beutel 30 × 20 × 8 mit 6 hellen Brötchen (2 × 3) | dunkelbraunes Etikett #4A3020 mit goldener Schrift |
+| **GRAFENBRÜCK Hamburger-Brötchen**, 6 × 50 g | Burger-Brötchen | Beutel 30 × 20 × 8, 6 Brötchen Ø 10 mit Sesam | Druck blau #1F4E9A mit gelbem Banner, weiße Schrift „Hamburger“ |
+| **GRAFENBRÜCK Roggen-Knäckebrot**, 250 g | Knäckebrot im Karton | flacher Karton 25 × 11 × 5 | grau-braun #8C8478, oben Gelb-Banner, braune Schrift „Roggen Vollkorn-Knäckebrot“, Bild einer Scheibe |
 | **MAÎTRE JEAN PAUL Brioche-Zopf**, 600 g | Discounter-Eigenmarke französisches Gebäck | Zopf 32 × 12 × 9 im Beutel | Beutel dunkelblau-violett #2C2F8F mit weißem Fenster, goldene Schrift |
 | **MAÎTRE JEAN PAUL Hörnchen mit Milchcreme**, 5 Stück | Croissants verpackt | Beutel 30 × 18 × 6 | blau-violett, Bild von Hörnchen |
 | **KUCHENFEE Croissants Nuss-Nougat**, 5 × 48 g | Discounter-Eigenmarke gefüllte Croissants | Beutel 28 × 18 × 6 | dunkelbraun #3E2314, blaues rundes Abzeichen #1F6ED4, Bild Croissant mit Schokocreme |
@@ -95,9 +95,9 @@ Modulbreite 1,25 m, 11 Module von y 13,0 (Modul 1) bis y 26,75 (Modul 11).
 | Boden (z) | Modul 1–3 | Modul 4–6 | Modul 7–9 | Modul 10–11 |
 |---|---|---|---|---|
 | 1,50 | MAÎTRE JEAN PAUL Brioche, Hörnchen | KUCHENFEE Croissants | CONFISERIA FIORENZA Marmorkuchen | BELBACK Apfelstrudel, Käsekuchen |
-| 1,15 | GOLDKRUME Butter-Toast | GRAFENHOF Vollkorn-Toast | GRAFENHOF American Sandwich | GRAFENHOF Weißbrot |
-| 0,80 | GRAFENHOF Pfundsschnitten | GRAFENHOF Roggenvollkornbrot | GRAFENHOF Feiner Stuten | GRAFENHOF Hamburger-Brötchen |
-| 0,45 | GRAFENHOF Bauernbrötchen | Aufback-Baguettes (2er-Beutel, 30 × 12 × 6, hell) | GRAFENHOF Roggen-Knäckebrot | KNUSPERECK Knäcke-Sesam |
+| 1,15 | GOLDKRUME Butter-Toast | GRAFENBRÜCK Vollkorn-Toast | GRAFENBRÜCK American Sandwich | GRAFENBRÜCK Weißbrot |
+| 0,80 | GRAFENBRÜCK Pfundsschnitten | GRAFENBRÜCK Roggenvollkornbrot | GRAFENBRÜCK Feiner Stuten | GRAFENBRÜCK Hamburger-Brötchen |
+| 0,45 | GRAFENBRÜCK Bauernbrötchen | Aufback-Baguettes (2er-Beutel, 30 × 12 × 6, hell) | GRAFENBRÜCK Roggen-Knäckebrot | KNUSPERECK Knäcke-Sesam |
 | 0,12 | Nachschub-Kisten: blaue Kunststoffkisten 60 × 40 × 25 (#1F4E9A) mit Toast | dito | Knäckebrot im Umkarton 50 × 25 × 25 | dito |
 
 Beutel liegen flach mit der Schauseite nach vorn, Toast steht hochkant. Kartons stehen. Abstand zwischen Waren 1 cm, Sorten 3 cm. Füllgrad 85 %.
@@ -108,5 +108,5 @@ Beutel liegen flach mit der Schauseite nach vorn, Toast steht hochkant. Kartons 
 - [ ] Skript läuft fehlerfrei. Alle Waren sind Linked Duplicates.
 - [ ] Keine echten Markennamen oder Logos, nur die Namen aus dieser Datei.
 - [ ] Backstation: Brötchen und Brezeln hinter Glasklappen gut erkennbar, Laugenware dunkel und glänzend.
-- [ ] Brotregal: Toast, Brot und Kuchen unterscheidbar. GRAFENHOF-Ware hat überall das gelbe Banner.
+- [ ] Brotregal: Toast, Brot und Kuchen unterscheidbar. GRAFENBRÜCK-Ware hat überall das gelbe Banner.
 - [ ] Polygonzahl der Abteilung unter 250.000.
