@@ -3,7 +3,7 @@
 Fülle im Blender-Discounter „SPARFIX“ die Abteilung **Grundnahrungsmittel** (Nudeln, Reis, Mehl, Öl, Saucen, Gewürze, Suppen, Fixprodukte):
 1. Gibt es `build_sparfix.py` schon, ergänze eine Funktion `build_staples()` und rufe sie nach den Möbeln auf. Gibt es das Skript nicht, schreibe `build_staples.py`, das die Gondeln aus Abschnitt 2 und alle Waren in eine leere Szene baut.
 2. Ausführen mit `blender --background --python <skript>.py`, `.blend` speichern, Kontrollbilder `renders/grundnahrung_a.png` (Kamera (15.8, 16, 1.5), Blick nach −X auf Gondel 02 O) und `renders/grundnahrung_b.png` (gleiche Stelle, Blick nach +X auf Gondel 03 W).
-3. Abnahme in Abschnitt 6 prüfen.
+3. Abnahme in Abschnitt 7 prüfen.
 
 **Regeln:**
 - Alle Marken sind **erfundene Nachmache-Marken**. Keine echten Logos, keine echten Markennamen, keine Fotos. Form, Größe, Farben und Aufbau sollen an das Vorbild erinnern.
@@ -46,7 +46,7 @@ Hausmarke Nudeln **COMBELLO** (gleiche Marke wie bei den Fertiggerichten): dunke
 | **BELBACK Weizenmehl Type 405**, 1 kg | Mehl-Eigenmarke | Papiertüte 11 × 7 × 21, oben gefaltet | Weiß #F4F4F2 mit blauem Band #1F4E9A, Ährenbild gelb, Schrift „Weizenmehl 405“ |
 | **BELBACK Dinkelmehl 630**, 1 kg | dito | dito | Weiß mit braunem Band #8A6A45 |
 | **BELBACK Paniermehl**, 1 kg | dito | Karton 13 × 7 × 22 | Gelb-orange #F2A51E |
-| **SÜSSWERK Zucker**, 1 kg | Zucker | Papierpaket 11 × 7 × 17 | Weiß mit roter Schrift und blauem Streifen |
+| **SÜSSWERK Zucker**, 1 kg | Zucker | Papierpaket 11 × 7 × 17 | Überwiegend Rot #D2232A mit weißem Feld und weißer Schrift „SÜSSWERK“ |
 
 ## 4. Öl, Saucen, Gewürze (Gondel 03 W)
 

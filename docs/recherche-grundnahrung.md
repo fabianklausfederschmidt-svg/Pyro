@@ -13,7 +13,7 @@ Belegt (laut Produktliste/Fotos):
 
 Nicht belegt [Inference]:
 - Alle Verpackungsmaße in cm, Hex-Werte, Regalbelegung und Facing-Anzahl.
-- Zucker-Eigenmarke und deren Design nicht am Foto geprüft.
+- Zucker: Vorbild ist laut Liste ein Markenzucker (Südzucker), Papierpaket überwiegend rot-weiß nach Foto; Details nicht lesbar.
 
 Quellen:
 - https://www.supermarktcheck.de/lidl/sortiment/teigwaren-mehl-reis/
