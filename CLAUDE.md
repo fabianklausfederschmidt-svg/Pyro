@@ -5,6 +5,7 @@ Story-Game, das den Feuerwerkseinkauf am 29.12. mit Freunden simuliert.
 - Kontext/Recherche: `docs/recherche-einkaufstouren.md`
 - Recherche Lidl-Aufbau (außen/innen, mit Quellen): `docs/recherche-lidl-aufbau.md`
 - Blender-Bauanleitung Discounter-Level: `docs/blender-discounter-29-12.md`
+- Blender-Produkte Fertiggerichte: `docs/blender-fertiggerichte.md` (Recherche: `docs/recherche-fertiggerichte.md`)
 - Coding-Agent: `.claude/agents/pyro-game-dev.md`
 - Engine/Tech-Stack: **noch offen** (wird mit Fabian festgelegt, dann hier eintragen)
 
