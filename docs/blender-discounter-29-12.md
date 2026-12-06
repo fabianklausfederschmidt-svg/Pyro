@@ -1,300 +1,248 @@
-# Blender-Bauanleitung: Discounter-Filiale am Feuerwerks-Verkaufsstart (nach Video-Vorbild)
+# Blender-Bauanleitung: Discounter-Filiale mit Feuerwerk-Verkauf (3D-Nachbau nach Video)
 
-> **Für den Terminal-Agenten (Claude Code):** Diese Datei ist eine Bauanleitung. Baue daraus mit einem
-> Python-Skript (`bpy`) in Blender die unten beschriebene Filiale am Morgen des Verkaufsstarts.
-> Lies zuerst Abschnitt 1 (Regeln), dann baue nach Abschnitt 4–10 und prüfe am Ende Abschnitt 11.
+> **Für den Terminal-Agenten:** Schreibe aus dieser Datei ein Python-Skript `tools/blender/build_sparfix.py` (bpy),
+> das die Filiale in einer leeren Szene aufbaut. Ausführen mit
+> `blender --background --python tools/blender/build_sparfix.py`.
+> Alle Positionen stehen in Abschnitt 4–6 als Tabellen und lassen sich direkt in Listen übernehmen.
 
-Stand: 06.12.2026. Kennzeichnung:
+Kennzeichnung:
 - **[Video]** = in den Standbildern des Vorbild-Videos zu sehen (Zeitstempel ungefähr, ±2 s).
-- **[Quelle]** = aus einem Artikel oder Gesetz (Liste unten).
-- **[Inference]** = meine Annahme, z. B. alle Maße. Für das Spiel frei änderbar.
-- **[Spieldesign]** = bewusste Entscheidung fürs Spiel, nicht die Realität.
+- **[Inference]** = Annahme (vor allem alle Maße und Positionen). Darf angepasst werden.
 
 ---
 
-## 0. Vorbild: genau dieser Laden
+## 0. Vorbild
 
-**Video:** [„Unsere Lidl Einkaufstour 2024/2025 … Silvester Feuerwerk Einkaufstour VLOG“ (Kanal PyroStop)](https://www.youtube.com/watch?v=Ag8eSMPFIYI),
-4:14 min. Laut Beschreibung am **28.12.** bei Lidl eingekauft (2024 war der 29.12. ein Sonntag, daher Start am 28.).
-Der Ort der Filiale wird nicht genannt. Ich rate ihn nicht.
+**Video:** [PyroStop: „Unsere Lidl Einkaufstour 2024/2025 … VLOG“](https://www.youtube.com/watch?v=Ag8eSMPFIYI) (4:14 min, aufgenommen am 28.12.2024 laut Beschreibung, Ort nicht genannt).
+Angesehen über die YouTube-Vorschaustandbilder (alle 2 s, 320 × 180 px). Das reicht für Möbel, Farben und Reihenfolge, aber nicht für Texte oder Maße.
 
-**Wie ich das Video „gesehen“ habe:** über die Vorschau-Standbilder von YouTube (ein Bild alle 2 s, 320 × 180 Pixel).
-Das ist grob. Kleine Details, Texte und genaue Maße kann ich daraus nicht ablesen.
-Eine Kassenzone ist im Video nicht zu sehen (nur ein Kassenbon, ca. 2:08).
-
-**Was das Video zeigt, kurz:**
-| Zeit (ca.) | Szene |
+| Zeit (ca.) | Was zu sehen ist |
 |---|---|
-| 0:40–0:50 | Anfahrt im Dunkeln mit **dichtem Nebel**, Straßenlaternen, Preis-/Logo-Mast an der Straße |
-| 0:48–0:52 | **Einkaufswagen-Reihe draußen** vor dem Laden, Metallgitter-Wagen, Leute stehen dazwischen |
-| 0:54–0:58 | Parkplatz voll mit Autos, nasser dunkler Asphalt, Laternen im Nebel |
-| 0:56–1:00 | **Menschentraube vor der verglasten Eingangsfront**, Licht von innen, Schiebetüren |
-| 1:00–1:04 | Durch die Tür: **dunkelgraue Schmutzfangmatte**, Glas-Windfang mit Metallgeländer, dahinter **helle beige Bodenfliesen** |
-| 1:04–1:06 | Gleich nach dem Eingang: Einkaufswagen stehen im Gang, Regal mit Getränken/Waren |
-| 1:06–1:12 | **Feuerwerk drinnen**: niedrige Aktionstruhe mit bedruckter gelb-blauer Front, darauf Feuerwerkskartons; dahinter Regal mit Holzoptik-Rückwand; links ein hoher blauer Karton-Aufsteller |
-| 1:12–1:30 | Leute greifen Kartons aus **dunklen Metallregalen mit Drahtkörben**, Feuerwerk landet im Wagen, Gedränge mit Wagen im Gang |
-| 1:30–2:05 | **Regale fast leer**: dunkelgraue Metallböden, schräge Drahtgitter-Einsätze, weiße Preisschilder an den Kanten; **roter Feuerlöscher** an der Regal-Stirnseite; gelbe Karton-Displays |
-| 2:00–2:05 | Hauptgang: Leute mit Wagen, helle Fliesen, Regale links und rechts |
+| 0:40–0:50 | Nacht, **dichter Nebel**, Straßenlaternen, Werbemast an der Einfahrt |
+| 0:48–0:52 | **Einkaufswagen in einer Reihe draußen** vor dem Laden, Metallgitter-Wagen |
+| 0:54 | voller Parkplatz, nasser dunkler Asphalt |
+| 0:56 | **verglaste Eingangsfront**, innen hell, Schiebetüren |
+| 1:00–1:04 | **dunkelgraue Schmutzfangmatte**, **Glas-Windfang mit Metall-Handlauf**, dahinter **helle beige Fliesen** |
+| 1:06–1:12 | gleich hinter dem Eingang: **niedrige Aktionstruhe mit gelb-blau bedruckter Front**, darauf Feuerwerkskartons; dahinter **Regal mit Holzoptik-Rückwand**; links **hoher blauer Karton-Aufsteller** |
+| 1:12–1:30 | **dunkle Metallregale mit Drahtkörben**, voll mit Feuerwerk |
+| 1:30–2:05 | Regale fast leer: **dunkelgraue Böden, schräge Drahtgitter-Einsätze mit Trennstäben, weiße Preisschilder** an den Kanten; **roter Feuerlöscher** an der Regal-Stirnseite (ca. 1:34, 2:02); **gelbe Karton-Displays** |
+| 2:00–2:05 | Hauptgang mit Regalen links und rechts, helle Fliesen |
 
-**Das heißt fürs Level:** Das Feuerwerk steht **drinnen in Regalen und Aktionsmöbeln, nahe am Eingang**.
-Es steht nicht draußen und nicht nur auf Paletten. Die Einkaufswagen holt man **draußen vor dem Eingang**. **[Video]**
+**Nicht im Video zu sehen:** Gesamtgrundriss, Kassen, Kühlregale, Decke. Das ist unten alles [Inference].
 
 ---
 
-## 1. Regeln (verbindlich)
+## 1. Regeln
 
-1. **Keine echte Marke.** Kein Lidl-Logo, kein Lidl-Schriftzug, keine Lidl-Farbkombination (Blau/Gelb/Rot im Logo-Stil),
-   keine echten Produktnamen oder Herstellerlogos. Die Filiale heißt im Spiel **„SPARFIX“** (fiktiv).
-   Aufbau, Möbel und Stimmung sollen dem Video entsprechen, Namen und Logos nicht.
-2. **Einheiten:** 1 Blender-Einheit = 1 Meter. Z zeigt nach oben. Eingangsfront zeigt nach **−Y**.
-3. **Alles per Skript**, reproduzierbar: `tools/blender/build_sparfix.py` baut die Szene von leer auf.
-4. **Low-Poly / spieltauglich:** Boxen, Zylinder, einfache Drahtgitter als dünne Stäbe oder Alpha-Textur.
-5. Nichts erfinden, was hier als [Video] steht. Alles mit [Inference] darf angepasst werden.
+1. **Keine echte Marke:** kein Lidl-Logo, kein Lidl-Schriftzug, kein Logo-Farbkreis. Schilder tragen den fiktiven Namen **„SPARFIX“**.
+2. 1 Blender-Einheit = 1 m, Z nach oben, Eingangsfront zeigt nach **−Y**, Ursprung = linke vordere Innenecke.
+3. Low-Poly: Boxen, Zylinder, Drahtgitter als dünne Stäbe (Ø 4 mm) oder Plane mit Alpha-Gittertextur.
+4. Gleiche Objekte als **Linked Duplicates** (gemeinsames Mesh), z. B. Wagen, Körbe, Kartons.
+5. Nur **Principled BSDF**-Materialien.
 
 ---
 
-## 2. Realer Kontext (Quellen)
+## 2. Collections
 
-| Thema | Inhalt | Quelle |
-|---|---|---|
-| Verkaufszeitraum | F2-Feuerwerk nur 29.–31.12., bei Sonntag ab 28.12. 2026: Start Dienstag, 29.12. | [1], [2] |
-| Altersnachweis | Raketen und Batterien nur ab 18 mit Nachweis | [2] |
-| Öffnung | Berichte nennen Ansturm „um 7 Uhr morgens“, Regale „um 7:01 Uhr“ leer | [3] |
-| Schlange | „hundert Meter über den Parkplatz um kurz vor 7 Uhr“, drinnen „kaum durchgekommen“ | [4] |
-| Tempo | Anderer Vlog: „nach 2 Minuten fast alles ausverkauft“, dann Warten auf Nachschub | [5] |
-
-**[Spieldesign]** Im Spiel öffnet SPARFIX um **6:00** statt um 7:00, wie in der Spielidee festgelegt.
+`ARCH` (Gebäude) · `ENTRANCE` (Windfang) · `FIREWORKS` (Feuerwerk-Bereich) · `AISLES` (normale Regale) · `COOLING` · `CHECKOUT` · `CARTS` · `EXTERIOR` · `LIGHTS`
 
 ---
 
-## 3. Atmosphäre (aus dem Video)
+## 3. Grundriss **[Inference, außer markiert]**
 
-- Draußen: **Nacht, dichter Nebel**, orange Laternen mit Lichthof, nasser Asphalt, viele Autos. **[Video 0:40–0:58]**
-  → In Blender: Volumetric-Nebel (World Volume, geringe Dichte) für Renders. In der Engine Fog neu setzen.
-- Eingangsfront hell erleuchtet, Glas, davor Menschentraube. **[Video 0:56]**
-- Drinnen: helles, gleichmäßiges Kunstlicht, beige Fliesen, Gedränge mit Wagen, Regale leeren sich schnell. **[Video 1:06–2:05]**
-
----
-
-## 4. Grundriss und Maße
-
-Alle Maße sind **[Inference]**. Das Video zeigt keinen Gesamtgrundriss.
-Größenordnung angelehnt an einen Lidl-Neubau mit „rund 1160 Quadratmetern Verkaufsfläche“ [6]. Innenmaß **46 m × 25 m**.
+Innenmaß **46 m (X) × 25 m (Y)**, Höhe **4,5 m** (Größenordnung eines Lidl-Neubaus mit „rund 1160 Quadratmetern Verkaufsfläche“ laut [Nordkurier](https://www.nordkurier.de/regional/prignitz/neubau-ist-fertig-lidl-hat-in-perleberg-wieder-seine-pforten-geoeffnet-4016283)).
 
 ```
-            +Y (hinten: Kühlregale an der Rückwand, Lagertür)
+            +Y
    ┌──────────────────────────────────────────────────────┐ y = 25
-   │ KÜHL ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  [LAGER]│
+   │ KÜHLREGALE an der Rückwand                    [LAGER]│
    │                                                      │
-   │        ║ ║ ║ ║ ║ ║ ║ ║    normale Regalgänge          │ y = 8..21
-   │        ║ ║ ║ ║ ║ ║ ║ ║                                │
+   │          ║ ║ ║ ║ ║ ║ ║ ║   normale Regale            │ y = 8..21
    │ ┌──────────────┐                                     │
-   │ │ PYRO-ZONE    │  ← Feuerwerk-Regale + Aktionstruhen  │ x = 1..15, y = 5..14
-   │ │ (Gang 1)     │    direkt hinter dem Eingang         │
+   │ │ FEUERWERK    │                                     │ x = 1..15, y = 5..17
    │ └──────────────┘                                     │
-   │  [Windfang]          K1  K2  K3  K4  ← Kassen         │ y = 1..5
+   │ [Windfang]            K1  K2  K3  K4                 │ y = 0..5
    └──┬────────┬──────────────────────┬───────┬───────────┘ y = 0 (Glasfront)
       │EINGANG │                      │AUSGANG│
-      └────────┘                      └───────┘
    x = 0                                                x = 46
-            −Y (vorne: Wagenunterstand, Parkplatz, Schlange)
+            −Y: Wagenunterstand, Parkplatz
 ```
 
-- Raumhöhe innen **4,5 m**, Wände 0,3 m. Front (y = 0) auf ganzer Länge Glas mit Metallrahmen. **[Video: Glasfront 0:56; Länge Inference]**
-- **Eingang** links bei **x = 4** (Schiebetür, 2,4 m breit), dahinter ein **Windfang** 4 × 3 m mit Glaswänden,
-  Metall-Handlauf und **dunkelgrauer Schmutzfangmatte** auf dem ganzen Windfang-Boden. **[Video 1:02–1:06; Maße Inference]**
-- **Pyro-Zone** gleich nach dem Windfang (x = 1–15, y = 5–14). **[Video: Feuerwerk ab ca. 1:06, also Sekunden nach der Tür; Lage links/rechts Inference]**
-- Kassen vorne rechts vom Eingang, Ausgang rechts davon (x = 30). **[Inference, Kassen im Video nicht zu sehen]**
-- Gänge **2,2 m** breit. Im Video passen zwei Wagen knapp aneinander vorbei. **[Inference aus Video 2:00]**
+- Feuerwerk-Bereich direkt hinter dem Windfang. **[Video: ca. 1:06, Sekunden nach der Tür. Seite links/rechts: Inference]**
+- Gänge 2,2 m breit. **[Inference]**
 
 ---
 
-## 5. Zonen (Collections + Empties)
+## 4. Gebäude und Eingang (Platzierung)
 
-| Zone | Collection | Inhalt |
-|---|---|---|
-| Parkplatz/Schlange | `ZONE_Outside` | Parkplatz, Autos, Laternen, Wagenunterstand, Schlange |
-| Windfang | `ZONE_Entrance` | Schiebetür, Glaswände, Matte, Handlauf |
-| Pyro-Zone | `ZONE_Fireworks` | Feuerwerk-Regale, Aktionstruhen, Karton-Aufsteller, Feuerlöscher |
-| Regalgänge | `ZONE_Aisles` | normale Gondeln mit Waren |
-| Kühlwand | `ZONE_Cooling` | Kühlregale hinten |
-| Kassen | `ZONE_Checkout` | 4 Kassen |
-| Lager | `ZONE_Backroom` | Lagertür, Nachschub-Rollwagen |
+`loc` = Mittelpunkt der Box (x, y, z), `dim` = Größe (x, y, z). Alles in m.
 
----
-
-## 6. Objektliste
-
-Maße in Metern (X × Y × Z). Maße **[Inference]**, Aussehen wie angegeben.
-
-### Außen
-| Name | Anz. | Maße | Aussehen |
-|---|---|---|---|
-| `EXT_Parking` | 1 | 60 × 30 | dunkler nasser Asphalt **[Video 0:54]** |
-| `EXT_ParkLines_##` | ~30 | 0,1 × 5 | weiße Linien |
-| `EXT_Lamp_##` | 8 | Mast 6 m | Laterne, warmes Licht **[Video 0:44]** |
-| `EXT_Pylon_Sign` | 1 | 1,2 × 0,4 × 7 | Werbemast an der Einfahrt, Text „SPARFIX“ **[Video 0:42: Mast vorhanden; Inhalt fiktiv]** |
-| `EXT_Car_Placeholder_##` | 20 | 4,4 × 1,8 × 1,5 | Auto-Klötze, Parkplatz voll **[Video 0:54]** |
-| `EXT_CartShelter` | 1 | 8 × 2,5 × 2,4 | Wagenunterstand mit Dach links neben dem Eingang, Wagen in Reihe **[Video 0:48: Wagenreihe draußen; Dach Inference]** |
-| `EXT_Sign_Store` | 1 | 6 × 0,3 × 1,5 | Leuchtschild über dem Eingang, „SPARFIX“ |
-
-### Eingang
-| Name | Anz. | Maße | Aussehen |
-|---|---|---|---|
-| `ARCH_Glass_Front` | 1 | 46 × 0,05 × 3,2 | Glas mit dunkelgrauen Metallprofilen alle 2 m **[Video 0:56]** |
-| `ENT_Door_Slide_L/R` | 2 | 1,2 × 0,05 × 2,4 | Schiebetür-Flügel, öffnen nach ±X |
-| `ENT_Vestibule_Glass_##` | 3 | 4 × 0,05 × 2,4 | Windfang-Glaswände **[Video 1:04: Glas + Metallrahmen]** |
-| `ENT_Handrail` | 1 | 3,5 × 0,05 × 1,0 | Metall-Handlauf am Windfang **[Video 1:04]** |
-| `ENT_Mat` | 1 | 4 × 3 × 0,01 | dunkelgraue Rippen-Schmutzfangmatte **[Video 1:02]** |
-
-### Pyro-Zone (Kern des Levels)
-| Name | Anz. | Maße | Aussehen |
-|---|---|---|---|
-| `FW_Shelf_##` | 6 | 6 × 0,9 × 1,6 | **dunkelgraues Metallregal**, 3 Böden, **Rückwand in heller Holzoptik**, auf den Böden **schräge Drahtgitter-Körbe mit Trennstäben** **[Video 1:30–2:00]** |
-| `FW_Shelf_Basket_##` | je Boden 4 | 1,4 × 0,8 × 0,25 | Drahtkorb, vorne niedriger als hinten (schräg) **[Video 1:36]** |
-| `FW_PriceTag_##` | je Korb 1 | 0,12 × 0,01 × 0,07 | **weiße Preisschilder** an der Bodenkante **[Video 1:40]** |
-| `FW_PromoChest_##` | 3 | 2,0 × 0,9 × 0,85 | niedrige Aktionstruhe, oben offene Ablage mit grauem Rand, **Front bedruckt (gelb mit blauen Kreisen)**, Text fiktiv z. B. „GROSSE AUSWAHL“ **[Video 1:08: Truhe + bedruckte Front; Wortlaut fiktiv]** |
-| `FW_CardboardDisplay_##` | 4 | 0,6 × 0,4 × 1,6 | hoher Karton-Aufsteller, kräftig bedruckt (blau/lila bzw. gelb) **[Video 1:08 links, 1:30]** |
-| `FW_FireExtinguisher_##` | 2 | Ø 0,15 × 0,55 | **roter Feuerlöscher** an der Stirnseite der Feuerwerk-Regale **[Video 1:32, 2:02]** |
-| `FW_Sign_Hanging` | 1 | 2 × 0,02 × 0,6 | Hängeschild „SILVESTER“ **[Inference]** |
-
-### Feuerwerk-Artikel (Instanzen, fiktive Bedruckung)
-| Name | Maße | Hinweis |
-|---|---|---|
-| `FW_Item_Battery_S/M/L` | 0,25 / 0,35 / 0,5 Würfel | bunte Kartons, im Video viele dunkle Kartons mit Neonfarben **[Video 2:30]** |
-| `FW_Item_Compound` | 0,6 × 0,4 × 0,35 | große flache Box |
-| `FW_Item_Rocketset` | 0,9 × 0,25 × 0,12 | lange Packung, im Video in den Wagen ragend **[Video 1:20]** |
-| `FW_Item_Fountain` | Ø 0,15 × 0,35 | Zylinder (Fontäne/Vulkan) **[Video 2:36: Zylinder-Artikel]** |
-| `FW_Item_Crackers` | 0,3 × 0,2 × 0,1 | kleine Packung |
-
-### Innen allgemein
-| Name | Anz. | Maße | Aussehen |
-|---|---|---|---|
-| `ARCH_Floor` | 1 | 46 × 25 | **helle beige-graue Großfliesen** (ca. 0,6 × 0,6), leicht glänzend **[Video 1:04, 2:00; Fliesenmaß Inference]** |
-| `SHELF_Gondola_##` | 16 | 10 × 1,0 × 1,8 | normale Warenregale, gleiches Metallgrau, Holzoptik-Rückwand **[Inference: wie Pyro-Regale]** |
-| `SHELF_Cooler_##` | 8 | 5 × 1,0 × 2,0 | Kühlregale hinten **[Inference]** |
-| `PROD_Box_Generic_##` | viele | 0,3–0,5 | Warenkartons (Instanzen) |
-| `CHK_Counter_K#` | 4 | 4,5 × 1,0 × 0,9 | Kassen **[Inference, nicht im Video]** |
-| `CART_Shopping_##` | 25 | 1,0 × 0,55 × 1,0 | **Metallgitter-Wagen**, blauer/grauer Griff, 4 Räder **[Video 0:48, 1:24]**; eine Quelle + Linked Duplicates |
-| `TROLLEY_Restock` | 1 | 1,2 × 0,8 × 1,2 | Nachschub-Rollwagen **[Inference]** |
+| Name | Collection | loc | dim | Material | Grundlage |
+|---|---|---|---|---|---|
+| `ARCH_Floor` | ARCH | (23, 12.5, 0) | (46, 25, 0.02) | `MAT_Floor_Tile` | [Video] Fliesen |
+| `ARCH_Ceiling` | ARCH | (23, 12.5, 4.5) | (46, 25, 0.05) | `MAT_Ceiling` | [Inference] |
+| `ARCH_Wall_Back` | ARCH | (23, 25.15, 2.25) | (46.6, 0.3, 4.5) | `MAT_Wall` | [Inference] |
+| `ARCH_Wall_Left` | ARCH | (-0.15, 12.5, 2.25) | (0.3, 25, 4.5) | `MAT_Wall` | [Inference] |
+| `ARCH_Wall_Right` | ARCH | (46.15, 12.5, 2.25) | (0.3, 25, 4.5) | `MAT_Wall` | [Inference] |
+| `ARCH_Front_Parapet` | ARCH | (23, -0.15, 3.85) | (46.6, 0.3, 1.3) | `MAT_Wall` | [Inference] Wand über dem Glas |
+| `ARCH_Glass_Front` | ARCH | (23, 0, 1.6) | (46, 0.03, 3.2) | `MAT_Glass` | [Video 0:56] |
+| `ARCH_Glass_Mullion_##` | ARCH | x = 0, 2, 4 … 46; y = 0; z = 1.6 | (0.08, 0.1, 3.2) | `MAT_Frame_Metal` | [Video] Profile; Abstand Inference |
+| `ENT_Door_L` | ENTRANCE | (3.4, -0.05, 1.2) | (1.2, 0.04, 2.4) | `MAT_Glass` | [Video] Schiebetür |
+| `ENT_Door_R` | ENTRANCE | (4.6, -0.05, 1.2) | (1.2, 0.04, 2.4) | `MAT_Glass` | [Video] |
+| `ENT_Vestibule_Side_L` | ENTRANCE | (2, 1.5, 1.2) | (0.03, 3, 2.4) | `MAT_Glass` | [Video 1:02] Glaswand |
+| `ENT_Vestibule_Side_R` | ENTRANCE | (6, 1.5, 1.2) | (0.03, 3, 2.4) | `MAT_Glass` | [Video 1:02] |
+| `ENT_Vestibule_Frame_##` | ENTRANCE | Kanten der Glaswände | (0.06, 0.06, 2.4) | `MAT_Frame_Metal` | [Video] |
+| `ENT_Handrail` | ENTRANCE | (5.9, 1.5, 1.0) | Rohr Ø 0.04, Länge 2.8 (entlang Y), 3 Pfosten | `MAT_Frame_Metal` | [Video 1:02] |
+| `ENT_Mat` | ENTRANCE | (4, 1.5, 0.012) | (4, 3, 0.01) | `MAT_Mat_Dark` | [Video 1:00] |
+| `EXT_Sign_Store` | EXTERIOR | (4, -0.2, 3.9) | (5, 0.2, 1.0) | `MAT_Brand_Green` + Text „SPARFIX“ (Text-Objekt, weiß) | fiktiv |
 
 ---
 
-## 7. Pyro-Zone im Detail
+## 5. Feuerwerk-Bereich (Platzierung)
+
+### 5.1 Feuerwerk-Regal `FW_Shelf` (Aufbau eines Moduls) **[Video 1:12–2:05; Maße Inference]**
+
+Ein Modul ist **2,0 m breit, 0,9 m tief, 1,6 m hoch**:
+- 2 Seitenwangen: Box (0.04, 0.9, 1.6), `MAT_Shelf_DarkMetal`
+- Rückwand: Box (2.0, 0.02, 1.5), `MAT_Shelf_WoodBack` (helle Holzoptik)
+- Sockel: Box (2.0, 0.9, 0.12), `MAT_Shelf_DarkMetal`
+- 3 Böden auf z = 0.12 / 0.62 / 1.12: Box (2.0, 0.85, 0.03), `MAT_Shelf_DarkMetal`
+- Auf jedem Boden **3 Drahtkörbe** `FW_Basket` nebeneinander, je (0.64, 0.8, 0.22), **vorne 0,10 m hoch, hinten 0,22 m** (schräg), aus Stäben, `MAT_Shelf_DarkMetal`; je Korb 2 Trennstäbe längs
+- Je Korb ein **Preisschild** `FW_PriceTag` (0.10, 0.005, 0.06) an der Bodenvorderkante, `MAT_PriceTag` (weiß)
+
+Doppelregal = zwei Module Rücken an Rücken (gemeinsame Rückwand, Tiefe gesamt 1,8 m). Gänge zwischen den Reihen ca. 1,8–2,3 m.
+
+| Name | loc (Mitte Sockel-Unterkante) | Rotation Z | Module | Grundlage |
+|---|---|---|---|---|
+| `FW_Shelf_Wall_A` | (5, 16.55, 0) | 180° | 4 nebeneinander (8 m) an der Wand hinter dem Bereich | [Inference] |
+| `FW_Shelf_Double_B` | (8, 12.9, 0) | 0° | 3 Doppelmodule (6 m) | [Inference] |
+| `FW_Shelf_Double_C` | (8, 8.9, 0) | 0° | 3 Doppelmodule (6 m) | [Inference] |
+
+### 5.2 Weitere Möbel
+
+| Name | loc | dim | Material | Grundlage |
+|---|---|---|---|---|
+| `FW_PromoChest_01..03` | x = 3.5 / 6 / 8.5, y = 5.8, z = 0.425 | (2.2, 0.9, 0.85) | Korpus `MAT_Promo_Yellow`, Front mit blauen Kreisflächen `MAT_Promo_Blue`, oberer Rand (0.05 hoch) `MAT_Frame_Metal`, oben offene Mulde 0.15 tief | [Video 1:08] Truhe mit bedruckter Front. Schrift fiktiv („GROSSE AUSWAHL“), kein Logo |
+| `FW_CardboardDisplay_01..04` | x = 1.2 / 1.2 / 13 / 13.7, y = 6.5 / 8 / 6 / 6, z = 0.8 | (0.6, 0.4, 1.6) | 2× `MAT_Display_Purple`, 2× `MAT_Promo_Yellow` | [Video 1:08 links: blau/lila; 1:30: gelb] |
+| `FW_FireExtinguisher_01..02` | an den Stirnseiten von B und C: (4.9, 12.9, 0.9) und (4.9, 8.9, 0.9) | Zylinder Ø 0.15 × 0.55 + Wandhalter | `MAT_Extinguisher_Red` | [Video 1:34, 2:02] |
+| `FW_Sign_Hanging` | (8, 11, 3.2) | (2.4, 0.02, 0.6), an 2 Seilen von der Decke | `MAT_Brand_Orange` + Text „SILVESTER“ | [Inference] |
+
+### 5.3 Feuerwerk-Kartons (Deko auf Regalen/Truhen)
+
+Als Linked Duplicates, leicht zufällig gedreht (±5°) und versetzt. Bedruckung nur Farbe, keine echten Labels.
+
+| Name | dim | Farbe | Verteilung | Grundlage |
+|---|---|---|---|---|
+| `FW_Box_S` | (0.25, 0.25, 0.2) | dunkel mit Neon (`MAT_FW_Black` + Kante `MAT_FW_Pink`) | 2–4 pro Korb | [Video 2:30] dunkle Kartons mit Neonfarben |
+| `FW_Box_M` | (0.35, 0.35, 0.25) | `MAT_FW_Blue` / `MAT_FW_Red` | 1–2 pro Korb | [Inference] |
+| `FW_Box_L` | (0.6, 0.4, 0.35) | `MAT_FW_Gold` / `MAT_FW_Black` | 3–5 pro Truhe | [Inference] |
+| `FW_Rocketset` | (0.9, 0.25, 0.12) | `MAT_FW_Red` | einige auf den Truhen | [Video 1:20] lange Packungen |
+| `FW_Fountain` | Zylinder Ø 0.15 × 0.35 | `MAT_FW_Black` + Deckel `MAT_FW_Gold` | Gruppen à 4 | [Video] Zylinder-Artikel |
+
+Optionale zweite Variante „ausverkauft“: nur 0–1 Karton pro Korb. **[Video 1:30–2:05]**
+
+---
+
+## 6. Restlicher Laden (Platzierung) **[alles Inference, nicht im Video]**
+
+| Name | loc | dim / Anzahl | Material |
+|---|---|---|---|
+| `SHELF_Gondola_01..16` | 8 Doppelreihen ab x = 18, Abstand 3,0 m in X, Mitte y = 14.5, entlang Y ausgerichtet | je (1.8, 12, 1.8), Aufbau wie `FW_Shelf`, aber ohne Drahtkörbe | `MAT_Shelf_DarkMetal` + `MAT_Shelf_WoodBack` |
+| `PROD_Box_##` | auf den Gondel-Böden | Kartons 0.3–0.5 m, Linked Duplicates | `MAT_Cardboard` + 4 Akzentfarben |
+| `SHELF_Cooler_01..08` | Reihe an der Rückwand, y = 24.4, x = 3 … 38 | je (5, 1.0, 2.0), Glasfront, innen Emissive kühlweiß | `MAT_Cooler_White`, `MAT_Glass` |
+| `ARCH_Door_Backroom` | (43, 24.98, 1.1) | (1.8, 0.05, 2.2) | `MAT_Frame_Metal` |
+| `CHK_Counter_K1..K4` | x = 22 / 25 / 28 / 31, y = 3, z = 0.45 | je (1.0, 4.5, 0.9), Laufband (0.5, 2.5, 0.02) dunkel, Kassenbox (0.4, 0.4, 0.3) | `MAT_Counter`, `MAT_Belt_Dark` |
+
+---
+
+## 7. Einkaufswagen und Außenbereich
+
+| Name | loc | dim / Anzahl | Material | Grundlage |
+|---|---|---|---|---|
+| `CART_Shopping` | Quelle bei (0, 0, 0), versteckt | Korb (1.0, 0.55, 0.45) aus Gitterstäben auf z = 0.45–0.9, Griff Rohr in z = 1.0 mit Kunststoffgriff, Fahrgestell, 4 Räder Ø 0.12 | `MAT_Cart_Wire`, Griff `MAT_Cart_Handle` | [Video 0:48, 1:24] Metallgitter-Wagen |
+| `CART_Row_01..20` | Reihe ab (-8, -2, 0) nach −X, Abstand 0,30 m (ineinandergeschoben) | 20 Linked Duplicates | — | [Video 0:48] Reihe draußen; Abstand Inference |
+| `CART_Inside_01..06` | locker im Feuerwerk-Bereich und Gang verteilt, zufällig gedreht | 6 Linked Duplicates | — | [Video 1:04, 2:00] |
+| `EXT_CartShelter` | (-9, -2, 1.2) | Dach (8, 2.5, 0.08) auf 4 Pfosten Ø 0.08, Höhe 2.4 | `MAT_Frame_Metal` | [Inference] |
+| `EXT_Parking` | (23, -15, 0) | (70, 30, 0.02) | `MAT_Asphalt_Wet` | [Video 0:54] |
+| `EXT_ParkLines_##` | Reihen bei y = -8 und y = -20, alle 2,5 m in X | (0.1, 5, 0.005) | `MAT_Line_White` | [Inference] |
+| `EXT_Lamp_01..08` | Raster über dem Parkplatz, y = -6 und -24, x = 0, 15, 30, 45 | Mast Zylinder Ø 0.12 × 6, Kopf Box (0.6, 0.25, 0.15) | `MAT_Frame_Metal` | [Video 0:44] |
+| `EXT_Pylon_Sign` | (52, -28, 3.5) | (1.2, 0.4, 7), oben Leuchtkasten mit „SPARFIX“ | `MAT_Brand_Green` | [Video 0:42] Mast vorhanden; Inhalt fiktiv |
+| `EXT_Car_##` | 20 Stück auf Parkplätzen, zufällige Farbe | Box (4.4, 1.8, 1.0) + Kabine (2.2, 1.6, 0.5) | `MAT_Car_##` | [Video 0:54] Parkplatz voll |
+
+---
+
+## 8. Materialien
+
+| Material | Base Color | Weitere Werte | Grundlage |
+|---|---|---|---|
+| `MAT_Floor_Tile` | `#CFC6B8` | Roughness 0.35; optional Fugenraster 0,6 m | [Video] beige, glänzend; Rastermaß Inference |
+| `MAT_Wall` | `#EDEDED` | Roughness 0.8 | [Inference] |
+| `MAT_Ceiling` | `#F2F2F2` | Roughness 0.9 | [Inference] |
+| `MAT_Glass` | `#FFFFFF` | Transmission 1.0, Roughness 0.05 | [Video] |
+| `MAT_Frame_Metal` | `#5A5E62` | Metallic 0.8, Roughness 0.4 | [Video] |
+| `MAT_Mat_Dark` | `#2A2A2A` | Roughness 0.95 | [Video] |
+| `MAT_Shelf_DarkMetal` | `#3A3D40` | Metallic 0.6, Roughness 0.45 | [Video] |
+| `MAT_Shelf_WoodBack` | `#C9B08A` | Roughness 0.7 | [Video] helle Holzoptik |
+| `MAT_PriceTag` | `#FFFFFF` | Roughness 0.6 | [Video] |
+| `MAT_Promo_Yellow` | `#F5D000` | Roughness 0.6 | [Video] |
+| `MAT_Promo_Blue` | `#1F3A93` | Roughness 0.6 | [Video] |
+| `MAT_Display_Purple` | `#4B2C8F` | Roughness 0.6 | [Video] blau/lila Aufsteller |
+| `MAT_Extinguisher_Red` | `#C62828` | Roughness 0.3 | [Video] |
+| `MAT_Cart_Wire` | `#B8BCC0` | Metallic 0.9, Roughness 0.3 | [Video] |
+| `MAT_Cart_Handle` | `#2F4F8F` | Roughness 0.5 | [Inference] |
+| `MAT_Cardboard` | `#B0855A` | Roughness 0.85 | [Inference] |
+| `MAT_FW_Black/Pink/Blue/Red/Gold` | `#151515` / `#FF2D95` / `#1565C0` / `#D32F2F` / `#D4A017` | Roughness 0.5 | [Video] bunt/neon; Werte Inference |
+| `MAT_Brand_Green` / `MAT_Brand_Orange` | `#2E7D32` / `#FF8F00` | — | fiktive SPARFIX-Farben |
+| `MAT_Cooler_White`, `MAT_Counter`, `MAT_Belt_Dark` | `#E8E8E8`, `#9E9E9E`, `#202020` | — | [Inference] |
+| `MAT_Asphalt_Wet` | `#2B2B2B` | Roughness 0.2 | [Video] nass |
+| `MAT_Line_White` | `#E0E0E0` | Roughness 0.6 | [Inference] |
+
+---
+
+## 9. Licht und Umgebung
+
+| Objekt | Typ | Werte | Grundlage |
+|---|---|---|---|
+| `LIGHT_Panel_##` | Area, 1.2 × 0.6 m | Raster alle 4 m in X und Y auf z = 4.45, 5000 K, ~150 W je Panel (an Render anpassen) | [Video] hell und gleichmäßig; Raster Inference |
+| `LIGHT_Lamp_##` | Spot nach unten, an jedem `EXT_Lamp` | 3000 K, ~800 W, Spot-Winkel 100° | [Video 0:44] warm |
+| `LIGHT_Cooler_##` | Emission im Kühlregal | Strength 3, kühlweiß | [Inference] |
+| World | Farbe `#05070D`, Stärke 0.3 | Nacht | [Video] |
+| World Volume | Principled Volume, Density 0.015–0.03, Farbe hellgrau | dichter Nebel draußen | [Video 0:40–0:58] |
+
+Kameras für Kontrollrenders: `CAM_Top` (über der Mitte, orthografisch), `CAM_Entrance` (draußen bei (4, -10, 1.7), Blick auf den Eingang), `CAM_Fireworks` (bei (4, 3, 1.7), Blick in den Feuerwerk-Bereich).
+
+---
+
+## 10. Skript-Gliederung
 
 ```
-   y=14 ┌────────────────────────────────────┐
-        │ FW_Shelf_01  FW_Shelf_02  (Rücken an Wand)
-        │                                     │
-   y=11 │ FW_Shelf_03 ║ FW_Shelf_04 ← Doppelregal (beidseitig)
-        │   [Löscher]  ║  [Löscher]          │
-    y=8 │ FW_Shelf_05 ║ FW_Shelf_06 ← Doppelregal
-        │                                     │
-    y=6 │ [Chest_01] [Chest_02] [Chest_03]  [Display ×4]
-        └────────────────────────────────────┘
-       x=1                                 x=15
-        ↑ vom Windfang kommt man hier bei x≈4 an
-```
-- Anordnung ist **[Inference]**. Aus dem Video belegt sind nur die Möbeltypen und dass sie gleich hinter dem Eingang stehen.
-- Jeder Drahtkorb und jede Truhe bekommt Custom Properties:
-  `item_type` (`battery_s|battery_m|battery_l|compound|rocketset|fountain|crackers`), `stock` (z. B. 6–30), `price_eur` (fiktiv).
-- Für jeden Korb zwei Zustände: voll und `_Empty` (leerer Korb mit Preisschild). Die Engine schaltet bei `stock = 0` um.
-  **[Video 1:30–2:05: genau dieser Zustand, leere Drahtkörbe mit Preisschildern]**
-
----
-
-## 8. Materialien, Farben, Licht
-
-| Material | Farbe (Hex) | Wofür | Grundlage |
-|---|---|---|---|
-| `MAT_Shelf_DarkMetal` | `#3A3D40`, Metallic 0,6 | Regale, Drahtkörbe | [Video] dunkelgrau |
-| `MAT_Shelf_WoodBack` | `#C9B08A` | Regal-Rückwände | [Video] helle Holzoptik |
-| `MAT_PriceTag` | `#FFFFFF` | Preisschilder | [Video] |
-| `MAT_Floor_Tile` | `#CFC6B8`, Rauheit 0,35 | Boden | [Video] beige-grau, glänzend |
-| `MAT_Mat_Dark` | `#2A2A2A` | Schmutzfangmatte | [Video] |
-| `MAT_Glass` | Transmission 1,0 | Front, Windfang | [Video] |
-| `MAT_Frame_Metal` | `#5A5E62` | Fensterprofile, Handlauf | [Video] |
-| `MAT_Promo_Yellow` / `MAT_Promo_Blue` | `#F5D000` / `#1F3A93` | Aktionstruhen-Front, Karton-Displays | [Video] gelb-blaue Druckfront. Nur als Fläche/Muster nutzen, **kein Logo-Kreis im Lidl-Stil** |
-| `MAT_Extinguisher_Red` | `#C62828` | Feuerlöscher | [Video] |
-| `MAT_Cart_Wire` | `#B8BCC0`, Metallic 0,9 | Einkaufswagen | [Video] |
-| `MAT_Brand_Primary` / `Accent` | `#2E7D32` / `#FF8F00` | SPARFIX-Schilder (fiktiv) | [Spieldesign] |
-| `MAT_Asphalt_Wet` | `#2B2B2B`, Rauheit 0,2 | Parkplatz | [Video] |
-
-Nur **Principled BSDF** (sauberer glTF-Export).
-
-**Licht:**
-- Innen: Area-Lights an der Decke alle ~4 m, kühlweiß ~5000 K, gleichmäßig hell. **[Video: helle, gleichmäßige Ausleuchtung; Raster Inference]**
-- Außen: Welt fast schwarz-blau `#05070D`, 8 Laternen als Point/Spot Lights, warm ~3000 K. **[Video]**
-- Nebel: World Volume (Principled Volume, Dichte ca. 0,02) nur für Blender-Renders. **[Video: dichter Nebel]**
-
----
-
-## 9. Gameplay-Marker (Empties)
-
-| Name | Ort | Bedeutung |
-|---|---|---|
-| `SPAWN_Player_Queue` | x = 4, y = −5 | Spieler-Spawn in der Menschentraube vor der Tür |
-| `QUEUE_Point_##` (01–40) | locker verteilt vor der Front, dann über den Parkplatz | NPC-Plätze. Im Video eher **Traube** als ordentliche Reihe **[Video 0:56]** |
-| `POI_CartShelter` | Mitte `EXT_CartShelter` | Wagen draußen nehmen |
-| `TRIGGER_Doors_Open` | x = 4, y = 0 | Türen öffnen um 6:00 **[Spieldesign]** |
-| `POI_Fireworks_Entry` | x = 4, y = 6 | Beginn der Pyro-Zone |
-| `POI_Checkout_K1..K4` | vor jeder Kasse | Kassen |
-| `SPAWN_Restock_Worker` | Lagertür | Nachschub-NPC |
-| `EXIT_Store` | Ausgang x = 30, y = −1 | rausgehen → nächsten Laden wählen |
-
----
-
-## 10. Skript-Struktur (bpy) und Export
-
-```
-tools/blender/build_sparfix.py
-  clear_scene()
-  make_collections()            # ZONE_* aus Abschnitt 5
-  make_materials() -> dict      # Abschnitt 8
-  build_architecture()          # Boden, Wände, Decke, Glasfront
-  build_entrance()              # Schiebetür, Windfang, Handlauf, Matte
-  build_fireworks_zone()        # Regale mit Drahtkörben, Truhen, Displays, Löscher, Artikel, Custom Props, voll/leer
-  build_aisles()                # normale Gondeln + Waren-Instanzen, Kühlwand
-  build_checkout()
-  build_carts()                 # 1 Quellwagen + Linked Duplicates im Wagenunterstand und im Laden
-  build_exterior()              # Parkplatz, Laternen, Autos, Mast, Wagenunterstand
-  place_markers()
-  setup_lights_world()          # inkl. Nebel nur für Render
-  export(path)
+clear_scene()
+make_collections()
+mats = make_materials()
+build_architecture(mats)     # Abschnitt 4
+build_entrance(mats)         # Abschnitt 4
+build_fireworks(mats)        # Abschnitt 5
+build_store_rest(mats)       # Abschnitt 6
+build_carts(mats)            # Abschnitt 7
+build_exterior(mats)         # Abschnitt 7
+setup_lights_world()         # Abschnitt 9
+add_cameras()
+save_blend("assets/levels/sparfix.blend")
+render_previews("renders/")   # top, entrance, fireworks
+export_glb("assets/levels/sparfix.glb")
 ```
 
-- Ausführen: `blender --background --python tools/blender/build_sparfix.py`
-- Mit `bpy.data.meshes` / `bpy.data.objects` bauen statt vieler `bpy.ops`-Aufrufe. **[Inference]**
-- Blender-Version oben im Skript als Kommentar festhalten. **[Unverified]** welche Version Fabian nutzt.
-- Export: **glTF 2.0 Binary** `assets/levels/sparfix_29-12.glb` mit
-  `bpy.ops.export_scene.gltf(filepath=..., export_format='GLB', export_extras=True)`
-  (`export_extras` nimmt die Custom Properties mit). Zusätzlich `.blend` speichern. FBX nur bei Unity.
-  Die Engine ist noch offen, deshalb erst einmal glTF.
+- Meshes über `bpy.data` bauen statt vieler `bpy.ops`-Aufrufe (schneller im Hintergrundmodus). **[Inference]**
+- Skalierung vor dem Export anwenden.
+- Export: `bpy.ops.export_scene.gltf(filepath=..., export_format='GLB')`.
+- Die Blender-Version oben im Skript festhalten. **[Unverified]:** welche Version installiert ist.
 
 ---
 
-## 11. Abnahme-Checkliste
+## 11. Abnahme
 
-- [ ] Skript läuft im Hintergrundmodus fehlerfrei (Ausgabe zeigen).
-- [ ] Kein Lidl-Name, -Logo oder Logo-Farbkreis. Nur „SPARFIX“.
-- [ ] Feuerwerk steht **drinnen**, gleich hinter dem Windfang, in dunklen Metallregalen mit Drahtkörben, auf Aktionstruhen und in Karton-Displays.
-- [ ] Einkaufswagen stehen draußen im Wagenunterstand.
-- [ ] Jeder Korb/jede Truhe hat `item_type`, `stock`, `price_eur` und eine leere Variante.
-- [ ] Alle Marker aus Abschnitt 9 sind vorhanden.
-- [ ] `.glb` exportiert, neu importiert, Objektanzahl stimmt.
-- [ ] Renders: `renders/sparfix_top.png`, `renders/sparfix_entrance.png` (mit Nebel), `renders/sparfix_fireworks.png`.
-- [ ] Ehrlicher Bericht, was gebaut, was offen und was ungetestet ist.
-
----
-
-## Quellen
-
-- **Vorbild-Video:** [PyroStop: Unsere Lidl Einkaufstour 2024/2025 (YouTube)](https://www.youtube.com/watch?v=Ag8eSMPFIYI), angesehen über YouTube-Vorschaubilder am 06.12.2026.
-1. [§ 22 Abs. 1, 1. SprengV](https://www.gesetze-im-internet.de/sprengv_1/__22.html)
-2. [drohnen.de: Lidl Feuerwerk 2026/2027](https://www.drohnen.de/74573/lidl-oeffnungszeiten-feuerwerksverkauf-2025-2026-zeiten-tipps-nachlieferung/) (Sekundärquelle)
-3. [echo24: Videos zeigen Kunden-Ansturm bei Lidl, Kaufland und Co.](https://www.echo24.de/verbraucher/start-silvester-feuerwerk-video-kunden-ansturm-lidl-kaufland-rakete-boeller-regal-leer-93489098.html)
-4. [Schwäbische: „Nur krank“: Szenen aus Lidl-Markt](https://www.schwaebische.de/panorama/nur-krank-szenen-aus-lidl-markt-sorgen-fuer-unverstaendnis-4230063)
-5. [YouTube: Silvester FEUERWERK EINKAUFSTOUR 2024/25 (PyroHigh)](https://www.youtube.com/watch?v=zG4U5gIeOzk)
-6. [Nordkurier: Lidl in Perleberg hat Neubau eröffnet](https://www.nordkurier.de/regional/prignitz/neubau-ist-fertig-lidl-hat-in-perleberg-wieder-seine-pforten-geoeffnet-4016283)
-
-Weitere Video-Kontexte: `docs/recherche-einkaufstouren.md`.
+- [ ] Das Skript läuft ohne Fehler durch.
+- [ ] Kein Lidl-Name und kein Logo, nur „SPARFIX“.
+- [ ] Feuerwerk steht drinnen, gleich hinter dem Windfang: Metallregale mit schrägen Drahtkörben und Preisschildern, Aktionstruhen mit gelb-blauer Front, Karton-Aufsteller und Feuerlöscher.
+- [ ] Wagenreihe draußen, Glasfront, Windfang mit Matte und Handlauf.
+- [ ] `.blend`, `.glb` und 3 Kontrollrenders liegen vor.
