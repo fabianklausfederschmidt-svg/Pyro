@@ -17,7 +17,7 @@ Methode: Video im eingebauten Browser geöffnet. Ausgewertet wurden die YouTube-
 | 17:50–21:50 | Aldi | Aldi-Logo an der Fassade (17:50) und an den Aktionstruhen (18:40) |
 | 23:00–33:50 | weitere Läden, Kette nicht sicher erkannt [Unverified] | |
 
-Für SPARFIX zählen die Lidl-Teile (5:30–8:50 und 13:20–16:20). Der Aldi-Teil ist nur Vergleich.
+Ausgewertet sind **nur die Lidl-Teile** (5:30–8:50 und 13:20–16:20). Die anderen Läden sind nur zur Abgrenzung genannt und fließen nirgends ein.
 
 ## Gesehen (Lidl)
 - 8:30–8:50: Eingang über eine Schiebetür mit Schmutzfangmatte, dahinter ein Windfang mit einer zweiten Glastür. Plakat an der Windfang-Wand.
@@ -29,9 +29,6 @@ Für SPARFIX zählen die Lidl-Teile (5:30–8:50 und 13:20–16:20). Der Aldi-Te
 - 15:10–15:20: Kühl-Gang: rechts eine lange Glastür-Kühlwand, links eine niedrige Truhe mit Glasdeckel (Insel). Gangbreite geschätzt 2,5–3 m [Inference].
 - 15:40–15:50: Wandbereich mit Regalen unter einer Holzoptik-Blende und eine graue Tür (vermutlich Lager) [Inference].
 - 16:00–16:10: Kasse mit Band, dahinter Wand mit Logo, Notausgangstür, Feuerlöscher.
-
-## Gesehen (Aldi, nur Vergleich)
-- 18:10–20:50: Feuerwerk in langen Reihen roter „Aktion“-Truhen mit zweistöckigen Drahtkörben obendrauf, mitten im Hauptgang. Gegenüber lange Regale (Wein, Drogerie).
 
 ## Nicht gesehen / Annahme [Inference]
 - Gesamtgröße des Markts, Zahl der Gondeln, Gangbreiten, Lage von Eingang und Kasse zueinander. Im Video gibt es keinen Überblick über den ganzen Grundriss.

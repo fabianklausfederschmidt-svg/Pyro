@@ -101,7 +101,7 @@ Gang zwischen Stufenregal und Inseln: y 1,7–4,2 (2,5 m).
 
 ### 3.4 Vorderer Quergang
 - y 6,1–9,5 über die ganze Breite (3,4 m). Östlicher Teil ist zugleich Warteraum vor den Kassen.
-- Über jedem vorderen Kopfregal ein **rotes Hängeschild** 0,8 × 0,02 × 0,4 (`MAT_Price_Offer`, weiße Schrift „AKTION“), Unterkante z 2,6. **[gesehen: rote Schilder in einer Reihe über den Gondelköpfen]**
+- Über jedem vorderen Kopfregal ein **rotes Hängeschild** 0,8 × 0,02 × 0,4 (`MAT_Price_Offer`, weiße Schrift „AUS DEM PROSPEKT“), Unterkante z 2,6. **[gesehen: rote Schilder in einer Reihe über den Gondelköpfen]**
 
 ### 3.5 Zone GONDELN (`Z_GONDELN`)
 - **Wandregal links (WL):** halbe Gondel (nur eine Seite, Lochblech an der Wand), x 0,3–0,8, y 10,1 … y_G, Front nach +X. **[gesehen: Wandregal an der Seitenwand mit Bildstreifen darüber]**
