@@ -34,4 +34,5 @@ Stand: 07.12.2026. Godot-Doku in Version 4.7 als Quelltext (`_sources/*.rst.txt`
 - Ob Godot `EXT_mesh_gpu_instancing` und Draco-Kompression zuverlässig liest.
 - Ob Blender Collection-Instanzen im glTF auflöst.
 - Startwerte für Licht, Texturgrößen, Draw-Call-Ziel, Visibility Range, TAA-Unschärfe.
-- GDScript nicht in Godot getestet (kein Godot im Cloud-Container).
+- GDScript (player.gd, lichter_anlegen.gd) und Blender-Skript (Kollisionsboxen) nicht ausgeführt (kein Godot/Blender im Cloud-Container).
+- Seit 07.12.2026 abends: Anleitung als Klick-Anleitung für Fabian selbst, nicht mehr als Terminal-Auftrag.

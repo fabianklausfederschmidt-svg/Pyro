@@ -1,135 +1,279 @@
-# AUFTRAG AN DICH (Terminal-Agent, Claude Code auf Fabians Windows-PC)
+# SPARFIX-Markt in Godot begehbar machen – Anleitung zum Nachklicken
 
-Fabian will den Blender-Markt „SPARFIX“ wie in einem Spiel zu Fuß begehen. In Blender ruckelt es, Texturen und Licht wirken schlecht. Ziel: Szene sauber als `.glb` exportieren und in **Godot 4.7** mit First-Person-Figur, gebackenem Licht und Kollisionen begehbar machen.
+Diese Anleitung ist für dich zum Selbermachen: Du gehst sie von oben nach unten durch. Menü- und Buttonnamen stehen auf **Englisch**, so wie sie in Blender und Godot angezeigt werden. Skripte, die du brauchst, stehen direkt im Text zum Kopieren.
 
-**Was du automatisch erledigst (soweit möglich):**
-1. Blender-Projekt finden (vermutlich im Ordner `lidl-blender` im Benutzerordner; sonst Fabian fragen). Die `.blend` **nicht verändern**: immer mit einer Kopie arbeiten (`<name>_godot.blend`).
-2. Szene per Blender-Python im Hintergrund prüfen (`blender --background <datei> --python <skript>`) und einen kurzen Bericht ausgeben: Collections, Anzahl Objekte, Dreiecke gesamt, Objekte mit Maßstab ≠ 1 oder negativem Maßstab, Text-/Kurvenobjekte, Materialien ohne Principled BSDF oder mit prozeduralen Knoten, Bilder größer als 2048 px.
-3. `tools/export_godot.py` schreiben und ausführen (Abschnitt B): erzeugt Kollisionsboxen und exportiert **zwei** Dateien: `sparfix_bau.glb` (Gebäude + Möbel + Kollision) und `sparfix_waren.glb` (Produkte). Welche Collections Ware sind, aus den Collection-Namen ableiten (Zonen-Collections `Z_*` = Möbel). **Ist unklar, wohin etwas gehört: Fabian fragen, nicht raten.**
-4. Bevor du `bpy.ops.export_scene.gltf(...)` aufrufst: die Parameternamen in der installierten Blender-Version prüfen (`bpy.ops.export_scene.gltf.get_rna_type().properties.keys()`), nicht aus dem Gedächtnis.
-5. Im Godot-Projekt (Fabian legt es in Schritt C2 selbst an) diese Dateien anlegen: `scripts/player.gd`, `scripts/fps_anzeige.gd`, `scenes/player.tscn`, `scenes/markt.tscn` (Abschnitte E bis G). Die `.glb` nach `modelle/` kopieren.
-6. Am Ende Fabian eine Liste geben, welche Klicks in Godot er noch selbst machen muss (Import-Einstellungen, Backen), mit den Schrittnummern aus dieser Datei.
+**Was am Ende herauskommt:** Du läufst mit W A S D und Maus durch den Markt wie in einem Spiel. Das Licht ist gebacken (sieht gut aus, kostet beim Laufen fast nichts). Wände, Regale und Kassen sind fest.
 
-**Regeln:**
-- Sprache Deutsch. Unbelegtes als [Annahme] kennzeichnen.
-- Kein echtes Logo, kein echter Markenname.
-- Blender-Oberfläche ist auf **Englisch**: Menü- und Buttonnamen stehen hier auf Englisch.
-- Koordinaten: Blender (x, y, z) mit Z oben wird in Godot zu **(x, z, −y)** mit Y oben. 1 Einheit = 1 m in beiden Programmen.
-- Stand der Versionen (07.12.2026): Godot **4.7.2** ist die neueste stabile Version, Godot 4.8 ist erst Release Candidate (Menüs können sich dort ändern). Blender: Exportdialog nach Handbuch Blender 5.3.
+**Versionen (Stand 07.12.2026):** Godot **4.7.2** ist die neueste stabile Version. Godot 4.8 ist noch nicht fertig (Release Candidate), dort können Menüs anders heißen. Der Blender-Exportdialog ist nach dem Handbuch von Blender 5.3 beschrieben.
+
+**Merkhilfe Koordinaten:** Ein Punkt (x, y, z) in Blender liegt in Godot bei **(x, z, −y)**. Grund: In Blender zeigt Z nach oben, in Godot Y. 1 Einheit = 1 Meter in beiden Programmen.
+
+**[Annahme]** steht überall dort, wo etwas nicht durch die Handbücher belegt ist (Startwerte, Erfahrungswerte).
+
+**Dauer:** grob 2–3 Stunden beim ersten Mal, Backen nicht mitgerechnet. [Annahme]
 
 ---
 
-## A. Szene in Blender vorbereiten (Fabian, mit Kopie der .blend)
+## Teil A – Blender: Szene vorbereiten
 
-**A1. Kopie anlegen.** `File > Save As…` → Name `<name>_godot.blend`. Ab hier nur in der Kopie arbeiten.
+### A1. Mit einer Kopie arbeiten
+1. Deine Markt-Datei in Blender öffnen.
+2. `File > Save As…` → Dateiname `sparfix_godot.blend` → **Save As**.
+3. Ab jetzt nur noch in dieser Kopie arbeiten. Das Original bleibt unberührt.
 
-**A2. Maßstab prüfen.** `Scene Properties` (Kegel-Symbol) → `Units` → `Unit System: Metric`, `Unit Scale: 1.000`, `Length: Meters`. Eine Gondel muss im `N`-Panel (`Item` → `Dimensions`) etwa 1,25 × 1,0 m zeigen.
+### A2. Maßstab prüfen
+1. Rechts im `Properties`-Fenster das Symbol **Scene** anklicken (Kegel mit Kugeln).
+2. Bereich `Units` aufklappen:
+   - `Unit System`: **Metric**
+   - `Unit Scale`: **1.000**
+   - `Length`: **Meters**
+3. Probe: ein Regalmodul anklicken, im 3D-Fenster **N** drücken → Reiter `Item` → `Dimensions`. Ein Gondelmodul muss ca. **1,25 m × 1,0 m** zeigen.
 
-**A3. Transforms anwenden.** Godot will Objekte ohne Restmaßstab.
-- Einzelobjekte (Boden, Wände, Decke): auswählen → `Object > Apply > All Transforms` (Strg+A).
-- **Linked Duplicates / Instanzen** (Regale, Produkte) teilen sich ein Mesh. Dort `Apply` nicht benutzen, sonst bricht die Verknüpfung oder Blender verweigert es. Stattdessen nur verschieben und drehen, Maßstab bei **1,0** lassen. Wenn ein solches Objekt einen Maßstab ≠ 1 hat: einmal das Original-Mesh im `Edit Mode` skalieren, dann den Objekt-Maßstab auf 1 setzen.
-- **Nie negativen Maßstab** (gespiegelt). Spiegeln über `Mirror`-Modifier oder Drehung lösen.
+### A3. Maßstab und Drehung festschreiben („Apply“)
+Godot mag Objekte, deren Maßstab genau 1 ist.
+1. **Einzelstücke** (Boden, Wände, Decke, Glasfront): Objekt anklicken → `Object > Apply > All Transforms` (oder **Strg+A** → `All Transforms`).
+2. **Linked Duplicates** (mehrere Objekte teilen sich ein Mesh, z. B. alle gleichen Regale oder Produkte): Hier **kein** Apply. Blender verweigert das bei geteilten Meshes oder löst die Verknüpfung. Diese Objekte nur verschieben und drehen, Maßstab bei **1,0** lassen.
+   - Hat so ein Objekt einen Maßstab ≠ 1 (im `N`-Panel unter `Scale` zu sehen): Ein Exemplar anklicken → **Tab** (`Edit Mode`) → **A** (alles wählen) → **S** und auf die richtige Größe skalieren → **Tab** zurück → bei `Scale` wieder 1 / 1 / 1 eintragen. Das ändert alle verknüpften Exemplare mit.
+3. **Nie negativen Maßstab** (z. B. Scale X = −1 zum Spiegeln). Stattdessen das Objekt um 180° drehen oder einen `Mirror`-Modifier nehmen.
 
-**A4. Namen.** Klare Namen ohne Umlaute und Leerzeichen, z. B. `Gondel_G3_M01`. Godot übernimmt die Namen als Knotennamen.
-- Achtung: Blender hängt beim Duplizieren `.001` an. Bei Kollisionsobjekten (Endung `-colonly`) zerstört das die Endung (`Wand-colonly.001`). Das Export-Skript benennt Kollisionsobjekte darum selbst.
+### A4. Gleiche Dinge als Linked Duplicates
+Gleiche Regale, Truhen, Produkte immer mit **Alt+D** kopieren (Linked Duplicate), nicht mit Shift+D. Dann speichert die Exportdatei das Mesh nur einmal, und Godot zeichnet gleiche Teile mit gleichem Material gebündelt. Das macht den größten Teil der Leistung aus.
+- Prüfen: Objekt anklicken → `Properties` → Reiter **Object Data** (grünes Dreieck). Steht neben dem Mesh-Namen eine Zahl (z. B. „12“), teilen sich 12 Objekte dieses Mesh.
+- Hast du Collection-Instanzen (ein Empty, das eine ganze Collection zeigt) und sie fehlen später in Godot: in der Kopie alle diese Empties wählen → `Object > Apply > Make Instances Real`. [Annahme] Normalerweise löst der Exporter sie selbst auf.
 
-**A5. Instanzen.** Gleiche Möbel und gleiche Produkte als **Linked Duplicates** (`Alt+D`) anlegen, nicht als Kopien (`Shift+D`). Im glTF wird das Mesh dann nur einmal gespeichert, und Godot zeichnet gleiche Meshes mit gleichem Material automatisch gebündelt (nur im Renderer **Forward+**).
-- Collection-Instanzen (Empty mit `Instance Collection`): [Annahme] der Exporter löst sie auf. Falls sie in Godot fehlen: Instanzen auswählen → `Object > Apply > Make Instances Real` (in der Kopie!).
-- Option `GPU Instances` im Export **aus** lassen. [Annahme] Godot nutzt sie nicht zuverlässig; die automatische Bündelung in Godot reicht.
+### A5. Schrift und Kurven in Meshes umwandeln
+Der Export nimmt nur echte Meshes mit. Text-Objekte (Schilder) und Kurven fehlen sonst.
+1. Im `Outliner` (oben rechts) Text-Objekte suchen (Symbol „a“).
+2. Alle wählen → `Object > Convert > Mesh`.
+3. Besser auf Dauer: Schrift als Bild ins Etikett malen (wie in den Produktdateien beschrieben). Das spart viele Dreiecke.
 
-**A6. Nur echte Meshes.** Text-, Kurven- und Geometry-Nodes-Objekte (Schilder, Preisschilder): auswählen → `Object > Convert > Mesh`. Laut Exporter-Handbuch werden Kurven und andere Nicht-Mesh-Daten sonst nicht übernommen. Besser: Schrift als Bild ins Etikett (wie in den Produktdateien beschrieben).
+### A6. Materialien exporttauglich machen
+Der Export versteht nur den Knoten **Principled BSDF** mit Bild-Texturen. Übernommen werden: `Base Color`, `Metallic`, `Roughness`, `Normal` (über einen `Normal Map`-Knoten), `Emission`, `Alpha`.
+1. Oben auf den Reiter **Shading** wechseln und jedes Material kurz ansehen.
+2. Steckt ein prozeduraler Knoten drin (`Noise Texture`, `Voronoi Texture`, `Wave Texture`, `Color Ramp` …), kommt er in Godot **nicht** an (Fläche wird einfarbig oder rosa). Entweder ein Bild stattdessen nehmen oder backen:
+   - `Render Properties` (Kamera-Rückseite-Symbol) → `Render Engine`: **Cycles**
+   - im Shader-Editor `Add > Texture > Image Texture` → **New** → 1024 × 1024 → Knoten **nicht** verbinden, aber anklicken (aktiv)
+   - Objekt wählen → `Render Properties` → `Bake` → `Bake Type`: **Diffuse**, bei `Contributions` nur **Color** → **Bake**
+   - Bild speichern: im `Image Editor` → `Image > Save As…`
+   - Bild-Knoten an `Base Color` hängen, prozedurale Knoten löschen.
+3. **Normal Map:** Bild-Knoten → `Color Space`: **Non-Color** → in einen `Normal Map`-Knoten (`Add > Vector > Normal Map`) → dessen `Normal` an `Normal` des Principled BSDF.
+4. **Glas** (Kühltüren, Windfang): eigenes Material, `Alpha` ca. 0,25, `Roughness` ca. 0,05. So wenige Glasflächen wie möglich (Transparenz kostet Leistung und kann falsch sortiert aussehen).
+5. **Leuchtbalken** (LED-Linien): Principled BSDF → `Emission Color` weiß, `Emission Strength` ca. 5. [Annahme]
+6. **Rückseiten:** Im Material-Reiter (`Properties` → rote Kugel) → `Settings` → `Backface Culling`: **aus** lassen bei Wänden, Schildern und allem Dünnen. Ist es an, sieht man die Fläche in Godot nur von vorn.
+7. **Normalen geradeziehen** (verhindert unsichtbare oder schwarze Flächen): Objekt wählen → **Tab** → **A** → `Mesh > Normals > Recalculate Outside` → **Tab**. Für alle Objekte auf einmal: alle wählen, dann **Tab** (Multi-Edit).
 
-**A7. Materialien.** Der Exporter versteht nur **Principled BSDF** mit Bild-Texturen (und Unlit). Übernommen werden: `Base Color`, `Metallic`, `Roughness`, `Normal` (über `Normal Map`-Knoten, Bild auf `Non-Color`), `Emission`, `Alpha`.
-- Prozedurale Knoten (`Noise Texture`, `Voronoi`, `Color Ramp` usw.) kommen **nicht** an. Entweder durch ein Bild ersetzen oder in Cycles backen (`Render Properties` → `Bake`) und das Bild einsetzen.
-- Glas (Kühltüren, Windfang): eigenes Material, `Alpha` z. B. 0,25. Möglichst wenige transparente Flächen (kosten Leistung, Sortierfehler).
-- Rückseiten: Ist im Material (EEVEE) `Settings` → `Backface Culling` an, wird die Fläche in Godot nur von vorn gezeigt. Für dünne Wände und Schilder aus lassen.
-- Normalen prüfen: `Edit Mode` → alles wählen → `Mesh > Normals > Recalculate Outside`.
+### A7. Texturgrößen begrenzen
+Zu große Bilder machen den Grafikspeicher voll, zu kleine sehen matschig aus.
 
-**A8. Texturgrößen.** Bilder: `Image Editor` → `Image > Resize`.
 | Was | Größe |
 |---|---|
-| Boden, Wand (kachelnd) | 1024 oder 2048 px |
-| Produkt-Etikett, Schild | 256–1024 px (Text lesbar aus ca. 1 m) |
-| Kleine Ware in der Ferne | 256 px |
-Formate PNG oder JPEG. Viele kleine Etiketten am besten auf **ein Atlas-Bild** je Abteilung (ein Material = weniger Zeichenaufrufe). [Annahme] Werte sind Erfahrungswerte, keine Godot-Vorgabe.
+| Boden, Wände (Kachelmuster) | 1024 oder 2048 px |
+| Produkt-Etikett, Schild | 256–1024 px (Schrift aus ca. 1 m lesbar) |
+| Kleine Ware | 256 px |
 
-**A9. Polygone.** Budget aus der Haupt-Anleitung: unter 3 Mio. Dreiecke. Zylinder (Dosen, Flaschen) mit 12 Segmenten. Unsichtbare Unterseiten und Rückseiten an der Wand löschen. Modifier (`Bevel`, `Array`) brauchen nicht angewendet zu werden, `Apply Modifiers` im Export macht das.
+[Annahme] Erfahrungswerte.
+- Verkleinern: oben Reiter **UV Editing** oder ein `Image Editor`-Fenster → Bild auswählen → `Image > Resize` → Größe eintragen → **OK** → `Image > Save`.
+- Nur **PNG** oder **JPEG** verwenden.
+- Tipp für die Leistung: Viele kleine Etiketten einer Abteilung auf **ein** gemeinsames Bild legen (Atlas) und ein Material nutzen.
 
-**A10. Lichter und Kameras** aus Blender **nicht** exportieren. Licht wird in Godot neu gesetzt (Godot-Doku rät dazu, weil Lichter sonst zu hell oder zu dunkel ankommen).
+### A8. Dreiecke sparen
+1. Anzeige einschalten: im 3D-Fenster oben rechts `Viewport Overlays` (zwei Kreise) → **Statistics** an. Oben links stehen dann Dreiecke (`Triangles`).
+2. Ziel: unter 3 Mio. Dreiecke für den ganzen Markt.
+3. Zylinder (Dosen, Flaschen) mit 12 Segmenten. Flächen, die nie jemand sieht (Unterseiten, Rückseiten an der Wand), löschen.
+
+### A9. Kollision vorbereiten (damit man nicht durch Wände läuft)
+Godot macht aus Objekten mit bestimmten Namens-Endungen automatisch feste Körper:
+- **`-col`** am Namensende: Das Objekt bleibt sichtbar **und** wird genau in seiner Form fest. Gut für Boden, Wände, Glasfront (Türöffnungen bleiben dabei offen).
+- **`-colonly`** am Namensende: Das Objekt wird unsichtbar und ist **nur** Kollision. Gut für einfache Ersatz-Boxen um Möbel.
+
+**Schritt 1 – Boden und Wände:** Im `Outliner` Boden, jede Wand, Glasfront und Windfang-Glas doppelt anklicken und an den Namen **`-col`** anhängen, z. B. `Wand_Nord-col`.
+- Achtung: Endet ein Name auf `.001` (Blender-Kopie), steht die Endung nicht mehr am Schluss. Den `.001`-Teil entfernen.
+
+**Schritt 2 – Möbel als Boxen:** Statt jedes Regal genau zu berechnen, bekommt jedes Möbel eine unsichtbare Box. Das geht mit diesem Skript:
+1. Oben auf den Reiter **Scripting** wechseln.
+2. Im Textfenster **New** klicken.
+3. Folgendes Skript einfügen:
+
+```python
+# SPARFIX: Kollisionsboxen fuer alle ausgewaehlten Mesh-Objekte anlegen.
+# Erzeugt je Objekt eine Box "KOL_<Name>-colonly" in der Collection GODOT_KOLLISION.
+import bpy
+from mathutils import Vector
+
+MIN_DICKE = 0.1  # m, so duenn darf eine Box hoechstens werden
+
+szene = bpy.context.scene
+col = bpy.data.collections.get("GODOT_KOLLISION")
+if col is None:
+    col = bpy.data.collections.new("GODOT_KOLLISION")
+    szene.collection.children.link(col)
+
+auswahl = [o for o in bpy.context.selected_objects if o.type == 'MESH' and not o.name.startswith("KOL_")]
+anzahl = 0
+for o in auswahl:
+    ecken = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    mn = Vector((min(p.x for p in ecken), min(p.y for p in ecken), min(p.z for p in ecken)))
+    mx = Vector((max(p.x for p in ecken), max(p.y for p in ecken), max(p.z for p in ecken)))
+    for i in range(3):
+        if mx[i] - mn[i] < MIN_DICKE:
+            mitte = (mx[i] + mn[i]) / 2
+            mn[i] = mitte - MIN_DICKE / 2
+            mx[i] = mitte + MIN_DICKE / 2
+    mitte = (mn + mx) / 2
+    h = (mx - mn) / 2
+    verts = [(-h.x, -h.y, -h.z), (h.x, -h.y, -h.z), (h.x, h.y, -h.z), (-h.x, h.y, -h.z),
+             (-h.x, -h.y, h.z), (h.x, -h.y, h.z), (h.x, h.y, h.z), (-h.x, h.y, h.z)]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    name = "KOL_" + o.name.replace(".", "_") + "-colonly"
+    alt = bpy.data.objects.get(name)
+    if alt is not None:
+        bpy.data.objects.remove(alt, do_unlink=True)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    box = bpy.data.objects.new(name, me)
+    box.location = mitte
+    box.display_type = 'WIRE'
+    col.objects.link(box)
+    anzahl += 1
+
+print("Kollisionsboxen angelegt:", anzahl)
+```
+
+4. Im `Outliner` die Möbel auswählen, die fest sein sollen: Regale, Gondeln, Kopfregale, Kühlwand, Kühlinsel, Tiefkühlschränke, Kassen, Aktionsblöcke, Paletten, Truhen, Backstation, Pfandautomat. Tipp: Rechtsklick auf eine Collection → **Select Objects** wählt alles darin. Mit **Strg+Klick** weitere dazu.
+   - **Nicht** auswählen: Produkte, Boden, Wände (haben schon `-col`), Lampen, Hängeschilder.
+5. Im Textfenster **Run Script** (Dreieck-Symbol) klicken oder **Alt+P**.
+6. Im `Outliner` erscheint die Collection `GODOT_KOLLISION` mit Drahtgitter-Boxen. Die Zahl steht unter `Window > Toggle System Console`.
+7. Kontrolle: Durchlass-Gänge müssen frei sein. Ragt eine Box in einen Gang (z. B. weil ein Objekt schräg steht), die Box im `Edit Mode` kleiner machen. Die Boxen gehen immer entlang der Achsen; für schräg stehende Möbel ist das zu groß.
+8. Skript nochmal laufen lassen ist okay: alte Boxen gleichen Namens werden ersetzt.
+
+### A10. Lichter und Kameras
+Nicht aus Blender exportieren. Das Licht setzt du in Godot neu (Teil F). Godot rät selbst dazu, weil Blender-Lichter dort zu hell oder zu dunkel ankommen.
+
+### A11. Speichern
+**Strg+S**.
 
 ---
 
-## B. Export-Skript `tools/export_godot.py` (schreibt Claude Code)
+## Teil B – Blender: Exportieren
 
-Das Skript läuft mit `blender --background <name>_godot.blend --python tools/export_godot.py` und macht:
+Du exportierst **zwei** Dateien:
+- `sparfix_bau.glb`: Gebäude, Möbel, Kollisionsboxen. Bekommt in Godot gebackenes Licht.
+- `sparfix_waren.glb`: alle Produkte. Bekommt kein eigenes gebackenes Licht (spart viel Backzeit).
 
-1. **Kollisionsboxen erzeugen** in neuer Collection `GODOT_KOLLISION`:
-   - Für jedes Mesh-Objekt in den Möbel-Collections (`Z_*`, Wände, Boden, Kassen, Truhen, Paletten): eine Quader-Box aus der **Welt-Bounding-Box** des Objekts. Name: `KOL_<Objektname ohne Punkte>-colonly` (Punkte durch `_` ersetzen, damit keine `.001` am Ende stehen).
-   - Boden: eine Box, Oberkante z = 0, 0,2 m dick, über den ganzen Verkaufsraum.
-   - Wände: Box je Wand. Glasfront und Windfang-Glas auch (sonst läuft man durchs Glas). **Türöffnungen frei lassen** (Eingang innen x 34,0, y 1,0–3,0; Außentür und Ausgang nur, wenn man rausgehen können soll).
-   - Keine Boxen für Produkte, Lampen, Hängeschilder (über Kopfhöhe 2,2 m).
-   - Boxen bekommen kein Material.
-2. **Export `sparfix_bau.glb`**: alle Gebäude- und Möbelobjekte + `GODOT_KOLLISION`. **Export `sparfix_waren.glb`**: alle Produkt-Collections. Je Export vorher nur die passenden Objekte auswählen und `Selected Objects` nutzen.
-3. **Exporteinstellungen** (Namen wie im Dialog `File > Export > glTF 2.0 (.glb/.gltf)`; im Skript die passenden Parameter in der installierten Version nachschlagen):
+Lege dafür einen Ordner an, z. B. `Dokumente\sparfix_export`.
 
-| Bereich im Dialog | Einstellung |
+### B1. Erste Datei: Bau
+1. Im 3D-Fenster **Alt+A** (nichts ausgewählt).
+2. Im `Outliner` alle Gebäude- und Möbel-Collections und `GODOT_KOLLISION` wählen: Rechtsklick → **Select Objects** auf jede (mit Strg dazu). Keine Produkte.
+3. `File > Export > glTF 2.0 (.glb/.gltf)`.
+4. Rechts im Dialog einstellen (Bereiche aufklappen):
+
+| Bereich | Einstellung |
 |---|---|
 | `Format` | **glTF Binary (.glb)** |
-| `Include` | `Selected Objects` an; `Custom Properties` aus; `Cameras` aus; `Punctual Lights` aus |
+| `Include` | `Selected Objects` **an**; `Visible Objects`, `Renderable Objects`, `Active Collection` aus; `Custom Properties` aus; `Cameras` aus; `Punctual Lights` **aus** |
 | `Transform` | `+Y Up` **an** |
-| `Data > Scene Graph` | `GPU Instances` aus; `Flatten Object Hierarchy` aus; `Geometry Nodes Instances` aus |
-| `Data > Mesh` | `Apply Modifiers` **an**; `UVs` an; `Normals` an; `Tangents` an (nötig für Normal Maps); `Loose Edges`/`Loose Points` aus |
-| `Data > Material` | `Materials: Export`; `Images: Automatic` (PNG bleibt PNG, JPEG bleibt JPEG) |
-| `Data > Shape Keys`, `Armature`, `Skinning` | aus |
-| `Data > Lighting` | egal (Lichter werden nicht exportiert) |
-| `Data > Draco Compression` | **aus** (spart nur Dateigröße, [Annahme] Godot liest Draco nicht sicher) |
+| `Data` → `Scene Graph` | `Geometry Nodes Instances` aus; `GPU Instances` **aus**; `Flatten Object Hierarchy` aus |
+| `Data` → `Mesh` | `Apply Modifiers` **an**; `UVs` an; `Normals` an; `Tangents` **an**; `Loose Edges` aus; `Loose Points` aus |
+| `Data` → `Material` | `Materials`: **Export**; `Images`: **Automatic** |
+| `Data` → `Shape Keys`, `Armature`, `Skinning` | aus |
+| `Data` → `Compression` (Draco) | **aus** [Annahme: Godot liest Draco nicht sicher] |
 | `Animation` | aus |
-| oben `Remember Export Settings` | an (Fabian kann dann von Hand gleich exportieren) |
+| ganz oben | `Remember Export Settings` **an** (merkt sich alles) |
 
-4. Konsole: Anzahl exportierter Objekte, Dreiecke und Kollisionsboxen je Datei; Warnung für jedes Kollisionsobjekt, dessen Name nicht auf `-colonly` endet.
+5. Unten Dateiname `sparfix_bau.glb` → **Export glTF 2.0**.
 
-Fabian kann denselben Export auch von Hand machen: Objekte wählen → `File > Export > glTF 2.0 (.glb/.gltf)` → Einstellungen aus der Tabelle → `Export glTF 2.0`.
+### B2. Zweite Datei: Waren
+1. **Alt+A**.
+2. Im `Outliner` nur die Produkt-Collections wählen (Rechtsklick → **Select Objects**).
+3. `File > Export > glTF 2.0 (.glb/.gltf)` → Einstellungen sind gespeichert, nur prüfen, dass `Selected Objects` an ist.
+4. Dateiname `sparfix_waren.glb` → **Export glTF 2.0**.
 
----
-
-## C. Godot installieren und Projekt anlegen (Fabian)
-
-**C1. Installieren.** Von der offiziellen Godot-Seite **Godot 4.7.2, Windows, Standard-Version** (nicht „.NET“; wir nutzen GDScript) herunterladen. Es ist eine ZIP ohne Installer: entpacken z. B. nach `C:\Godot\` und `Godot_v4.7.2-stable_win64.exe` starten. Grafiktreiber der Intel Arc B580 vorher auf den neuesten Stand bringen (Intel-Treiberseite).
-
-**C2. Projekt.** Im Projekt-Manager **Create** → `Project Name: sparfix-begehbar` → Ordner wählen → `Renderer: Forward+` → **Create & Edit**.
-
-**C3. Ordner** im `FileSystem`-Dock (unten links, Rechtsklick → `Create New > Folder`): `modelle`, `scenes`, `scripts`. Danach Claude Code die Dateien aus Abschnitt E–G anlegen lassen und die beiden `.glb` nach `modelle/` kopieren. Godot importiert neue Dateien automatisch, sobald das Fenster wieder aktiv ist.
-
-**C4. Rendermethode für Intel Arc.** **Forward+ mit Vulkan** (Standard) beibehalten. Nur Forward+ bündelt gleiche Meshes automatisch und kann TAA; Lightmaps backen Forward+ und Mobile.
-- Wenn der Editor zäh reagiert (Menüs langsam, Tooltips verschwinden; für Arc B580 in Foren ab Godot 4.4 berichtet): `Project > Project Settings…` → oben **Advanced Settings** einschalten → `Rendering > Rendering Device > Driver.windows` auf **d3d12** → **Save & Restart**. [Annahme] Ob das beim Arc hilft, ist nicht belegt; einfach beide testen und das schnellere behalten.
-- Nicht auf **Compatibility** wechseln: dort werden gebackene Lightmaps nur eingeschränkt unterstützt, und es fehlen TAA, FXAA und SMAA. Auch **Mobile** nicht nehmen: dort gibt es kein SSAO.
+### B3. Später neu exportieren
+Immer **denselben Dateinamen** überschreiben. Godot merkt die Änderung und lädt neu.
 
 ---
 
-## D. Import-Einstellungen in Godot (Fabian)
+## Teil C – Godot installieren und Projekt anlegen
 
-**D1. `sparfix_bau.glb`** im `FileSystem` anklicken → oben links Reiter **Import**:
-- `Meshes > Ensure Tangents`: an
-- `Meshes > Generate LODs`: an
-- `Meshes > Create Shadow Meshes`: an
-- `Meshes > Light Baking`: **Static Lightmaps (VoxelGI/SDFGI/LightmapGI)**
-- `Meshes > Lightmap Texel Size`: **0.4** zum Testen (schnell backen), später **0.2** für schöneres Licht. Kleiner = schärfer, aber länger und mehr Grafikspeicher.
-- `glTF > Embedded Texture Handling`: **Extract Textures** (Bilder landen als eigene Dateien, Einstellungen je Bild möglich)
-- unten **Reimport** klicken. Das erste Mal dauert lange (UV2 wird berechnet).
+### C1. Grafiktreiber
+Vorher den neuesten Treiber für die **Intel Arc B580** von der Intel-Seite installieren (Intel Arc Control / Intel Graphics Software).
 
-**D2. `sparfix_waren.glb`** → **Import**:
-- `Meshes > Generate LODs`: an
-- `Meshes > Light Baking`: **Dynamic** (Waren bekommen das gebackene Licht über Sonden; spart Backzeit und erhält die automatische Bündelung [Annahme])
-- `glTF > Embedded Texture Handling`: **Extract Textures**
-- **Reimport**.
+### C2. Godot herunterladen
+1. Auf der offiziellen Godot-Seite (godotengine.org) → **Download** → **Windows**.
+2. Die **normale** Version „Godot Engine“ nehmen, **nicht** „.NET“ (wir schreiben in GDScript).
+3. Die ZIP entpacken, z. B. nach `C:\Godot\`. Es gibt keinen Installer.
+4. `Godot_v4.7.2-stable_win64.exe` starten. (Optional: Rechtsklick → **An Start anheften**.)
 
-**D3. Kollision prüfen.** Doppelklick auf `sparfix_bau.glb` → Fenster **Advanced Import Settings**. Im Baum müssen unter den `KOL_…`-Einträgen `StaticBody3D` mit `CollisionShape3D` stehen. Fehlt das: Name endet nicht genau auf `-colonly` (Abschnitt A4).
+### C3. Projekt anlegen
+1. Im Projekt-Manager **Create** klicken.
+2. `Project Name`: **sparfix-begehbar**.
+3. `Project Path`: Ordner wählen, z. B. `Dokumente\Godot\sparfix-begehbar` (**Create Folder** anhaken).
+4. `Renderer`: **Forward+**.
+5. **Create & Edit**. Der Editor öffnet sich.
 
-**D4. Nichts in der importierten Szene selbst ändern.** Beim nächsten Export geht es verloren. Einstellungen gehören in die Import-Optionen oder in `markt.tscn`.
+### C4. Rendermethode für die Intel Arc
+- **Forward+ mit Vulkan** (Standard) behalten. Nur Forward+ bündelt gleiche Meshes automatisch und kann TAA. Lightmaps backen kann Forward+ (und Mobile).
+- Nicht **Compatibility** nehmen (Lightmaps nur eingeschränkt, kein TAA/FXAA/SMAA) und nicht **Mobile** (kein SSAO).
+- **Wenn der Editor zäh ist** (Menüs langsam, Tooltips verschwinden – für die Arc B580 in Foren ab Godot 4.4 gemeldet):
+  1. `Project > Project Settings…`
+  2. oben rechts **Advanced Settings** einschalten
+  3. links `Rendering > Rendering Device`
+  4. `Driver.windows`: **d3d12**
+  5. **Save & Restart**
+  - [Annahme] Ob das beim Arc hilft, ist nicht belegt. Beides ausprobieren und das Schnellere behalten.
+
+### C5. Ordner im Projekt
+Unten links im Dock `FileSystem`:
+1. Rechtsklick auf `res://` → **Create New > Folder…** → `modelle` → **OK**.
+2. Genauso `scenes` und `scripts`.
+
+### C6. Modelle ins Projekt holen
+1. Im Windows-Explorer `sparfix_bau.glb` und `sparfix_waren.glb` markieren.
+2. Auf den Ordner `modelle` im `FileSystem`-Dock ziehen.
+3. Godot importiert (unten Fortschrittsbalken). Beim ersten Mal dauert es.
 
 ---
 
-## E. Spielfigur: `scripts/player.gd` (schreibt Claude Code wörtlich so)
+## Teil D – Godot: Import-Einstellungen
+
+### D1. Bau-Datei
+1. Im `FileSystem` `sparfix_bau.glb` **einmal** anklicken.
+2. Oben links neben `Scene` den Reiter **Import** öffnen.
+3. Einstellen:
+   - `Meshes > Ensure Tangents`: an
+   - `Meshes > Generate LODs`: an
+   - `Meshes > Create Shadow Meshes`: an
+   - `Meshes > Light Baking`: **Static Lightmaps (VoxelGI/SDFGI/LightmapGI)**
+   - `Meshes > Lightmap Texel Size`: **0.4** (zum Testen; später 0.2 für schöneres Licht – kleiner = schärfer, dauert länger)
+   - `glTF > Embedded Texture Handling`: **Extract Textures**
+4. Unten **Reimport** klicken. Beim ersten Mal dauert das (Godot rechnet eine zweite UV-Karte für das Licht).
+
+### D2. Waren-Datei
+1. `sparfix_waren.glb` anklicken → Reiter **Import**.
+2. Einstellen:
+   - `Meshes > Generate LODs`: an
+   - `Meshes > Light Baking`: **Dynamic** (Waren bekommen das gebackene Licht trotzdem über Licht-Sonden)
+   - `glTF > Embedded Texture Handling`: **Extract Textures**
+3. **Reimport**.
+
+### D3. Kollision prüfen
+1. `sparfix_bau.glb` **doppelt** anklicken → Fenster **Advanced Import Settings** öffnet sich.
+2. Links im Baum: Bei Wänden/Boden (`-col`) muss unter dem Mesh ein `StaticBody3D` hängen. Bei den `KOL_…`-Boxen steht nur `StaticBody3D` mit `CollisionShape3D` (kein sichtbares Mesh).
+3. Fehlt das: Name endet nicht genau auf `-col` bzw. `-colonly` → in Blender korrigieren (A9), neu exportieren.
+4. Fenster mit **Close** schließen.
+
+### D4. Wichtig
+In der importierten `.glb` selbst **nichts** ändern. Beim nächsten Export wäre es weg. Alles Weitere passiert in der Szene `markt.tscn` (Teil F).
+
+---
+
+## Teil E – Godot: Spielfigur
+
+### E1. Skript anlegen
+1. Im `FileSystem` Rechtsklick auf `scripts` → **Create New > Script…**
+2. `Inherits`: **CharacterBody3D**; `Template`: **Object: Empty**; `Path`: `res://scripts/player.gd` → **Create**.
+3. Den gesamten Text im Skript-Editor löschen und das hier einfügen:
 
 ```gdscript
 extends CharacterBody3D
@@ -137,13 +281,13 @@ extends CharacterBody3D
 ## Steuerung: W A S D oder Pfeiltasten, Maus schauen, Shift rennen,
 ## Esc Maus freigeben, Klick Maus wieder fangen, F11 Vollbild, F3 FPS-Anzeige.
 
-@export var gehen := 2.0            # m/s (echtes Gehen ca. 1,4 m/s, fühlt sich im Spiel zu langsam an)
-@export var rennen := 4.0           # m/s
+@export var gehen := 2.0              # m/s (echtes Gehen ca. 1,4 m/s, wirkt im Spiel zu langsam)
+@export var rennen := 4.0             # m/s
 @export var maus_empfindlichkeit := 0.0025
 @export var start_blick_grad := 90.0  # 90 = Blick nach -X (vom Windfang in den Frontgang)
 
 @onready var kopf: Node3D = $Kopf
-@onready var fps_anzeige: CanvasItem = $HUD/FPS
+@onready var fps_anzeige: Label = $HUD/FPS
 
 var schwerkraft: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -155,8 +299,7 @@ func _ready() -> void:
 
 
 func _tasten_anlegen() -> void:
-	# Legt die Aktionen an, falls sie in der Input Map fehlen. physical_keycode = Tastenposition,
-	# funktioniert darum auch mit deutscher Tastatur.
+	# physical_keycode = Position der Taste, klappt darum auch mit deutscher Tastatur.
 	var belegung := {
 		"vor": [KEY_W, KEY_UP],
 		"zurueck": [KEY_S, KEY_DOWN],
@@ -193,6 +336,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		fps_anzeige.visible = not fps_anzeige.visible
 
 
+func _process(_delta: float) -> void:
+	if fps_anzeige.visible:
+		fps_anzeige.text = "FPS: %d" % Engine.get_frames_per_second()
+
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= schwerkraft * delta
@@ -211,146 +359,257 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 ```
 
-`scripts/fps_anzeige.gd`:
+4. **Strg+S** zum Speichern.
+
+### E2. Figur-Szene bauen
+1. Oben `Scene > New Scene`.
+2. Im Dock `Scene` (links oben) **Other Node** klicken → Suche `CharacterBody3D` → **Create**.
+3. Den Knoten doppelt anklicken → umbenennen in **Player**.
+4. Skript anhängen: `player.gd` aus dem `FileSystem` auf den Knoten **Player** ziehen.
+
+**Kollisions-Kapsel:**
+5. **Player** anklicken → **Strg+A** (Add Child Node) → `CollisionShape3D` → **Create**.
+6. Im `Inspector` rechts: `Shape` → **[empty]** anklicken → **New CapsuleShape3D**.
+7. Auf die Kapsel klicken (klappt auf) → `Radius`: **0.3**, `Height`: **1.8**.
+8. Weiter unten `Transform > Position`: x **0**, y **0.9**, z **0** (Ursprung der Figur sind die Füße).
+
+**Kopf und Kamera:**
+9. **Player** anklicken → **Strg+A** → `Node3D` → **Create** → umbenennen in **Kopf**.
+10. **Kopf** → `Transform > Position`: y **1.65** (Augenhöhe).
+11. **Kopf** anklicken → **Strg+A** → `Camera3D` → **Create**.
+12. **Camera3D** im `Inspector`: `Fov` **75**, `Near` **0.05**, `Current` **an**.
+
+**FPS-Anzeige:**
+13. **Player** anklicken → **Strg+A** → `CanvasLayer` → **Create** → umbenennen in **HUD**.
+14. **HUD** anklicken → **Strg+A** → `Label` → **Create** → umbenennen in **FPS**.
+15. **FPS** im `Inspector`: `Text` **FPS**; `Layout > Transform > Position` x **10**, y **10**; ganz oben `Visible` **aus** (das Auge im Szenenbaum ausschalten geht auch).
+
+16. Die Namen müssen genau stimmen: `Player`, `Kopf`, `HUD`, `FPS` (das Skript sucht danach).
+17. **Strg+S** → `res://scenes/player.tscn` → **Save**.
+
+Fertiger Baum:
+```
+Player (CharacterBody3D, Skript player.gd)
+├── CollisionShape3D   (Kapsel 0,3 / 1,8, Position y 0,9)
+├── Kopf (Node3D)      (Position y 1,65)
+│   └── Camera3D
+└── HUD (CanvasLayer)
+    └── FPS (Label)
+```
+
+---
+
+## Teil F – Godot: Hauptszene „Markt“
+
+### F1. Szene anlegen
+1. `Scene > New Scene`.
+2. Im Dock `Scene` **3D Scene** klicken → Knoten heißt `Node3D` → umbenennen in **Markt**.
+3. **Strg+S** → `res://scenes/markt.tscn` → **Save**.
+
+### F2. Modelle einsetzen
+1. `sparfix_bau.glb` aus dem `FileSystem` auf den Knoten **Markt** ziehen. Es erscheint als Unterknoten.
+2. Genauso `sparfix_waren.glb`.
+3. Beide Positionen müssen 0 / 0 / 0 sein (`Inspector > Transform`).
+
+### F3. Umgebung (Innenraum)
+1. **Markt** anklicken → **Strg+A** → `WorldEnvironment` → **Create**.
+2. `Inspector` → `Environment` → **[empty]** → **New Environment** → darauf klicken (klappt auf):
+   - `Background > Mode`: **Custom Color**, `Color` dunkelgrau (z. B. `202020`)
+   - `Ambient Light > Source`: **Color**, `Color` hellgrau, `Energy` **0.3** (nur Grundhelligkeit)
+   - `Tonemap > Mode`: **AgX** (falls nicht da: **Filmic**), `Exposure` **1.0**
+   - `SSAO > Enabled`: **an** (dunkle Kontaktschatten unter Regalen)
+   - `Glow`, `SDFGI`: **aus**
+   [Annahme] Startwerte, nach Gefühl nachstellen.
+
+### F4. Deckenlichter mit Skript anlegen
+Die Lichter (ca. 60 Stück) setzt ein Hilfsskript, das einmal im Editor läuft.
+1. Im `FileSystem` Rechtsklick auf `scripts` → **Create New > Script…** → `Inherits`: **EditorScript** → `Path`: `res://scripts/lichter_anlegen.gd` → **Create**.
+2. Alles löschen und einfügen:
 
 ```gdscript
-extends Label
+@tool
+extends EditorScript
+## Legt Deckenlichter nach Grundriss V4 an. Vorher markt.tscn öffnen,
+## dann im Skript-Editor File > Run (Strg+Umschalt+X).
+## Koordinaten in Blender-Werten (x, y), Umrechnung nach Godot: (x, Höhe, -y).
 
-func _process(_delta: float) -> void:
-	text = "FPS: %d" % Engine.get_frames_per_second()
+const AUSSCHNITT := false     # true, wenn nur der vordere Teil (bis y 15,4) gebaut ist
+const HOEHE := 4.2            # Lichthöhe in Godot (Decke 4,5 m, LED-Linie 4,4 m)
+const LINIEN_Y := [2.05, 7.2, 10.8, 14.4, 18.05]   # LED-Linien in x-Richtung
+const AUSGANG_Y := [5.0, 9.0, 13.0, 17.0]          # Linie über dem Ausgangsgang, x 41,4
+const KASSEN_Y := [6.8, 9.8, 12.8, 15.8, 18.8]     # über jeder Kasse, x 38,0
+
+
+func _run() -> void:
+	var markt := get_scene()
+	if markt == null:
+		push_error("Erst scenes/markt.tscn öffnen.")
+		return
+
+	var licht := markt.get_node_or_null("Licht")
+	if licht == null:
+		licht = Node3D.new()
+		licht.name = "Licht"
+		markt.add_child(licht)
+		licht.owner = markt
+	for alt in licht.get_children():
+		alt.free()
+
+	var punkte: Array[Vector3] = []
+	for by in LINIEN_Y:
+		if AUSSCHNITT and by > 15.4:
+			continue
+		var bx := 2.0
+		while bx <= 34.01:
+			punkte.append(Vector3(bx, HOEHE, -by))
+			bx += 4.0
+	for by in AUSGANG_Y:
+		if not (AUSSCHNITT and by > 15.4):
+			punkte.append(Vector3(41.4, HOEHE, -by))
+	for by in KASSEN_Y:
+		if not (AUSSCHNITT and by > 15.4):
+			punkte.append(Vector3(38.0, HOEHE, -by))
+
+	var nr := 0
+	for p in punkte:
+		var l := OmniLight3D.new()
+		l.name = "Deckenlicht_%02d" % nr
+		l.position = p
+		l.omni_range = 6.0
+		l.light_energy = 1.0
+		l.light_color = Color("f4f7ff")
+		l.shadow_enabled = false
+		l.light_bake_mode = Light3D.BAKE_STATIC
+		licht.add_child(l)
+		l.owner = markt
+		nr += 1
+	print("Deckenlichter angelegt: ", nr)
 ```
 
-## F. Szene `scenes/player.tscn` (schreibt Claude Code)
+3. **Strg+S**.
+4. Oben im Editor zur Szene `markt.tscn` wechseln (Reiter über der 3D-Ansicht), dann zurück in den Skript-Editor (oben **Script**).
+5. Im Skript-Editor `File > Run` (oder **Strg+Umschalt+X**).
+6. Unten im `Output` steht „Deckenlichter angelegt: …“. In der Szene gibt es jetzt den Knoten **Licht** mit den Lampen.
+7. Szene speichern (**Strg+S** in der 3D-Ansicht).
+- Stimmen die Lampen nicht mit deinen Leuchtbalken überein (z. B. andere Grundriss-Version): Zahlen oben im Skript anpassen und nochmal laufen lassen; alte Lampen werden dabei ersetzt.
+- Lichtwerte sind [Annahme] Startwerte. Zu dunkel → `light_energy` höher oder Lampen dichter.
 
-Knotenbaum (Ursprung der Figur = Füße):
+### F5. Licht-Backen-Knoten
+1. **Markt** anklicken → **Strg+A** → `LightmapGI` → **Create**.
+2. Einstellungen in Teil G.
 
-```
-Player (CharacterBody3D, Skript res://scripts/player.gd)
-├── CollisionShape3D   Shape: CapsuleShape3D (Radius 0,3, Height 1,8), Position (0; 0,9; 0)
-├── Kopf (Node3D)      Position (0; 1,65; 0)       ← Augenhöhe
-│   └── Camera3D       Fov 75, Near 0,05, Current an
-└── HUD (CanvasLayer)
-    └── FPS (Label)    Skript res://scripts/fps_anzeige.gd, Position (10; 10), Visible aus
-```
+### F6. Verdeckungs-Knoten
+1. **Markt** anklicken → **Strg+A** → `OccluderInstance3D` → **Create**.
+2. Backen in Teil H2.
 
-Als Textszene im Format `format=3` ohne `uid`-Angaben schreiben (Godot ergänzt sie beim ersten Speichern).
+### F7. Spielfigur einsetzen
+1. `player.tscn` aus dem `FileSystem` auf **Markt** ziehen.
+2. **Player** anklicken → `Transform > Position`: x **36.7**, y **0.05**, z **−2.3** (= im Windfang; in Blender (36,7 / 2,3 / 0)).
+3. Blickrichtung macht das Skript (`start_blick_grad` = 90 im `Inspector`).
+4. Hast du die **AUSSCHNITT**-Variante oder einen anderen Grundriss: Player an eine freie Stelle im Gang setzen (Y bleibt 0.05).
 
-## G. Hauptszene `scenes/markt.tscn` (schreibt Claude Code)
-
-```
-Markt (Node3D)
-├── WorldEnvironment            Environment siehe G1
-├── Bau      = Instanz von res://modelle/sparfix_bau.glb
-├── Waren    = Instanz von res://modelle/sparfix_waren.glb
-├── Licht (Node3D)              Deckenlichter siehe G2
-├── LightmapGI                  siehe H
-├── OccluderInstance3D          siehe I2
-└── Player   = Instanz von res://scenes/player.tscn
-             Position Godot (36,7; 0,05; −2,3)  = Blender (36,7; 2,3; 0) im Windfang
-```
-
-Danach `markt.tscn` als Hauptszene setzen: `Project > Project Settings…` → `Application > Run > Main Scene` → `res://scenes/markt.tscn`. Spielen mit **F5**.
-
-**G1. Environment** (Innenraum ohne Himmel):
-- `Background > Mode`: **Custom Color**, Farbe dunkelgrau (z. B. #202020)
-- `Ambient Light > Source`: **Color**, Farbe hellgrau, `Energy` 0,3 (nur Grundhelligkeit, das echte Licht kommt aus den Lightmaps)
-- `Tonemap > Mode`: **AgX** (wenn vorhanden, sonst **Filmic**), `Exposure` 1,0
-- `SSAO`: an (Kontaktschatten unter Regalen)
-- `Glow`: aus. `SDFGI`, `VoxelGI`: aus (das Licht wird gebacken)
-
-**G2. Deckenlichter.** Wenn in der `.blend` Objekte `FX_LED_Line` stehen: deren Lage auslesen und daraus Lichtpunkte machen. Sonst nach Grundriss V4 (Blender-Koordinaten, z 4,4):
-- Linien in x-Richtung bei Blender-y **2,05 / 7,2 / 10,8 / 14,4 / 18,05**, jeweils Punkte bei x = 2, 6, 10, … 34 (alle 4 m).
-- Linie über dem Ausgangsgang: x 41,4, Punkte bei y = 5, 9, 13, 17.
-- Je ein Punkt über jedem Kassierplatz (Kassen-Tischmitte, x etwa 37).
-- Variante **AUSSCHNITT**: alles mit Blender-y > 15,4 weglassen.
-- Umrechnung Godot: Position (x; 4,2; −y).
-- Jeder Punkt ein **OmniLight3D**: `Range` 6, `Energy` 1,0, Farbe leicht kühlweiß (#F4F7FF), `Shadow` aus, `Bake Mode` **Static**. [Annahme] Werte sind Startwerte, nach Gefühl nachstellen.
-- Die Leuchtbalken selbst im Material mit `Emission` (Blender) bleiben sichtbar und helfen beim Backen.
+### F8. Als Startszene setzen und testen
+1. **Strg+S**.
+2. Oben rechts **Run Project** (▶) oder **F5**. Beim ersten Mal fragt Godot nach der Hauptszene → **Select Current**.
+3. Laufen mit W A S D, schauen mit der Maus. **Esc** gibt die Maus frei, Fenster schließen beendet.
 
 ---
 
-## H. Licht backen mit LightmapGI (Fabian)
+## Teil G – Licht backen
 
-Gebacken wird nur, was neben oder unter dem `LightmapGI`-Knoten liegt (hier alles unter `Markt`).
-
-**H1.** Knoten `LightmapGI` anklicken, im Inspector:
-- `Quality`: **Low** zum Testen, **High** für das Ergebnis
-- `Bounces`: 3 (Standard)
-- `Directional`: an (Normal Maps wirken besser)
+### G1. Einstellungen
+**LightmapGI** anklicken, im `Inspector`:
+- `Quality`: **Low** zum Testen, später **High**
+- `Bounces`: **3**
+- `Directional`: **an**
 - `Interior`: **an**
 - `Environment > Mode`: **Disabled** (reiner Innenraum, verhindert Lichtlecks)
-- `Use Denoiser`: an
-- `Max Texture Size`: 16384 lassen
+- `Use Denoiser`: **an**
+- `Max Texture Size`: **16384** lassen
 
-**H2.** Oben über der 3D-Ansicht **Bake Lightmaps** klicken → Speicherort `modelle/markt.lmbake` bestätigen. Dauer: Minuten (Godot backt auf der Grafikkarte).
+### G2. Backen
+1. **LightmapGI** angeklickt lassen.
+2. Oben über der 3D-Ansicht **Bake Lightmaps** klicken.
+3. Speicherort bestätigen (z. B. `res://modelle/markt.lmbake`) → **Save**.
+4. Warten. Godot backt auf der Grafikkarte, das kann Minuten dauern.
+5. Mit **F5** ansehen.
 
-**H3.** Bei Absturz oder „zu großer Textur“: in D1 `Lightmap Texel Size` größer stellen (0,5), **Reimport**, neu backen.
-
-**H4.** Nach jedem neuen Export aus Blender: Reimport passiert automatisch, **Lightmaps danach neu backen**.
-
-**H5.** Lichter mit `Bake Mode` **Static** sind danach fest. Ändern = neu backen. Ausgeblendete Lichter (`Visible` aus) werden trotzdem gebacken; zum Weglassen `Bake Mode` **Disabled** nehmen.
-
-**H6.** Glanz auf Boden und Kühltüren: optional ein `ReflectionProbe` je Gang (Lightmaps liefern keine Spiegelungen).
+### G3. Regeln
+- **Absturz oder Fehlermeldung beim Backen:** In D1 `Lightmap Texel Size` auf **0.5** → **Reimport** → neu backen.
+- **Nach jedem neuen Export aus Blender:** Godot importiert neu, danach **neu backen**.
+- **Lampen ändern** (Position, Farbe, Stärke): danach neu backen.
+- Eine Lampe weglassen: im `Inspector` `Bake Mode` auf **Disabled**. Nur ausblenden reicht nicht, sie wird trotzdem gebacken.
+- **Glanz** auf Boden und Kühltüren: optional `Strg+A` → `ReflectionProbe` je Gang, `Size` auf Ganggröße. Gebackenes Licht spiegelt nicht.
 
 ---
 
-## I. Bildqualität und Leistung (Fabian)
+## Teil H – Bildqualität und Leistung
 
-Alle Einstellungen: `Project > Project Settings…`, oben **Advanced Settings** an.
+Alles unter `Project > Project Settings…`, oben rechts **Advanced Settings** einschalten. Links den Pfad aufklappen, rechts den Wert setzen. Am Ende **Close**.
 
-**I1. Kantenglättung und Texturschärfe**
-- `Rendering > Anti Aliasing > Quality > MSAA 3D`: **4×** (nicht `MSAA 2D` verwechseln). Glättet Regalkanten ohne Unschärfe.
-- `Screen Space AA`: **SMAA** dazu, wenn Kanten noch flimmern.
-- `Use TAA`: aus lassen. [Annahme] TAA macht kleine Schrift auf Etiketten beim Gehen unscharf; ausprobieren.
-- `Rendering > Textures > Default Filters > Anisotropic Filtering Level`: **16×** (Boden und Regalböden im flachen Winkel bleiben scharf).
-- Texturen: Godot erkennt Bilder, die in 3D benutzt werden, schaltet **Mipmaps** an und komprimiert als **VRAM Compressed** (Meldung im `Output`). Für Etiketten mit kleiner Schrift, die matschig aussehen: Bild anklicken → **Import** → `Compress > Mode`: **Lossless** → **Reimport**.
+### H1. Kanten und Schärfe
+- `Rendering > Anti Aliasing > Quality > MSAA 3D`: **4x** (nicht mit `MSAA 2D` verwechseln). Glättet Regalkanten ohne Unschärfe.
+- Flimmert es noch: `Rendering > Anti Aliasing > Quality > Screen Space AA`: **SMAA**.
+- `Use TAA` aus lassen. [Annahme] TAA kann kleine Etikettenschrift beim Gehen unscharf machen – ausprobieren.
+- `Rendering > Textures > Default Filters > Anisotropic Filtering Level`: **16x** (Boden und Regalböden bleiben im flachen Winkel scharf).
+- **Matschige Etiketten:** Godot schaltet bei Bildern in 3D automatisch **Mipmaps** an und komprimiert sie. Wird Schrift dadurch unlesbar: Bild im `FileSystem` (Ordner `modelle`) anklicken → Reiter **Import** → `Compress > Mode`: **Lossless** → **Reimport**.
 
-**I2. Occlusion Culling** (Regale verdecken viel, das spart Grafikarbeit)
-- `Rendering > Occlusion Culling > Use Occlusion Culling`: **an**.
-- Knoten `OccluderInstance3D` anklicken → oben **Bake Occluders**. Lila Drahtgitter = Verdecker.
-- Player und Waren nicht als Verdecker: Waren-Meshes und Player auf `VisualInstance3D > Layers` **2** legen und am `OccluderInstance3D` unter `Bake > Cull Mask` Layer 2 abwählen, dann neu backen. Produkte sind ohnehin zu klein als Verdecker.
-- Kontrolle: 3D-Ansicht oben links `Perspective` → `Display Advanced… > Occlusion Culling Buffer`.
+### H2. Occlusion Culling (Regale verdecken viel → weniger zu zeichnen)
+1. `Rendering > Occlusion Culling > Use Occlusion Culling`: **an**.
+2. Optional, Waren als Verdecker ausschließen: Rechtsklick auf `sparfix_waren` in `markt.tscn` → **Editable Children** an → die Mesh-Knoten darunter mit **Shift** markieren → `Inspector` → `VisualInstance3D > Layers` → **1 aus, 2 an**. Dann **OccluderInstance3D** anklicken → `Bake > Cull Mask` → Layer **2 aus**. Ist das zu mühsam: weglassen. [Annahme] Kleine Produkte als Verdecker schaden kaum.
+3. (Die Spielfigur hat kein sichtbares Mesh und muss nicht ausgeschlossen werden.)
+4. Oben **Bake Occluders** → Speicherort bestätigen.
+5. Kontrolle: in der 3D-Ansicht oben links **Perspective** → `Display Advanced… > Occlusion Culling Buffer`. Zurück mit `Display Normal`.
 
-**I3. LOD**
-- Automatisch durch `Generate LODs` (D1/D2). Kontrolle: `Perspective` → `View Information` zeigt gezeichnete Primitive; zum Vergleich `Display Advanced… > Disable Mesh LOD`.
-- Für viele Kleinteile (Ware) zusätzlich **Visibility Range**: Waren-Instanz im Inspector `GeometryInstance3D > Visibility Range > End` z. B. 25 m [Annahme], dann verschwindet sehr ferne Ware. Wirkt nur auf ganze Knoten, darum besser je Gang/Abteilung eine eigene Collection exportieren, wenn das gebraucht wird.
+### H3. LOD (weniger Details in der Ferne)
+- Läuft schon durch `Generate LODs` (D1/D2).
+- Kontrolle: oben links **Perspective** → `View Information` (unten rechts stehen gezeichnete Primitive) und `View Frame Time` (FPS).
 
-**I4. Ruckeln beim Gehen**
+### H4. Flüssiges Laufen
 - `Display > Window > V-Sync > V-Sync Mode`: **Enabled**.
-- `Physics > Common > Physics Ticks per Second`: auf die Bildwiederholrate des Monitors stellen (z. B. 144), wenn die Bewegung bei 60 hakt. [Annahme] Alternativ `Physics > Common > Physics Interpolation` an; kann Maus-Blick leicht verzögern.
-- Physik-Engine: Neue Projekte nutzen **Jolt** (`Physics > 3D > Physics Engine`). So lassen.
+- Hakt die Bewegung auf einem Monitor mit mehr als 60 Hz: `Physics > Common > Physics Ticks per Second` auf die Hz des Monitors stellen (z. B. **144**). [Annahme]
+- `Physics > 3D > Physics Engine`: **Jolt Physics** lassen (ist bei neuen Projekten Standard).
 
-**I5. Leistung messen.** Spiel mit F5 starten → F3 zeigt FPS. Im Editor unten `Debugger > Monitors` (FPS, Draw Calls, Objekte). Ziel: Draw Calls deutlich unter 2.000 [Annahme]. Zu viele Draw Calls → mehr Linked Duplicates, Etiketten auf Atlas, gleiche Materialien wiederverwenden.
+### H5. Leistung messen
+- Spiel mit **F5** starten → **F3** zeigt FPS.
+- Im Editor unten **Debugger** → Reiter **Monitors** → `Time > FPS`, `Raster > Total Draw Calls Rendered` anhaken.
+- Ziel: stabile 60 FPS oder Monitor-Hz; Draw Calls möglichst unter 2.000. [Annahme]
+- Zu viele Draw Calls → mehr Linked Duplicates (A4), Etiketten auf ein Atlas-Bild (A7), gleiche Materialien wiederverwenden.
 
 ---
 
-## J. Häufige Fehler
+## Teil I – Häufige Fehler
 
-| Symptom | Ursache | Lösung |
+| Was du siehst | Warum | Was hilft |
 |---|---|---|
-| Markt riesig/winzig oder gedreht | Maßstab nicht angewendet, `+Y Up` aus | A2, A3; Export mit `+Y Up` |
-| Man fällt durch den Boden | Keine Kollision, Name endet nicht auf `-colonly` (z. B. `-colonly.001`) | D3, A4, Skript neu laufen lassen |
-| Man bleibt an unsichtbaren Kanten hängen | Kollisionsbox zu groß oder Türöffnung zu | Box im Skript anpassen, Türen frei |
-| Rosa/weiße Flächen, Textur fehlt | Prozedurale Knoten, Bild fehlt oder nicht PNG/JPEG | A7: Bild einsetzen oder backen |
-| Wände von einer Seite unsichtbar | `Backface Culling` im Blender-Material an, Normalen falsch | A7: aus; `Recalculate Outside` |
-| Schilder/Text fehlen | Text- oder Kurvenobjekt | `Object > Convert > Mesh` |
-| Alles schwarz/fleckig nach dem Backen | `Light Baking` nicht auf Static Lightmaps, UV2 fehlt, nicht neu importiert | D1, Reimport, neu backen |
-| Absturz beim Backen | Texel Size zu klein | H3 |
-| Lichtlecks an Wandkanten | Dünne Wände, Environment-Licht | Wände ≥ 0,2 m, `Interior` an, `Environment > Mode` Disabled |
-| Lichter aus Blender viel zu hell | `Punctual Lights` exportiert | aus, Licht in Godot setzen |
-| Etiketten matschig | Kompression, kein Anisotropic | I1 |
-| Flimmernde Kanten | Kein MSAA | I1 |
-| Änderungen in Godot weg nach Export | In der importierten `.glb`-Szene geändert | D4: Änderungen nur in `markt.tscn` |
-| Glas sieht falsch sortiert aus | Viele transparente Flächen hintereinander | Wenige Glasflächen, eigenes Material |
-| Maus dreht nicht / klebt | Maus nicht gefangen | Ins Fenster klicken; Esc gibt sie frei |
-| Editor-Menüs zäh (Arc) | Treiber/Vulkan | Treiber aktualisieren, C4 (d3d12 testen) |
-| Ruckeln trotz hoher FPS | Physik 60 Hz vs. Monitor | I4 |
-| Godot zeigt alte Version | Neue `.glb` unter anderem Namen | Immer gleichen Dateinamen überschreiben |
+| Markt riesig, winzig oder liegt auf der Seite | Maßstab nicht angewendet, `+Y Up` aus | A2, A3, B1 (`+Y Up` an) |
+| Man fällt durch den Boden | Boden hat kein `-col` am Namensende | A9 Schritt 1, D3 |
+| Man läuft durch Regale oder Glas | Keine Kollisionsbox / Name endet auf `.001` | A9, D3 |
+| Man bleibt an unsichtbaren Kanten hängen | Box zu groß (schräges Möbel) | Box in Blender verkleinern |
+| Fläche rosa, weiß oder einfarbig | Prozeduraler Knoten, Bild fehlt, kein PNG/JPEG | A6 |
+| Wand von einer Seite unsichtbar | `Backface Culling` an oder Normalen falsch | A6 Punkt 6 und 7 |
+| Schilder oder Text fehlen | Text- oder Kurvenobjekt | A5 |
+| Nach dem Backen schwarz oder fleckig | `Light Baking` nicht auf Static Lightmaps, nicht neu importiert | D1, Reimport, G2 |
+| Absturz beim Backen | `Lightmap Texel Size` zu klein | G3 |
+| Licht scheint an Wandkanten durch | Wände zu dünn, Umgebungslicht | Wände ≥ 0,2 m; `Interior` an, `Environment > Mode` Disabled |
+| Blender-Lampen viel zu hell | `Punctual Lights` exportiert | B1 aus, Licht nur in Godot |
+| Etiketten matschig | Kompression, kein Anisotropic | H1 |
+| Kanten flimmern | Kein MSAA | H1 |
+| Änderungen in Godot nach neuem Export weg | In der `.glb`-Szene geändert | D4 |
+| Glas sieht falsch sortiert aus | Viele Glasflächen hintereinander | Wenige Glasflächen, eigenes Material |
+| Maus dreht die Sicht nicht | Maus nicht gefangen | Ins Spielfenster klicken (Esc gibt frei) |
+| Fehler „Node not found: Kopf“ o. ä. | Knotenname im Player falsch | E2 Punkt 16 |
+| Editor-Menüs zäh | Arc-Treiber / Vulkan | C1, C4 (d3d12 testen) |
+| Ruckeln trotz hoher FPS | Physik 60 Hz, Monitor schneller | H4 |
+| Godot zeigt alte Version | Datei unter anderem Namen exportiert | B3: immer überschreiben |
 
-## K. Abnahme
-- [ ] Player startet im Windfang, Blick in den Frontgang, läuft mit WASD, schaut mit Maus.
-- [ ] Kein Durchlaufen durch Wände, Regale, Kassen, Glas. Gänge (2,6 m) frei begehbar.
-- [ ] Lightmaps gebacken, keine schwarzen Flecken, Schatten unter Regalen.
-- [ ] Etiketten aus 1 m lesbar, Kanten glatt.
-- [ ] FPS stabil (Ziel 60 oder Monitor-Hz), F3-Anzeige funktioniert.
+---
+
+## Teil J – Fertig, wenn …
+- [ ] Du startest im Windfang und schaust in den Frontgang.
+- [ ] W A S D und Maus funktionieren, Shift rennt.
+- [ ] Du kommst nicht durch Wände, Regale, Kassen oder Glas, die Gänge sind frei.
+- [ ] Das Licht ist gebacken, keine schwarzen Flecken, weiche Schatten unter den Regalen.
+- [ ] Etiketten sind aus ca. 1 m lesbar, Kanten glatt.
+- [ ] FPS stabil (F3).
 - [ ] Kein echtes Logo, kein echter Markenname.
