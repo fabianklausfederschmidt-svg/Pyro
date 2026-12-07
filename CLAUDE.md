@@ -9,6 +9,7 @@ Story-Game, das den Feuerwerkseinkauf am 29.12. mit Freunden simuliert.
 - Blender-Einrichtung (Regale, Kühlung, Kassen …): `docs/blender-einrichtung.md` (Recherche: `docs/recherche-einrichtung.md`)
 - Regalplan (welche Abteilung steht wo, verbindlich): `docs/regalplan.md`
 - Blender-Produkte je Abteilung: `docs/blender-produkte-*.md` (obst-gemuese, brot, konserven, grundnahrung, fruehstueck, kuehlung, fleisch-wurst, tiefkuehl, getraenke, suesses-snacks, drogerie, haushalt, feuerwerk, aktion; Quellen in `docs/recherche-*.md`)
+- Begehbar machen in Godot (Blender-Export, First-Person, Licht backen): `docs/godot-begehbar.md` (Quellen: `docs/recherche-godot-export.md`)
 - Coding-Agent: `.claude/agents/pyro-game-dev.md`
 - Engine/Tech-Stack: **noch offen** (wird mit Fabian festgelegt, dann hier eintragen)
 
