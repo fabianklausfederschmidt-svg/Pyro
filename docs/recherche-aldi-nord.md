@@ -25,3 +25,20 @@ Stand: 09.12.2026. Fiktiver Name im Spiel: **PREISNORD**.
 - https://www.giga.de/tech/aldi-nord-erfindet-sich-neu-discounter-filialen-sehen-ganz-anders-aus--01J69ZQNWYTB8ATPV8RK4TK5DH
 - https://www.nordkurier.de/regional/guestrow/neuer-aldi-markt-oeffnet-seine-pforten-das-bietet-die-moderne-filiale-4720950
 - https://www.kaufda.de/insights/die-eigenmarken-aller-supermaerkte-discounter-in-einer-liste/
+
+## Nachtrag 09.12.2026: Produktfotos (Grundlage für docs/blender-nord-4-produkte-realistisch.md)
+Fotos auf supermarktcheck.de (Aldi-Nord-Sortiment) im eingebauten Browser angesehen, je Kategorie nur die erste Ergebnisseite. Wann die Fotos entstanden sind, weiß ich nicht; Verpackungen können sich geändert haben. Hex-Werte geschätzt.
+
+Angesehen (36 Produkte): Milsani Frische Vollmilch, H-Vollmilch, laktosefreie Butter, Schlagsahne 500 g, Crème fraîche; Gut Bio Landmilch, Fruchtjoghurt, Schinken-Lyoner, Hackfleisch; Hofland Eier; Roi de Trèfle Brie-Spitze; Aldi-Nord-Wiener-Würstchen; Ofterdinger Kartoffelsalat und Fleischsalat; Golden Seafood Lachsfilet; All Seasons Pfannengemüse; Casa Morando Steinofen-Pizza 2er; Almare Seelachs in Knusperpanade; Mucci Premium-Eis; Sun Snacks Stapelchips und Kartoffel-Ringe; Choceur Alpenmilch; Moser Roth Edel-Bitter und Pralinen; Biscotto Schoko Duo; Knusperone Cornflakes; Markus Kaffee Gold; Grandessa Erdbeer; Westminster Kamillentee; Goldähren Sandwich-Toast; Aldi Nord Berliner 6 St.; Cucina Nobile Spaghetti; La Finesse Fleischbällchentopf; River Cola und Orangenlimo; rio d'oro Orangensaft und Orangennektar; Maternus Pilsner 6 × 0,5 l PET.
+
+Beobachtet:
+- Viel Ware im offenen oder bedruckten Umkarton (rot/blau mit weißem Produktnamen); Kartons teils mehrlagig gestapelt.
+- Preisschilder auf einigen Fotos weiß mit schwarzer Schrift, auf anderen gelb mit schwarzer Schrift; rote Schilder über Aktionsfächern. Welche Farbe heute Standard ist: nicht geklärt [Unverified].
+- Regalleisten auf den Produktfotos teils dunkelgrau/schwarz, teils rot.
+- Bier beim Vorbild im 6er-PET (braune Flaschen), nicht im Kasten.
+- Auf einem Foto (Cornflakes) heller beiger Fliesenboden mit großen Fliesen.
+
+Weiter nicht geprüft [Inference]: alle übrigen Waren aus Teil 3 (in Teil 4 mit ° markiert), Obst & Gemüse, Backstation-Ware.
+
+Quelle:
+- https://www.supermarktcheck.de/aldi-nord/sortiment/ (und Unterkategorien: milch, joghurt, butter-und-margarine, sahne-rahm, kaese-und-kaeseersatz-sb, wurst-2, fleisch-frisch-sb, feinkost, sb-fisch, eier-und-ersatz, eis, fisch-tiefkuehl, pizza-tiefkuehl, obst-gemuese-und-kraeuter-tiefkuehl, knabbererzeugnisse-salzig, schokolade-tafeln, pralinen, gebaeck-dauerbackwaren, getreideflocken-muesli, kaffee, tee, brotaufstriche, haltbares-brot, kleingebaeck-brot-250gr, teigwaren-mehl-reis, eintoepfe-in-der-dose, getraenke Seiten 1–4)
