@@ -135,12 +135,12 @@ Vorbild-Spalte nur zur Orientierung, **nicht** ins Modell schreiben. Layout W gi
 | F1 | **WECO „Double Feature“** | Single-Shot-Fontänen-Kombination, 4 Teile, Neu | 35 m, 2-Stufen-Effekt, 7,99 € | Flacher Karton **30 × 9 × 16** mit offenem Fenster vorn links (4 Röhren stehen drin). Röhre Ø **6,5**, H **13**, schwarzer Deckel mit grünem Strich | Karton dunkelblau-lila mit **Blitz** pink/gelb, Name „DOUBLE FEATURE“ weiß-pink, Gütesiegel, „4x Einzelteile“ weiß in schwarzem Feld. Die 4 Röhren: „Double **Fury**“ pink/gelb, „Double **Freaky**“ hellblau, „Double **Force**“ gelb/grün, „Double **Fire**“ rot/orange; jede mit Monster-Gesicht°, unten schwarzes Band 3 cm mit WECO. | N-1,12-B4-K3 |
 | F2 | **WECO „Laser“** | Brillant-Fontänen-Batterie | 3 m, 70 s, 18 mm, 3,99 € | Hochkant **12 × 9 × 16** | Schwarz mit **Neon-Laserstrahlen** in Rot, Grün, Pink diagonal. Name „LASER“ grün-weiß, **senkrecht** auf Front und Seite. „70 Sek.“ groß. | S-1,12-B3-K1 |
 | F3 | **WECO „Outburst“** | Fontänen-Batterie, R | 8 m, 80 s, bis 15 mm (Aufdruck „240 g“), 8,99 € | Hochkant **15 × 13 × 19** | **Lava-Feuer** Orange-Rot, rechts eine pinke Rauchwolke mit Funken. Name „OUTBURST“ orange-gelb mit rotem Rand. Artikelband „Fontänen-Batterie“. Unten „80 Sek.“ | S-1,12-B3-K2 |
-| F4 | **WECO „Yin“ / „Yang“** | Multi-Colour-Fontänen-Batterie, 2 Varianten | 10 m, 45 s, 22 mm, 4,99 € | **Zylinder Ø 11, H 12** mit Stülpdeckel (H 2,5, silberner Rand), Deckel-Aufdruck „Deckel entfernen“ | **Yin:** Schwarz-Dunkelblau, großes Yin-Yang-Symbol (schwarz/weiß), blaue Tusche-Spritzer, Name „YIN“ weiß senkrecht auf grauem Band. **Yan:** Weiß, rote Kirschblüten-Spritzer, Name „YANG“ rot senkrecht. Beide: WECO-Feld, Gütesiegel, unten „45 Sek.“ groß. | S-1,12-B3-K3 (je halb/halb) |
-| F5 | **WECO XXL „Gold-Vulkan“** | XXL-Fontäne (Gold-Vulkan) | 5 m, 55 s (Aufdruck „250 g“), 9,99 € | Hoher Quader **10 × 10 × 20** | Bild: **alter Gott** mit langem weißem Bart, weißem Haar, leuchtend orangen Augen, darunter eine goldene **Funkenfontäne** und eine offene Hand. Name „GÖTTER-FUNKEN“ weiß mit oranger Kontur, „XXL“ in Weiß auf schwarzem Eck-Etikett oben links. Unten „55 Sek.“, „5 m“, „250 g“ in Pink-Kästen. Seite: Goldfunken. | N-1,12-B3-K1 |
+| F4 | **WECO „Yin“ / „Yang“** | Multi-Colour-Fontänen-Batterie, 2 Varianten | 10 m, 45 s, 22 mm, 4,99 € | **Siehe 10.2** (Zylinder Ø 10, H 14,5 + Deckel) | **Yin:** Schwarz-Dunkelblau, großes Yin-Yang-Symbol (schwarz/weiß), blaue Tusche-Spritzer, Name „YIN“ weiß senkrecht auf grauem Band. **Yan:** Weiß, rote Kirschblüten-Spritzer, Name „YANG“ rot senkrecht. Beide: WECO-Feld, Gütesiegel, unten „45 Sek.“ groß. | S-1,12-B3-K3 (je halb/halb) |
+| F5 | **WECO XXL „Gold-Vulkan“** | XXL-Fontäne (Gold-Vulkan) | 5 m, 55 s (Aufdruck „250 g“), 9,99 € | **Siehe 10.3** (Quader 10 × 10 × 21) | Bild: **alter Gott** mit langem weißem Bart, weißem Haar, leuchtend orangen Augen, darunter eine goldene **Funkenfontäne** und eine offene Hand. Name „GÖTTER-FUNKEN“ weiß mit oranger Kontur, „XXL“ in Weiß auf schwarzem Eck-Etikett oben links. Unten „55 Sek.“, „5 m“, „250 g“ in Pink-Kästen. Seite: Goldfunken. | N-1,12-B3-K1 |
 | F6 | **WECO Premium-Vulkan**, 4 Sorten: **„Silberberg“**, **„Gold-Silver-Stars“**, **„Color-Stars“**, **„Einhornpups“** | Premium-Vulkan (je Stück) | 6 m, 50 s, Preis folgt (Spiel: 3,49 € je Stück) | **Kegel**: unten Ø **9**, oben Ø 3, H **20**; oben flache Kappe Ø 3 × 1 (klar bzw. bei Silberberg rot) | **Holografische Glitzerfolie** silber (Metallic 1.0, Roughness 0.15, leicht regenbogenfarbig). Auf jeder Sorte ein senkrechtes Namensband: Color-Stars bunt auf Schwarz, Gold-Silver-Stars gelb auf Schwarz, Silberberg grau auf Hellblau, Einhornpups pink Schreibschrift + kleines **Comic-Einhorn** (weiß, Regenbogenmähne). Oben rotes Feld mit weißem Kreuz „SWISS MADE“° (im Spiel als rotes Feld mit weißem Plus), unten eine rote Gefahren-Raute. | N-1,12-B3-K2+K3, D03-F3 |
 | F7 | **NICO „Beast Shots“** | Bombenrohrsortiment, 4 Teile | 25 mm Kaliber, 3,99 € | Kopfkarte **14 × 9** (Eurolochung), darunter 4 Rohre Ø **3,2**, L **18**, unten schwarzer Erdspieß-Kegel L **9** | Kopfkarte: grüner **Monster-Gorilla** mit roten Augen, Name „BEAST SHOTS“ rot mit gelber Kontur, „4 Premium-Effekt Bombenrohre“. Rohre: „Höllenhund“ lila/gelb mit rotem Hund, „Lava-Golem“ orange/rot, „Feuerwurm“ blau mit Drachenschlange, „Roter Drache“ rot; oben rote Kappe, unten gelbes Band mit NICO. Folie umschließt alles. | D04-H (Haken) |
 | F8 | **NICO „Double Crusher“** | Bombenrohre, 10 Teile, 3-fach sortiert | 35 m, Preis folgt (Spiel: 9,99 €) | Langer flacher Karton **34 × 13 × 5**, liegend; oben Sichtfenster 30 × 9 auf 10 Rohre (quer, je Ø 3) | Schwarz, Name „DOUBLE CRUSHER“ weiß mit gelbem Rand auf der Front-Längsseite, gelb-rote Flammenkante, gelbe NICO-Ecke. Rohre im Fenster: weiß, blau, rot gemischt. Großes weißes „10“. | N-1,12-B2-K3 |
-| F9 | **WECO „Flash Bang“** | Knallbombetten, 10 Stück | Preis folgt (Spiel: 4,99 €) | Schachtel **23 × 5 × 10** | Schwarz mit **orange-gelber Explosion**, Name „FLASH BANG“ gelb, dreidimensional schräg, „10 STÜCK“ weiß auf rot, „Mit lautem Knalleffekt“. Auf der Front abgebildet: eine Bombette (schwarze Röhre, gelbes Etikett, rote Kappe, schwarzer runder Standfuß). | N-1,12-B2-K2 |
+| F9 | **WECO „Flash Bang“** | Knallbombetten, 10 Stück | Preis folgt (Spiel: 4,99 €) | **Siehe 10.1** (Schachtel 23 × 5,5 × 11,5) | Schwarz mit **orange-gelber Explosion**, Name „FLASH BANG“ gelb, dreidimensional schräg, „10 STÜCK“ weiß auf rot, „Mit lautem Knalleffekt“. Auf der Front abgebildet: eine Bombette (schwarze Röhre, gelbes Etikett, rote Kappe, schwarzer runder Standfuß). | N-1,12-B2-K2 |
 | F10 | **WECO „Kracherinferno“** | Knallersortiment, über 150 Einzelteile, 4-fach sortiert | 4,99 € | Flacher hochkant Karton **26 × 6 × 26** | Schwarz-rot mit **Flammen**, Name „KRACHER“ gelb-rot, „INFERNO“ weiß, schräg. „Ultimatives China-Knall-Sortiment“ weiß quer. Unten 4 Bildfelder: „4x Mini-Knaller 30“, „2x Knaller“, „2x Riesen-China-Böller“, „2x Super-Böller II“ (rote Schachteln). Runder Sticker „über 150 Einzelteile“ weiß/rot. | N-1,12-B3-K1, D04-F2 |
 
 ---
@@ -272,3 +272,54 @@ Hinweis: In den Tabellen der Abschnitte 3–7 ist je Produkt der Hauptplatz gena
 - [ ] Raketen: Kegel, dicker Kopf, dünner Körper, Düse, Stab, Längen laut Abschnitt 6.
 - [ ] Große Ware unten, kleine oben, F1-Ware nur in `FW_Display_01`, Raketen in T01 und `FW_Display_02`.
 - [ ] Polygonzahl der Abteilung unter 250.000.
+
+---
+
+## 10. Detail-Anleitungen nach Fotos (ersetzen die Tabellenzeile)
+
+Ab 13.12.2026 wird jeder Artikel einzeln nach mehreren Fotos (verschiedene Winkel, auch Vorjahre mit gleichem Design) beschrieben, so genau wie 6.1 „Phantoms and Ghosts“. Steht ein Artikel hier, gilt **dieser Abschnitt** statt der Tabellenzeile. Maße sind aus Fotos geschätzt (Hand im Bild, Seitenverhältnisse) = **[Annahme]**, außer es steht „belegt“ dabei. Nicht gesehene Seiten sind mit ° markiert.
+
+### 10.1 WECO „Flash Bang“, Knallbombetten 10 Stück (F9)
+**Schachtel** (Faltschachtel, liegend, Hauptseite = lange Seite): **23 × 5,5 × 11,5** (B × T × H).
+- Grund aller Seiten: Schwarz #111 mit **Feuer**: orange-gelbe Flammen #F28C1A → #FFD23A von links unten und rechts, dazwischen grauer **Metallgitter-Streifen** (Raute-Muster, #6E6E6E auf #2A2A2A) quer über die untere Hälfte.
+- Front links oben „**FLASH**“ gelb #FFE000, darunter rechts versetzt „**BANG**“ weiß, beide fette Blockschrift mit schwarzem Schatten, leicht schräg ansteigend (ca. 8°), Höhe je ca. 3,2 cm.
+- Front links unten „**10**“ weiß groß (Höhe 4 cm), darunter „**STÜCK**“ weiß klein.
+- Rechts daneben **rotes Band** #C8102E (schräg, 9 × 1,6) mit weißer Schrift „Mit lautem Knalleffekt“ (so im Handzettel 2026/27; ältere Jahrgänge: „Mit lautem Blitzknall“).
+- Front rechts: **Bombette als Bild** stehend (H 8, wie unten beschrieben), daneben oben das runde **WECO-Gütesiegel** (Ø 4,2: pinker Ring #E6007E, weiße Mitte, Daumen-hoch-Symbol, „QUALITÄT“ oben, „DEUTSCHLAND“ unten) und darunter das **WECO-Logo** (pink, weiße Kontur, darunter weiß „feuerwerk“).
+- Oberseite: Flammen-Grund wie Front, „FLASH BANG“ klein° wiederholt. Schmale Seiten: Flammen + Gitter°. **Rückseite°**: Flammen-Grund, weißer Textblock 14 × 6 (graue Linien als Warntext), Strichcode 4 × 2,5 weiß unten rechts, F2-Prüffeld.
+
+**Bombette** (10 Stück liegen nicht sichtbar in der Schachtel; im Laden nur die Schachtel. Eine Bombette einzeln als Vorlage für Bild/Werbung):
+- **Rohr** Ø **2,4**, H **10,5**, schwarz glänzend #151515 (Roughness 0.35).
+- **Standfuß**: runde schwarze Kunststoffscheibe Ø **4,2**, H **0,8**, Kante leicht gerundet, Rohr steht mittig darauf.
+- Oben **gelbes Band** #FFD400, 1,6 hoch, darauf ein kleines schwarzes Symbol°; Abschluss **rote Papierkappe** #C81E1E, Ø 2,5, H 0,4, leicht gewölbt.
+- Etikett längs (Schrift läuft von unten nach oben): „**FLASH**“ gelb, „**BANG**“ weiß, fett, Höhe 1,3; darüber WECO-Logo pink klein; auf der Rückseite des Rohrs graue Kleinschrift (Warntext°).
+- **Platz:** N-1,12-B2-K2 (Schachteln liegend, je 3 übereinander).
+
+### 10.2 WECO „Yin“ / „Yang“, Fontänen-Batterie, 2 Varianten (F4)
+**Form:** stehender **Zylinder Ø 10, H 14,5** (Verhältnis H : Ø ≈ 1,45 aus Fotos) + **Stülpdeckel** Ø 10,4, H 2,0 aus **klarem Kunststoff°** (Alpha 0,35, Roughness 0,1). Rundum laminiertes Papier, glänzend (Roughness 0,25).
+- **Oberer Rand der Dose** (unter dem Deckel sichtbar): schwarzes Band 2,0 hoch rundum; vorn links ein kleines **pinkes Fähnchen** #E6007E mit weißem „1x ANZÜNDEN“ (3 × 0,8).
+- **Oberseite** (Deckel ab): Magenta #C0186E mit dunklem Rauten-/Schriftmuster°, darin kleine dunkle Löcher° (Fontänen-Mündungen).
+- **Front** (Mitte vorn, Abwicklung 31,4 × 14,5; Front = mittleres Drittel):
+  - Großes **Yin-Yang-Zeichen**, angeschnitten, links vom Namen (Ø ≈ 12, nur rechte Hälfte sichtbar, schwarz/weiß mit den zwei Punkten).
+  - Senkrechtes **graues Namensfeld** (3 × 9, #9A9A9A, Schrägkante oben) mit „**YIN**“ schwarz bzw. „**YANG**“ rot #D0201A, fette Blockschrift, von unten nach oben.
+  - Rechts daneben senkrecht weiße Kleinschrift „Multi-Colour-Fontänen-Batterie“ (Yin) bzw. „Crackling-Fontänen-Batterie“ (Yang).
+  - Oben **WECO-Logo** in schwarzem Kasten (4,5 × 2), rechts darunter das **runde Gütesiegel** (Ø 3,2, pink/weiß, „QUALITÄT DEUTSCHLAND“).
+  - Unten: „**ca. 45 Sek.**“ (45 weiß groß 3,0 hoch, „Brenndauer“ klein), daneben gestapelt „ca. **10 m** Effekthöhe“ und „**22 mm** Kaliber“, weiß.
+  - Links unten ein weißer Textblock 4 × 4 (Effektbeschreibung, graue Linien).
+- **Yin**-Grund: Schwarz → Dunkelblau #1A2A6A mit **blauen Tusche-Spritzern** #3A5BD9 und schwarzen japanischen Pinselzeichen° (nur als Striche).
+- **Yang**-Grund: Rot #C8102E → Weiß, **Kirschblüten-Zweige** (dunkle Äste, rote und rosa Blütenpunkte), weißer Spritzer-Rand.
+- **Linke Seite:** QR-Code 2,5 × 2,5 auf weißem Feld, darunter kleine gelbe Piktogramme°.
+- **Rückseite** (belegt durch Video): großes **weißes Feld** 12 × 10 mit WECO-Logo pink oben, schwarzer Warntext („KOMBINATION (FONTÄNE …) KAT. F2“, „unter 18 Jahren verboten“), grau als Linien; oben rechts Gefahrensymbol-Raute klein°.
+- **Deckel-Rand:** schwarz bedruckt mit „YIN“ bzw. „YANG“ und „Deckel entfernen“ weiß°.
+- **Platz:** S-1,12-B3-K3 (je halb/halb), stehend.
+
+### 10.3 WECO XXL-Fontäne „Götter-Funken XXL – Gold-Vulkan“ (F5)
+**Form:** stehender Quader **10 × 10 × 21** (Grundfläche quadratisch, Höhe ≈ 2,1 × Breite laut Bild), glänzend kaschiert (Roughness 0,25). Quelle: Packungsbild im Handzettel (Front, linke Seite und Deckel sichtbar) und Werbebilder 2025.
+- **Front:** Bild eines **alten Gottes** (Zeus-Typ): lange weiße Haare und Bart, wehend nach rechts, **orange glühende Augen**, ernster Blick, grau-weißes Gewand; unten rechts eine **offene Hand** mit goldenem Licht. Hintergrund hellgrau-blau mit weißen Wolken/Nebel. Oben rechts das runde **Gütesiegel** (Ø 3,5, pink/weiß) und darunter **WECO-Logo** (pink, schwarzer Kasten 4 × 2,2).
+  - Schwarz-gelbes Fähnchen „**1x ANZÜNDEN**“ (gelb #FFC800 Schrift auf schwarz, 4 × 0,8) über dem Namen.
+  - Name zweizeilig „**GÖTTER-**“ / „**FUNKEN**“ in **Pink #E6007E mit weißer Kontur**, fette schmale Blockschrift, leicht schräg ansteigend, je 2,2 hoch; darunter rechts „**XXL**“ weiß auf **orangem Band** #E07A10 (schräg), darunter „**Gold-Vulkan**“ weiß auf breitem orangem Band (10 × 1,6, schräg).
+  - Unten links in einem schwarzen Feld: „ca. **55** Sek. Brenndauer“ (55 pink groß 2,4 hoch) und darunter „ca. **5** m Effekthöhe“ (5 pink); unten rechts schwarzes Feld „**250 g** Effektladung“ (250 weiß groß).
+- **Linke Seite:** oben schwarzes Eckfeld mit „**XXL**“ weiß groß und „Gold-Vulkan“ weiß auf orangem Grund (4 × 4); darunter **Effektfoto** einer goldenen Funkenfontäne auf Schwarz (ganze Höhe); pinker Kasten (5 × 3,5, leicht schräg) mit weißem Text „Imposanter Gold-Vulkan mit goldenen Feuerblüten und blauen Leuchtkugeln“; unten links weißer **QR-Code** 3 × 3 mit „watch“ / „scan“ an den Rändern; rechts unten kleines zweites Effektfoto.
+- **Deckel:** hellgrauer Wolken-Grund; links „**XXL** Gold-Vulkan“ weiß auf orangem Feld, Mitte QR-Code „watch / scan“, rechts oben schwarzes Feld mit WECO-Logo, rechts unten orangefarbenes Feld „ca. **5** m Effekthöhe“ (5 pink).
+- **Rechte Seite und Rückseite°:** nicht gesehen. Annahme: rechte Seite wie linke (Effektfoto), Rückseite weißes Warntext-Feld wie bei 10.2 mit WECO-Logo, F2-Prüffeld.
+- **Platz:** N-1,12-B3-K1, stehend.
