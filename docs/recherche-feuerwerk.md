@@ -16,6 +16,12 @@ Nicht belegt [Annahme]:
 - Lage im Regal: nach Grundriss V4 und Regalplan V4 festgelegt, nicht aus dem Handzettel.
 - Ob die „nur regional“-Artikel in der Spiel-Filiale stehen: alle aufgenommen.
 
+## Packungsfoto „Phantoms and Ghosts“ (13.12.2026)
+
+Quelle: Foto der echten NICO-Packung, von Fabian im Projekt-Thread geschickt (Upload 13.12.2026). Belegt durch das Foto: schwarze, glänzende Folientüte mit Sichtfenster über den Raketenköpfen (weiße Geisterschwaden), Kopfkarte am Kopfende (Magenta-Band, „Phantoms“/„and Ghosts“, „11 Sound-Raketen“, gelber Streifen „11-teiliges Raketensortiment“, NICO-Logo, Kapuzengeist „CATCH ME“, QR-Code), Magenta-Band am Tütenende mit großer „11“ im gelben Stern, alle Raketen mit der Spitze zur Kopfkarte, rote Kappen mit grüner Zündschnur, Ghost = dicker kurzer Kopf + dünner schwarzer Motor, Phantom = langer Kopf ohne sichtbaren Motor, Reihenfolge der Farben.
+
+Nicht belegt [Annahme]: alle Maße (kein Maßstab im Bild), das Tütenende (im Foto abgeschnitten), die Rückseite, Kleingedrucktes.
+
 Blender-Test (13.12.2026): `tools/feuerwerk_test.py` baut W1 „Deamon Drums“ und 6.1 „Phantoms and Ghosts“; gelaufen mit Blender 5.3 auf Fabians PC, Renders in `/mnt/project-files/pyro/feuerwerk-test/`.
 
 ## Älterer Stand 06.12.2026 (Presse, ersetzt durch den Handzettel)

@@ -147,24 +147,27 @@ Vorbild-Spalte nur zur Orientierung, **nicht** ins Modell schreiben. Layout W gi
 
 ## 6. Raketensortimente (F2, ab 18)
 
-Die Raketen sind im Handzettel ohne Packung abgebildet. **Packung im Spiel [Annahme]:** flache Kartonschale mit Klarsicht-Schrumpffolie, Raketen liegen nebeneinander, **alle in dieselbe Richtung** (Spitzen zur Kopfkarte, Stäbe zum anderen Ende), oben eine eingesteckte Kopfkarte mit Name und Marke. Maß der Schale: Länge = längste Rakete + 2, Breite = Anzahl × Kopf-Ø / 2 (zwei Lagen) + 2, Höhe = 2 × Kopf-Ø. Wer die echte Packung kennt, ersetzt das.
+Die Raketen sind im Handzettel ohne Packung abgebildet. Für **6.1 Phantoms and Ghosts** gibt es seit 13.12.2026 ein Foto der echten Packung (von Fabian): **schwarze Folientüte mit Sichtfenster und Kopfkarte**, nachgebaut in 6.1. **Für die übrigen Sets [Annahme]:** dieselbe Bauart (Folientüte + Kopfkarte), Raketen nebeneinander, **alle in dieselbe Richtung** (Spitzen zur Kopfkarte, Stäbe zum anderen Ende). Maße: Länge = längste Rakete + 20, Breite an der Kopfkarte = Anzahl × Kopf-Ø / 2 (zwei Lagen) + 4, zum Stabende auf ca. 40 % verjüngt.
 
 ### 6.1 NICO „Phantoms and Ghosts“, 11 Teile, 13,99 €
-- **6 × „Ghost“** (große Rakete) [Maße Annahme, Verhältnisse aus dem Bild]:
-  - Spitze: schwarzer, glänzender Kegel Ø **3,4**, H **6,0**, mit 3-mm-Schulter.
-  - Kopf: Zylinder Ø **3,4**, L **11,0**, Etikett rundum.
-  - Übergang: Kegelstumpf 3,4 → 2,0, L 1,2.
-  - Körper: Ø **2,0**, L **11,5**, schwarz #111 mit weißer Warnschrift (6 senkrechte graue Textzeilen), unten 2 weiße Ringe (je 2 mm, Abstand 4 mm) und 1 roter Ring.
-  - Düse: roter Kegelstumpf #D0201A, Ø 2,0 → 1,2, L **3,5**.
-  - Stab: 0,6 × 0,9, L **55**. **Gesamtlänge ≈ 73**.
-  - Etikett: Grundfarbe je Rakete, darauf eine **Comic-Explosion** (12-zackiger Stern, gerundet) und senkrecht von unten nach oben „Ghost“ in weißer, fetter Comic-Schrift mit schwarzer Kontur; unten waagrecht „NICO“ in Gelb.
-  - 6 Farben in dieser Reihenfolge: **Blau** #5A8FD8 mit gelber Explosion; **Schwarz** mit pinker Explosion #E0218A; **Blau** mit gelber Explosion; **Magenta** #C2188B mit schwarzer Explosion; **Schwarz** mit pinker Explosion; **Gelb** #F2E600 mit blauer Explosion (hier „NICO“ blau mit weißer Kontur).
-- **5 × „Phantom“** (kleine Rakete):
-  - Spitze: schwarzer Kegel Ø **2,6**, H **4,5**.
-  - Kopf: Zylinder Ø **2,6**, L **14,0** (schlanker als Ghost).
-  - Körper: Ø **1,6**, L **8,0**, schwarz, Ringe wie oben. Düse rot, L 2,5. Stab L **45**. Gesamtlänge ≈ **65**.
-  - Etikett: Grundfarbe **abwechselnd Blau #5A8FD8 und Schwarz** (Blau, Schwarz, Blau, Schwarz, Blau), weißer Explosions-Stern, senkrecht „Phantom“ in **Magenta** #E0218A mit weißer Kontur, unten „NICO“ gelb.
-- Kopfkarte der Packung: schwarz, links NICO-Drache, Name „PHANTOMS AND GHOSTS“ in Weiß und Magenta, „11 Teile“ in gelbem Pfeilfeld.
+Nach Fabians Packungsfoto (13.12.2026). Aussehen = Foto; alle **Maße in cm sind Annahme** (aus Foto-Verhältnissen geschätzt, kein Maßstab im Bild).
+
+**Packung (Folientüte):**
+- Form: flache Tüte, **L 90**, an der Kopfkarte **29 breit**, ab Mitte (x = 40) gerade **auf 12 verjüngt**; prall gefüllt bis **7,5 hoch**, zum Ende auf 2 flacher. Die ersten 11,5 cm sind flach verschweißt (dort steckt die Kopfkarte). Das Tütenende ist auf dem Foto abgeschnitten [Annahme: gerade verschweißt].
+- Folie: **schwarz glänzend** bedruckt (Roughness 0,15, leichter Glanzstreif). **Sichtfenster** x 14 – 45 über den Raketenköpfen: klar, darin weiße, halbtransparente **Geisterschwaden** (Wellenbänder quer).
+- Druck auf der Folie (von Kopfkarte zum Ende): weißes **Geistergesicht** (Sechseck, 2 schwarze Augen, Dreiecksmund) gleich hinter dem Fenster; weißer **Explosionsstern** mit schwarzem Kern; Umriss eines **blauen Geists** (#2E63C9, Linie); ab x = 58 **Magenta-Band** #C61C8C bis zum Ende mit „**Phantoms**“ (Magenta, weiße Kontur) und „**and Ghosts**“ (weiß), dunkler **Kapuzengeist** mit rosa Augen und „CATCH ME“, weißer Stern, **gelber Stern mit großer „11“** (schwarz).
+
+**Kopfkarte** (Karton, **12 × 29**, 1,2 mm, am Tüten-Kopf eingeschweißt, Raketenspitzen zeigen zu ihr):
+- Grund schwarz, breites **Magenta-Band** über die Karte; an der Innenkante **gelber Streifen** mit kleiner Schrift „11-teiliges Raketensortiment“.
+- „**Phantoms**“ groß Magenta mit weißer Kontur, darunter „**and Ghosts**“ weiß, kleiner „11 Sound-Raketen“.
+- Oben **NICO-Logo** (gelbes Feld mit roten Flammen, „NICO“ schwarz), rundes Emblem, Kapuzengeist „CATCH ME“, weißer Stern, blauer Geist-Umriss, unten **QR-Code**.
+
+**Raketen** (alle Spitzen zur Kopfkarte, Etikettschrift längs zur Achse, liegt auf dem Foto „kopfüber“):
+- **6 × „Ghost“**: stumpfe schwarze Spitze H **3,0**; Kopf Ø **3,4**, L **11,0** mit Rundum-Etikett (Grundfarbe, 12-zackige Comic-Explosion, „Ghost“ weiß mit schwarzer Kontur längs, „NICO“ klein); dünner schwarzer Motor Ø **2,0**, L **9,0** mit feiner grauer Warnschrift und weißen Ringen; **rote Kappe** (Kragen 0,5 + Kegel 2,5) mit **grüner Zündschnur** (Ø 0,24, L 2,5); Holzstab 0,6 × 0,9, L **55**. Gesamt ≈ **70**.
+  - Farben: Blau #3E7FD6 / gelbe Explosion; Schwarz / Pink #E0218A; Magenta #B3197F / schwarz; Gelb #F2E600 / blau (NICO blau, weiße Kontur).
+- **5 × „Phantom“**: Spitze H **2,2**; langer Kopf Ø **2,6**, L **16,0** direkt bis zur roten Kappe (kein sichtbarer Motor); rote Kappe (Kragen 0,5 + Kegel 2,0), grüne Zündschnur; Stab L **45**. Gesamt ≈ **64**. Grund Blau #3E7FD6 oder Schwarz, weiße Explosion, „Phantom“ Magenta #C21A8C mit weißer Kontur, „NICO“ gelb.
+- **Reihenfolge** quer in der Tüte (wie Foto): Ghost gelb, Ghost schwarz, Phantom blau, Ghost magenta, Phantom schwarz, Ghost blau, Phantom blau, Ghost schwarz, Phantom schwarz, Ghost blau, Phantom blau.
+- Lage: Ghost-Spitzen 16 cm, Phantom-Spitzen 23,5 cm vom Kopfende (leicht versetzt); Köpfe in zwei Lagen (jede zweite Rakete obenauf), Stäbe laufen zum schmalen Ende zusammen.
 - **Platz:** T01 (6 Stück), D02-F3 hochkant (3 Stück).
 
 ### 6.2 NICO „Heroes of Fire“, 27 Teile, 27,99 €

@@ -1,6 +1,6 @@
 # Blender-Test: zwei Feuerwerksartikel nach docs/blender-produkte-feuerwerk.md
 #   W1  WECO XXL "Deamon Drums" (Batterie, Layout W)
-#   6.1 NICO "Phantoms and Ghosts" (Raketensortiment, 6 Ghost + 5 Phantom, Packung = Annahme)
+#   6.1 NICO "Phantoms and Ghosts" (Raketensortiment, 6 Ghost + 5 Phantom, Folientuete nach Fabians Packungsfoto)
 # Aufruf:  blender --background --python feuerwerk_test.py -- <ausgabeordner>
 # Reine 3D-Requisiten (Attrappen), keine Funktion.
 
@@ -364,26 +364,28 @@ def build_demon_beats():
             "top": img_mat("DB_top", top, rough=0.35, clear=0.15), "bottom": img_mat("DB_bot", bottom, rough=0.7, clear=0)}
     return textured_box("W1_DeamonDrums", DB_W, DB_T, DB_H, mats)
 
-# ================================================================ 6.1 PHANTOMS AND GHOSTS
+# ================================================================ 6.1 PHANTOMS AND GHOSTS (nach Fabians Packungsfoto)
+from mathutils import Matrix
+
 def label_rocket_head(name, circ, length, bg, burst, word, word_col, word_outline, nik_col, nik_outline=None):
-    """Etikett um den Kopf: Breite = Umfang, Höhe = Kopflänge. Wort senkrecht von unten nach oben."""
+    """Etikett um den Kopf: Breite = Umfang, Hoehe = Kopflaenge (v=0 hinten, v=1 Spitze).
+    Wort und NICO laufen in Laengsrichtung von hinten nach vorn (wie auf dem Foto)."""
     L = Label(name, circ, length, bg)
-    cx, cy = circ * 0.75, length * 0.55   # u = 0,75 zeigt bei Drehung 0 nach -Y (Kamera)
-    L.star(cx, cy, length * 0.36, length * 0.17, 12, burst, rot=0.2)
-    L.star(cx, cy, length * 0.26, length * 0.12, 9, burst, rot=0.7)
-    L.text(word, cx + 0.05 * circ, length * 0.2, circ * 0.36, word_col, F_COMIC, rot=90, outline=word_outline, ow=0.09, valign="CENTER")
-    L.text("NICO", cx, length * 0.04, circ * 0.16, nik_col, F_IMPACT, align="CENTER", outline=nik_outline, ow=0.06)
-    # Rückseite: Warn-Kleintext als graue Linien
-    for i in range(5):
+    cx = circ * 0.75   # u = 0,75 zeigt bei Drehung 0 nach -Y
+    L.star(cx, length * 0.62, length * 0.30, length * 0.14, 12, burst, rot=0.2)
+    L.star(cx, length * 0.62, length * 0.21, length * 0.10, 9, burst, rot=0.7)
+    L.text(word, cx + 0.03 * circ, length * 0.24, circ * 0.30, word_col, F_COMIC, rot=90, outline=word_outline, ow=0.09, valign="CENTER")
+    L.text("NICO", cx, length * 0.03, circ * 0.11, nik_col, F_IMPACT, rot=90, outline=nik_outline, ow=0.06, valign="CENTER")
+    for i in range(5):   # Rueckseite: Warn-Kleintext als graue Linien
         L.rect(circ * (0.12 + i * 0.05), length * 0.15, circ * 0.02, length * 0.6, "#888888")
     return L.render(px_per_cm=60, maxpx=1024)
 
 def label_motor(name, circ, length):
     L = Label(name, circ, length, "#111111")
     for i in range(6):
-        L.rect(circ * 0.15 + i * circ * 0.12, length * 0.2, circ * 0.04, length * (0.55 + 0.05 * (i % 3)), "#BDBDBD")
-    L.rect(0, length * 0.12, circ, 0.2, "#FFFFFF")
-    L.rect(0, length * 0.12 - 0.6, circ, 0.2, "#FFFFFF")
+        L.rect(circ * 0.15 + i * circ * 0.12, length * 0.2, circ * 0.012, length * (0.35 + 0.05 * (i % 3)), "#8A8A8A")
+    L.rect(0, length * 0.08, circ, 0.15, "#FFFFFF")
+    L.rect(0, length * 0.92, circ, 0.15, "#FFFFFF")
     return L.render(px_per_cm=40, maxpx=512)
 
 _cache = {}
@@ -393,7 +395,6 @@ def mat_c(name, col, rough=0.5, metal=0.0):
     return _cache[name]
 
 def cyl(bm, r1, r2, z0, z1, segs=12, mat=0, uvlay=None):
-    """Kegelstumpf/Zylinder entlang Z, mit UV (u = Umfang, v = Höhe) auf dem Mantel."""
     ring0 = [bm.verts.new((r1 * math.cos(2 * math.pi * i / segs), r1 * math.sin(2 * math.pi * i / segs), z0)) for i in range(segs)]
     ring1 = [bm.verts.new((r2 * math.cos(2 * math.pi * i / segs), r2 * math.sin(2 * math.pi * i / segs), z1)) if r2 > 0 else None for i in range(segs)]
     if r2 <= 0:
@@ -413,26 +414,31 @@ def cyl(bm, r1, r2, z0, z1, segs=12, mat=0, uvlay=None):
                 loop[uvlay].uv = c
     return ring0, ring1
 
-def rocket(name, head_r, cone_h, head_l, body_r, body_l, nozzle_l, stick_l, head_mat, motor_mat, noz_col, tip_col="#0E0E0E"):
-    """Rakete nach Abschnitt 1.3. Ursprung = Stab-Unterkante. Maße in cm."""
+def rocket(name, head_r, cone_h, head_l, body_r, body_l, nozzle_l, stick_l, head_mat, motor_mat):
+    """Rakete nach Foto: stumpfe schwarze Spitze, Etikett-Kopf, schwarzer Motor (Ghost) bzw. fast keiner (Phantom),
+    rote Duesenkappe mit Kragen, gruene Zuendschnur, Holzstab. Ursprung = Stab-Unterkante, Achse +Z, Masse in cm."""
     me = bpy.data.meshes.new(name); bm = bmesh.new(); uv = bm.loops.layers.uv.new()
-    mats = [mat_c("tip_" + tip_col, tip_col, 0.18), head_mat, motor_mat, mat_c("noz_" + noz_col, noz_col, 0.45),
-            mat_c("stick", "#C9A26B", 0.7), mat_c("tape", "#111111", 0.5), mat_c("ring_red", "#D0201A", 0.4)]
+    mats = [mat_c("tip", "#0E0E0E", 0.3), head_mat, motor_mat, mat_c("kappe_rot", "#D3121B", 0.4),
+            mat_c("stick", "#C9A26B", 0.7), mat_c("lunte_gruen", "#1E8A3A", 0.6)]
     c = CM
-    # Stab 0..stick_l; Stab-Oberkante 1 cm unter der Kopf-Unterkante (Abschnitt 1.3)
     z_head0 = stick_l + 1.0
     z_head1 = z_head0 + head_l
-    z_body1 = z_head0 - 1.2
+    z_body1 = z_head0 - 0.6
     z_body0 = z_body1 - body_l
     z_noz0 = z_body0 - nozzle_l
-    cyl(bm, body_r * 0.6 * c, body_r * c, z_noz0 * c, z_body0 * c, 12, 3, uv)
-    cyl(bm, body_r * c, body_r * c, z_body0 * c, z_body1 * c, 12, 2, uv)
-    cyl(bm, body_r * 1.02 * c, body_r * 1.02 * c, (z_body0 + 0.9) * c, (z_body0 + 1.2) * c, 12, 6, uv)   # roter Ring
+    # Duesenkappe: Kragen + Kegel, darunter Zuendschnur
+    cyl(bm, body_r * 1.18 * c, body_r * 1.18 * c, (z_body0 - 0.5) * c, z_body0 * c, 12, 3, uv)
+    cyl(bm, body_r * 0.85 * c, body_r * 1.18 * c, z_noz0 * c, (z_body0 - 0.5) * c, 12, 3, uv)
+    cyl(bm, 0.12 * c, 0.12 * c, (z_noz0 - 2.5) * c, z_noz0 * c, 6, 5, uv)
+    if body_l > 0:
+        cyl(bm, body_r * c, body_r * c, z_body0 * c, z_body1 * c, 12, 2, uv)
     cyl(bm, body_r * c, head_r * c, z_body1 * c, z_head0 * c, 12, 2, uv)
     cyl(bm, head_r * c, head_r * c, z_head0 * c, z_head1 * c, 12, 1, uv)
-    cyl(bm, head_r * c, (head_r - 0.3) * c, z_head1 * c, z_head1 * c + 0.0001, 12, 0, uv)
-    cyl(bm, (head_r - 0.3) * c, 0, z_head1 * c, (z_head1 + cone_h) * c, 12, 0, uv)
-    # Stab: Holzleiste 0,6 x 0,9, seitlich am Körper
+    # stumpfe, gerundete Spitze
+    cyl(bm, head_r * c, (head_r - 0.15) * c, z_head1 * c, (z_head1 + 0.15) * c, 12, 0, uv)
+    cyl(bm, (head_r - 0.15) * c, head_r * 0.6 * c, (z_head1 + 0.15) * c, (z_head1 + cone_h * 0.6) * c, 12, 0, uv)
+    cyl(bm, head_r * 0.6 * c, 0, (z_head1 + cone_h * 0.6) * c, (z_head1 + cone_h) * c, 12, 0, uv)
+    # Stab: Holzleiste 0,6 x 0,9 seitlich am Motor, endet 1 cm unter dem Kopf
     sx = (body_r + 0.3) * c
     r = bmesh.ops.create_cube(bm, size=1.0)
     for vv in r["verts"]:
@@ -441,83 +447,234 @@ def rocket(name, head_r, cone_h, head_l, body_r, body_l, nozzle_l, stick_l, head
         vv.co.z = (vv.co.z + 0.5) * stick_l * c
     for f in {f for vv in r["verts"] for f in vv.link_faces}:
         f.material_index = 4
-    # 2 Klebeband-Ringe um Stab + Körper
-    for zt in (z_body0 + 2.0, z_body1 - 1.5):
-        rr = bmesh.ops.create_cube(bm, size=1.0)
-        for vv in rr["verts"]:
-            vv.co.x = (body_r * 0.5 + 0.3) * c + vv.co.x * (body_r * 2 + 1.0) * c
-            vv.co.y = vv.co.y * (body_r * 2 + 0.1) * c
-            vv.co.z = zt * c + vv.co.z * 0.5 * c
-        for f in {f for vv in rr["verts"] for f in vv.link_faces}:
-            f.material_index = 5
     bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(name, me)
     for m in mats:
         me.materials.append(m)
     return ob, z_head1 + cone_h
 
-SPOOK = dict(head_r=1.7, cone_h=6.0, head_l=11.0, body_r=1.0, body_l=11.5, nozzle_l=3.5, stick_l=55.0)
-SPECTRE = dict(head_r=1.3, cone_h=4.5, head_l=14.0, body_r=0.8, body_l=8.0, nozzle_l=2.5, stick_l=45.0)
-SPOOK_COLS = [("#5A8FD8", "#F2E600", "#F2E600", None), ("#111111", "#E0218A", "#F2E600", None), ("#5A8FD8", "#F2E600", "#F2E600", None),
-              ("#C2188B", "#111111", "#F2E600", None), ("#111111", "#E0218A", "#F2E600", None), ("#F2E600", "#5A8FD8", "#3A6FD0", "#FFFFFF")]
-SPECTRE_COLS = ["#5A8FD8", "#111111", "#5A8FD8", "#111111", "#5A8FD8"]
+GHOST = dict(head_r=1.7, cone_h=3.0, head_l=11.0, body_r=1.0, body_l=9.0, nozzle_l=2.5, stick_l=55.0)
+PHANTOM = dict(head_r=1.3, cone_h=2.2, head_l=16.0, body_r=1.1, body_l=0.0, nozzle_l=2.0, stick_l=45.0)
+SPOOK, SPECTRE = GHOST, PHANTOM   # alte Namen fuer die Faecher-Renders
+# Etikettfarben (Grund, Explosion, NICO, NICO-Kontur) wie Handzettel + Foto
+GHOST_COLS = {"blau": ("#3E7FD6", "#F2E600", "#F2E600", None), "schwarz": ("#111111", "#E0218A", "#F2E600", None),
+              "magenta": ("#B3197F", "#111111", "#F2E600", None), "gelb": ("#F2E600", "#3E7FD6", "#3A6FD0", "#FFFFFF")}
+PHANTOM_COLS = {"blau": "#3E7FD6", "schwarz": "#111111"}
+# Reihenfolge in der Tuete von hinten (+Y, oben im Foto) nach vorn, wie auf dem Foto
+PACK_ORDER = [("G", "gelb"), ("G", "schwarz"), ("P", "blau"), ("G", "magenta"), ("P", "schwarz"), ("G", "blau"),
+              ("P", "blau"), ("G", "schwarz"), ("P", "schwarz"), ("G", "blau"), ("P", "blau")]
+SPOOK_COLS = ["blau", "schwarz", "blau", "magenta", "schwarz", "gelb"]
+SPECTRE_COLS = ["blau", "schwarz", "blau", "schwarz", "blau"]
+
+def tot_len(d):
+    return d["stick_l"] + 1.0 + d["head_l"] + d["cone_h"]
 
 def build_rockets():
-    motor = img_mat("motor", label_motor("motor", 2 * math.pi * 1.0, 11.5), rough=0.4, clear=0.0)
-    motor_s = img_mat("motor_s", label_motor("motor_s", 2 * math.pi * 0.8, 8.0), rough=0.4, clear=0.0)
-    spooks, spectres = [], []
-    for i, (bg, burst, nik, nik_o) in enumerate(SPOOK_COLS):
-        img = label_rocket_head("spook_%d" % i, 2 * math.pi * SPOOK["head_r"], SPOOK["head_l"], bg, burst, "Ghost", "#FFFFFF", "#111111", nik, nik_o)
-        ob, top = rocket("Ghost_%d" % i, head_mat=img_mat("spook_%d" % i, img), motor_mat=motor, noz_col="#D0201A", **SPOOK)
-        spooks.append(ob)
-    for i, bg in enumerate(SPECTRE_COLS):
-        img = label_rocket_head("spectre_%d" % i, 2 * math.pi * SPECTRE["head_r"], SPECTRE["head_l"], bg, "#FFFFFF", "Phantom", "#E0218A", "#FFFFFF", "#F2E600")
-        ob, top = rocket("Phantom_%d" % i, head_mat=img_mat("spectre_%d" % i, img), motor_mat=motor_s, noz_col="#D0201A", **SPECTRE)
-        spectres.append(ob)
-    return spooks, spectres
+    motor = img_mat("motor", label_motor("motor", 2 * math.pi * GHOST["body_r"], GHOST["body_l"]), rough=0.4, clear=0.0)
+    motor_s = mat_c("motor_s", "#111111", 0.4)
+    head_imgs = {}
+    def ghost(i, key):
+        if ("G", key) not in head_imgs:
+            bg, burst, nik, nik_o = GHOST_COLS[key]
+            img = label_rocket_head("ghost_" + key, 2 * math.pi * GHOST["head_r"], GHOST["head_l"], bg, burst, "Ghost", "#FFFFFF", "#111111", nik, nik_o)
+            head_imgs[("G", key)] = img_mat("ghost_" + key, img, rough=0.3, clear=0.4)
+        return rocket("Ghost_%d" % i, head_mat=head_imgs[("G", key)], motor_mat=motor, **GHOST)[0]
+    def phantom(i, key):
+        if ("P", key) not in head_imgs:
+            img = label_rocket_head("phantom_" + key, 2 * math.pi * PHANTOM["head_r"], PHANTOM["head_l"], PHANTOM_COLS[key], "#FFFFFF", "Phantom", "#C21A8C", "#FFFFFF", "#F2E600")
+            head_imgs[("P", key)] = img_mat("phantom_" + key, img, rough=0.3, clear=0.4)
+        return rocket("Phantom_%d" % i, head_mat=head_imgs[("P", key)], motor_mat=motor_s, **PHANTOM)[0]
+    spooks = [ghost(i, k) for i, k in enumerate(SPOOK_COLS)]
+    spectres = [phantom(i, k) for i, k in enumerate(SPECTRE_COLS)]
+    return spooks, spectres, ghost, phantom
 
-def build_tray(n_spook=6, n_spectre=5):
-    """Packung = Annahme laut Anleitung: Kartonschale + Schrumpffolie + Kopfkarte."""
-    L_len = 73 + 2; W = n_spook * 3.4 / 2 + n_spectre * 2.6 / 2 + 2; H = 2 * 3.4
-    col = bpy.data.collections.new("PKG_GhostsPhantoms")
-    tray = bpy.data.objects.new("Tray", bpy.data.meshes.new("Tray"))
-    bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1.0)
-    for v in bm.verts:
-        v.co.x *= W * CM; v.co.y *= L_len * CM; v.co.z = (v.co.z + 0.5) * 2.0 * CM
-    bm.to_mesh(tray.data); bm.free()
-    tray.data.materials.append(col_mat("pappe_weiss", "#E9E4DA", 0.6))
-    col.objects.link(tray)
-    # Kopfkarte
-    L = Label("SS_header", W, 12, "#0B0B0B")
-    L.rect(0, 9.6, W, 2.4, "#F2E600"); L.text("NICO", W - 1.0, 10.1, 1.6, "#111111", F_IMPACT, align="RIGHT")
-    flames(L, 0, W * 0.45, 9.6, 2.4, cols=("#F2B200", "#FFE14D"), n=5, seed=3)
-    L.text("PHANTOMS", W / 2, 5.6, 2.6, "#FFFFFF", F_COMIC, align="CENTER", outline="#E0218A", ow=0.07)
-    L.text("AND GHOSTS", W / 2, 2.8, 2.0, "#E0218A", F_COMIC, align="CENTER", outline="#FFFFFF", ow=0.07)
-    L.poly([(0.6, 0.5), (5.6, 0.5), (6.6, 1.5), (5.6, 2.5), (0.6, 2.5)], "#F2E600")
-    L.text("11 Teile", 1.0, 0.9, 1.1, "#111111", F_BOLD)
-    L.circle(W / 2, 10.6, 0.5, "#FFFFFF", 16)            # Eurolochung (angedeutet)
-    head = textured_box("Kopfkarte", W, 0.15, 12, {k: img_mat("SS_header", L.render()) if k == "front" else col_mat("kk_back", "#111111") for k in ("front", "back", "left", "right", "top", "bottom")})
-    head.rotation_euler.x = math.radians(90 - 90)
-    col.objects.link(head)
-    # Folie
-    foil = bpy.data.objects.new("Folie", bpy.data.meshes.new("Folie"))
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
-    for v in bm.verts:
-        v.co.x *= (W + 0.4) * CM; v.co.y *= (L_len + 0.4) * CM; v.co.z = (v.co.z + 0.5) * (H + 0.3) * CM
-    bm.to_mesh(foil.data); bm.free()
-    fm = bpy.data.materials.new("Folie"); fm.use_nodes = True
-    b = fm.node_tree.nodes.get("Principled BSDF")
-    b.inputs["Base Color"].default_value = (1, 1, 1, 1); b.inputs["Roughness"].default_value = 0.08
-    b.inputs["Alpha"].default_value = 0.12
-    if "Transmission Weight" in b.inputs: b.inputs["Transmission Weight"].default_value = 0.0
-    if hasattr(fm, "surface_render_method"): fm.surface_render_method = "BLENDED"
-    elif hasattr(fm, "blend_method"): fm.blend_method = "BLEND"
-    foil.data.materials.append(fm)
-    col.objects.link(foil)
-    return col, tray, head, foil, W, L_len, H
+# ---------------------------------------------------------------- Tuete (Folienbeutel) nach Foto
+BAG_L = 90.0            # Laenge in cm (Kopfende x = 0, Ende x = BAG_L) [Annahme, aus Raketenlaenge]
+def bag_w(x):           # Breite: 29 cm bis x = 40, dann gerade verjuengt auf 12 cm
+    return 29.0 if x <= 40 else 29.0 - 17.0 * (x - 40) / (BAG_L - 40)
+def bag_t(x):           # Hoehe Mitte: unter der Kopfkarte flach verschweisst, dann prall
+    if x <= 11.5: return 0.3
+    if x <= 15: return 0.3 + 7.2 * (x - 11.5) / 3.5
+    if x <= 40: return 7.5
+    return 7.5 - 5.5 * (x - 40) / (BAG_L - 40)
 
-# ================================================================ Bühne + Renders
+def label_bag_film():
+    """Bedruckte Oberseite der Tuete, abgewickelt: X = Laenge 0..85, Y = Breite 0..28 (0 = vordere Kante)."""
+    W = 28.0
+    L = Label("PG_film", BAG_L, W, "#0B0B0B")
+    # Sichtfenster x 12..42: Farbe hier egal (Alpha-Maske), nur weisse Geister-Schlieren
+    def wisp(x0, y0, ln, h, seed):
+        import random
+        rnd = random.Random(seed)
+        top, bot = [], []
+        n = 8
+        for i in range(n + 1):
+            x = x0 + ln * i / n
+            hh = h * (1 - i / n) ** 0.7 + 0.2
+            yy = y0 + 1.2 * math.sin(i * 0.9 + seed)
+            top.append((x, yy + hh / 2 + rnd.uniform(-0.3, 0.3)))
+            bot.append((x, yy - hh / 2 + rnd.uniform(-0.3, 0.3)))
+        L.poly(top + bot[::-1], "#F4F4F4")
+    for k, (x0, y0, ln, h) in enumerate([(13, 23, 22, 3.0), (15, 17, 26, 2.4), (13.5, 10, 24, 2.8), (16, 4, 18, 2.2), (24, 20, 14, 1.4)]):
+        wisp(x0, y0, ln, h, k + 2)
+    L.circle(14.5, 23.2, 0.5, "#0B0B0B", 12); L.circle(16.0, 23.6, 0.5, "#0B0B0B", 12)   # Geister-Augen
+    L.circle(14.0, 10.3, 0.45, "#0B0B0B", 12); L.circle(15.4, 10.6, 0.45, "#0B0B0B", 12)
+    # schwarzer Druckbereich x 42..58: weisses Geistergesicht, weisser Stern, blauer Geist (Umriss)
+    L.poly([(46, 22), (49, 26), (53, 25), (54, 21), (51, 16), (47, 17)], "#EDEDED")
+    L.circle(49.0, 22.5, 0.7, "#0B0B0B", 12); L.circle(51.6, 22.0, 0.7, "#0B0B0B", 12)
+    L.poly([(49.2, 19.4), (51.0, 19.0), (50.2, 18.2)], "#0B0B0B")
+    L.star(56.0, 14.5, 4.2, 1.6, 12, "#FFFFFF", rot=0.3)
+    L.star(56.0, 14.5, 1.8, 0.8, 9, "#0B0B0B", rot=0.6)
+    blue = [(45, 3), (47, 9), (50, 12), (53, 11), (55, 7), (57, 2)]
+    L.poly(blue, "#2E63C9")
+    L.poly([(46, 3.4), (47.8, 8.6), (50.3, 11.0), (52.7, 10.1), (54.3, 6.8), (55.8, 2.6)], "#0B0B0B")
+    # Magenta-Band ab x = 58 bis zum Ende
+    L.rect(58.0, 0, BAG_L - 58.0, W, "#C61C8C")
+    L.text("Phantoms", 57.6, 1.5, 3.4, "#C61C8C", F_COMIC, rot=90, outline="#FFFFFF", ow=0.08)
+    L.text("and Ghosts", 61.0, 3.5, 3.0, "#FFFFFF", F_COMIC, rot=90)
+    # dunkler Kapuzen-Geist "CATCH ME" mit wehendem Schweif
+    L.poly([(63, 14), (64, 19), (66.5, 22.5), (69.5, 22.5), (72, 19), (78, 17), (73, 15.5), (78, 13), (72, 12), (69, 9), (66, 9)], "#2A0A2C")
+    L.circle(66.6, 18.4, 0.45, "#E35FB4", 10); L.circle(68.6, 18.6, 0.45, "#E35FB4", 10)
+    L.text("CATCH ME", 70.8, 13.5, 0.9, "#E35FB4", F_BOLD, rot=90)
+    L.star(65.0, 5.5, 4.0, 1.5, 12, "#FFFFFF", rot=0.1)
+    L.star(65.0, 5.5, 1.6, 0.7, 9, "#C61C8C", rot=0.5)
+    # gelber Stern mit grosser 11
+    L.star(80.0, 13.0, 8.0, 3.2, 12, "#FFE600", rot=0.25)
+    L.text("11", 83.0, 13.0, 6.0, "#FFFFFF", F_IMPACT, rot=90, align="CENTER", outline="#111111", ow=0.07)
+    return L.render(px_per_cm=24, maxpx=2048)
+
+def label_bag_alpha():
+    """Alpha-Maske der Oberseite: weiss = Druck (deckend), dunkelgrau = klare Folie, Schlieren weiss."""
+    W = 28.0
+    L = Label("PG_film_alpha", BAG_L, W, "#FFFFFF")
+    L.poly([(14.0, 0), (45.5, 0), (44.5, 28), (14.0, 28)], "#4A4A4A")
+    import random
+    for k, (x0, y0, ln, h) in enumerate([(13, 23, 22, 3.0), (15, 17, 26, 2.4), (13.5, 10, 24, 2.8), (16, 4, 18, 2.2), (24, 20, 14, 1.4)]):
+        rnd = random.Random(k + 2)
+        top, bot = [], []
+        for i in range(9):
+            x = x0 + ln * i / 8
+            hh = h * (1 - i / 8) ** 0.7 + 0.2
+            yy = y0 + 1.2 * math.sin(i * 0.9 + k + 2)
+            top.append((x, yy + hh / 2 + rnd.uniform(-0.3, 0.3)))
+            bot.append((x, yy - hh / 2 + rnd.uniform(-0.3, 0.3)))
+        L.poly(top + bot[::-1], "#B4B4B4")
+    return L.render(px_per_cm=12, maxpx=1024)
+
+def label_header():
+    """Kopfkarte 12 x 29 cm: X = quer zur Tuete (0 = aussen, 12 = Tuete), Y = 0 vorn (QR) .. 29 hinten (NICO)."""
+    L = Label("PG_header", 12.0, 29.0, "#0B0B0B")
+    L.poly([(4.2, 0), (10.6, 0), (11.4, 29), (1.6, 29)], "#A81E80")            # Magenta-Band schraeg
+    L.rect(11.0, 0, 0.35, 29, "#FFE600")                                         # gelbe Kante
+    L.text("11-teiliges Raketensortiment  •  11-teiliges Raketensortiment  •", 11.85, 0.4, 0.42, "#FFE600", F_BOLD, rot=90)
+    L.star(2.6, 12.0, 2.8, 1.1, 12, "#FFFFFF", rot=0.2)
+    L.star(2.6, 12.0, 1.2, 0.5, 9, "#0B0B0B", rot=0.5)
+    L.poly([(1.0, 3.0), (1.6, 6.5), (3.2, 8.6), (5.0, 7.5), (5.6, 4.0), (6.4, 1.2)], "#2E63C9")   # blauer Geist
+    L.poly([(1.5, 3.3), (2.0, 6.3), (3.3, 8.0), (4.7, 7.1), (5.2, 4.0), (5.8, 1.6)], "#0B0B0B")
+    L.text("Phantoms", 7.0, 1.0, 3.2, "#C61C8C", F_COMIC, rot=90, outline="#FFFFFF", ow=0.08)
+    L.text("and Ghosts", 10.1, 2.0, 2.8, "#FFFFFF", F_COMIC, rot=90)
+    L.text("11 Sound-Raketen", 4.4, 13.5, 1.0, "#FFFFFF", F_COMIC, rot=90)
+    L.poly([(4.5, 19), (5.2, 23), (6.8, 24.8), (8.6, 24.4), (9.6, 21.5), (10.2, 18), (8.0, 17.2), (6.0, 17.5)], "#2A0A2C")  # Kapuzen-Geist
+    L.circle(6.6, 22.0, 0.35, "#E35FB4", 10); L.circle(7.9, 22.2, 0.35, "#E35FB4", 10)
+    L.text("CATCH ME", 9.3, 19.0, 0.5, "#E35FB4", F_BOLD, rot=90)
+    L.rect(8.7, 24.8, 3.3, 4.2, "#FFE600")                                       # NICO-Feld mit Flammen
+    flames(L, 8.7, 12.0, 26.6, 2.4, cols=("#F25C05", "#FFB000"), n=4, seed=5)
+    L.text("NICO", 11.6, 25.1, 1.3, "#111111", F_IMPACT, rot=90)
+    L.circle(5.8, 27.0, 1.3, "#F2B200", 16)                                      # Drachen-/Loewen-Emblem
+    L.circle(5.8, 27.0, 0.8, "#7A4A00", 12)
+    qr(L, 0.5, 0.5, 2.8)
+    return L.render(px_per_cm=60, maxpx=1600)
+
+def bag_film_mat(col_img, a_img):
+    m = bpy.data.materials.new("PG_Folie_oben"); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes.get("Principled BSDF")
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = col_img
+    ta = nt.nodes.new("ShaderNodeTexImage"); ta.image = a_img
+    bw = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(t.outputs[0], b.inputs["Base Color"])
+    nt.links.new(ta.outputs[0], bw.inputs[0]); nt.links.new(bw.outputs[0], b.inputs["Alpha"])
+    b.inputs["Roughness"].default_value = 0.08
+    for key in ("Coat Weight", "Clearcoat"):
+        if key in b.inputs:
+            b.inputs[key].default_value = 0.8; break
+    if hasattr(m, "surface_render_method"): m.surface_render_method = "BLENDED"
+    elif hasattr(m, "blend_method"): m.blend_method = "BLEND"
+    if hasattr(m, "use_backface_culling"): m.use_backface_culling = False
+    return m
+
+def build_bag():
+    """Kissenfoermige Tuete: Unterseite flach schwarz, Oberseite gewoelbt mit Druck + Sichtfenster."""
+    nx, ny = 34, 14
+    me = bpy.data.meshes.new("PG_Tuete"); bm = bmesh.new(); uv = bm.loops.layers.uv.new()
+    top, bot = [], []
+    for i in range(nx + 1):
+        x = BAG_L * i / nx
+        w, t = bag_w(x), bag_t(x)
+        rt, rb = [], []
+        for j in range(ny + 1):
+            s = -1 + 2 * j / ny
+            y = s * w / 2
+            z = t * max(0.0, 1 - s * s) ** 0.3
+            rt.append(bm.verts.new((x * CM, y * CM, (z + 0.05) * CM)))
+            rb.append(bm.verts.new((x * CM, y * CM, 0.05 * CM)) if 0 < j < ny else rt[-1])
+        top.append(rt); bot.append(rb)
+    for i in range(nx):
+        for j in range(ny):
+            f = bm.faces.new((top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]))
+            f.material_index = 0; f.smooth = True
+            for loop, (a, b) in zip(f.loops, [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]):
+                loop[uv].uv = (a / nx, b / ny)
+            q = [bot[i][j], bot[i][j + 1], bot[i + 1][j + 1], bot[i + 1][j]]
+            if len(set(q)) == 4:
+                fb = bm.faces.new(q); fb.material_index = 1
+            elif len(set(q)) == 3:
+                uq = []
+                for v in q:
+                    if v not in uq: uq.append(v)
+                fb = bm.faces.new(uq); fb.material_index = 1
+    # Stirnseite am Ende (Folie zusammengeschweisst) schliessen
+    end = [v for v in top[nx]] + [v for v in bot[nx][1:-1]][::-1]
+    try:
+        fe = bm.faces.new(end); fe.material_index = 1
+    except ValueError:
+        pass
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new("PG_Tuete", me)
+    me.materials.append(bag_film_mat(label_bag_film(), label_bag_alpha()))
+    me.materials.append(col_mat("PG_Folie_unten", "#0A0A0A", 0.15))
+    return ob
+
+def build_pack(ghost, phantom):
+    """Ganze Packung als Empty 'PG_Packung' (Ursprung = Mitte Kopfende, Tuete laeuft nach +X)."""
+    root = bpy.data.objects.new("PG_Packung", None)
+    MAIN.collection.objects.link(root)
+    parts = []
+    bag = build_bag(); bag.parent = root; MAIN.collection.objects.link(bag); parts.append(bag)
+    head = textured_box("PG_Kopfkarte", 12.0, 0.12, 29.0,
+                        {k: (img_mat("PG_header", label_header(), rough=0.35, clear=0.2) if k == "front" else col_mat("pg_kk_back", "#0B0B0B")) for k in ("front", "back", "left", "right", "top", "bottom")})
+    # Kopfkarte flach auf das verschweisste Ende legen; Vorderseite nach oben, NICO nach hinten (+Y)
+    head.modifiers.clear()
+    head.parent = root
+    head.matrix_basis = Matrix.Translation((5.0 * CM, -14.5 * CM, 0.42 * CM)) @ Matrix.Rotation(math.radians(-90), 4, "X")
+    MAIN.collection.objects.link(head); parts.append(head)
+    # Raketen: alle Spitzen zur Kopfkarte (-X), Stab nach +X, Etikett nach oben
+    n = len(PACK_ORDER)
+    for i, (kind, key) in enumerate(PACK_ORDER):
+        d = GHOST if kind == "G" else PHANTOM
+        ob = ghost(100 + i, key) if kind == "G" else phantom(100 + i, key)
+        y = 11.5 - i * 23.0 / (n - 1)
+        x_tip = 16.0 + (0.6 * ((i * 7) % 3)) if kind == "G" else 23.5 + 0.5 * ((i * 5) % 3)
+        z = d["head_r"] + 0.05 if i % 2 == 0 else 4.25   # gerade Plaetze unten, ungerade (Ghosts) oben
+        tot = tot_len(d)
+        yaw = math.atan2(y * 0.62, tot)            # Staebe laufen zum schmalen Tueten-Ende zusammen
+        pitch = math.atan2(z - 0.8, tot)           # Stabende liegt unten
+        M = (Matrix.Translation(((x_tip) * CM, y * CM, z * CM)) @ Matrix.Rotation(-yaw, 4, "Z") @ Matrix.Rotation(pitch, 4, "Y")
+             @ Matrix.Rotation(math.radians(-90), 4, "Y") @ Matrix.Rotation(math.radians(90), 4, "Z") @ Matrix.Translation((0, 0, -tot * CM)))
+        ob.parent = root; ob.matrix_basis = M
+        MAIN.collection.objects.link(ob); parts.append(ob)
+    return root, parts
+
+# ================================================================ Buehne + Renders
 set_engine(MAIN)
 MAIN.render.resolution_x, MAIN.render.resolution_y = 1600, 1200
 MAIN.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in MAIN.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
@@ -545,12 +702,13 @@ def add_cam(loc, target, lens=50):
 
 floor = bpy.data.objects.new("Boden", bpy.data.meshes.new("Boden"))
 bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=6); bm.to_mesh(floor.data); bm.free()
-floor.data.materials.append(col_mat("boden", "#B8B4AC", 0.45))
+floor_mat = col_mat("boden", "#B8B4AC", 0.45)
+floor.data.materials.append(floor_mat)
 MAIN.collection.objects.link(floor)
 
 db = build_demon_beats()
 MAIN.collection.objects.link(db)
-spooks, spectres = build_rockets()
+spooks, spectres, ghost_fn, phantom_fn = build_rockets()
 for o in spooks + spectres:
     MAIN.collection.objects.link(o)
 
@@ -568,56 +726,48 @@ def hide_all(visible):
         if o.type == "MESH" and o.name != "Boden":
             o.hide_render = o not in visible
 
-# --- 1: Deamon Drums im Studio (3/4 von vorn links oben)
+# --- 1 + 2: Deamon Drums
 db.location = (0, 0, 0); db.rotation_euler.z = math.radians(-28)
 hide_all([db])
 add_cam((-0.42, -0.62, 0.48), (0.0, 0.0, 0.09), 50)
 render("1_deamon_drums.png")
-
-# --- 2: Deamon Drums von oben schräg (Oberseite mit Röhren + Deckpappe)
 add_cam((-0.22, -0.48, 0.78), (0.0, 0.0, 0.1), 50)
 render("2_deamon_drums_oben.png")
 
-# --- 3: Raketenset aufgefächert wie im Handzettel (6 Ghost vorn, 5 Phantom dahinter)
+# --- 3: Raketen aufgefaechert (6 Ghost vorn, 5 Phantom dahinter)
 hide_all(spooks + spectres)
 for i, o in enumerate(spooks):
-    a = (i - 2.5) * 4.0
     o.location = ((i - 2.5) * 0.03, -0.02, 0.0)
-    o.rotation_euler = (0, math.radians(a), 0)
+    o.rotation_euler = (0, math.radians((i - 2.5) * 4.0), 0)
 for i, o in enumerate(spectres):
-    a = (i - 2.0) * 4.5
     o.location = ((i - 2.0) * 0.035, 0.03, 0.0)
-    o.rotation_euler = (0, math.radians(a), 0)
-add_cam((0.0, -1.55, 0.55), (0.0, 0.0, 0.52), 50)
+    o.rotation_euler = (0, math.radians((i - 2.0) * 4.5), 0)
+add_cam((0.0, -1.55, 0.55), (0.0, 0.0, 0.50), 50)
 render("3_phantoms_ghosts_set.png")
 
-# --- 4: Nahaufnahme Köpfe
-add_cam((0.05, -0.55, 0.72), (0.0, 0.0, 0.66), 50)
+# --- 4: Nahaufnahme Koepfe
+add_cam((0.05, -0.55, 0.70), (0.0, 0.0, 0.63), 50)
 render("4_ghosts_koepfe.png")
 
-# --- 5: Set in der Packung (Annahme) + Deamon Drums daneben, wie es im Regal liegt
-col, tray, head, foil, W, L_len, H = build_tray()
-MAIN.collection.children.link(col)
-pk = []
-for i, o in enumerate(spooks + spectres):
-    big = i < 6
-    r = SPOOK["head_r"] if big else SPECTRE["head_r"]
-    layer = 0 if i % 2 == 0 else 1
-    idx = i // 2
-    d = SPOOK if big else SPECTRE
-    tot = d["stick_l"] + 1.0 + d["head_l"] + d["cone_h"]
-    o.rotation_euler = (math.radians(90), 0, 0)   # alle gleich: Spitze zur Kopfkarte (-Y)
-    o.location = ((-W / 2 + 1.8 + idx * 3.0) * CM, (-L_len / 2 + 1 + tot) * CM, (2.0 + r + layer * 2.6) * CM)
-    pk.append(o)
-tray.location = (0.25, 0, 0); foil.location = tray.location
-for o in pk:
-    o.location.x += 0.25
-head.location = (0.25, -(L_len / 2) * CM - 0.002, 0.0); head.rotation_euler = (0, 0, 0)
-head.location.z = 0.0
-db.location = (-0.15, 0.05, 0); db.rotation_euler.z = math.radians(-10)
-hide_all(pk + [tray, head, foil, db])
-add_cam((0.35, -1.05, 0.75), (0.08, 0.0, 0.05), 45)
+# --- Packung nach Foto
+root, parts = build_pack(ghost_fn, phantom_fn)
+
+# --- 5: Packung liegt neben der Batterie
+root.location = (0.28, -0.42, 0.0); root.rotation_euler.z = math.radians(90)
+db.location = (-0.18, 0.05, 0); db.rotation_euler.z = math.radians(-10)
+hide_all(parts + [db])
+add_cam((0.35, -1.05, 0.75), (0.12, 0.0, 0.05), 40)
 render("5_packung_und_batterie.png")
+
+# --- 6: Packung von oben wie auf Fabians Foto (weisser Grund, Kopf links oben, schraeg)
+root.location = (0.0, 0.0, 0.0); root.rotation_euler.z = math.radians(-20)
+hide_all(parts)
+bgn.inputs[0].default_value = (1, 1, 1, 1); bgn.inputs[1].default_value = 1.0
+floor_mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (0.92, 0.92, 0.92, 1)
+add_cam((0.43, -0.15, 1.2), (0.43, -0.15, 0.0), 40)
+render("6_packung_wie_foto.png")
+add_cam((0.14, -0.30, 0.42), (0.20, -0.06, 0.02), 40)
+render("7_packung_nah.png")
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "feuerwerk_test.blend"))
 print("FERTIG")
