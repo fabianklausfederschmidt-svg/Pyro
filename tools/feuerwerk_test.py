@@ -517,10 +517,8 @@ def label_bag_film():
             top.append((x, yy + hh / 2 + rnd.uniform(-0.3, 0.3)))
             bot.append((x, yy - hh / 2 + rnd.uniform(-0.3, 0.3)))
         L.poly(top + bot[::-1], "#F4F4F4")
-    for k, (x0, y0, ln, h) in enumerate([(13, 23, 22, 3.0), (15, 17, 26, 2.4), (13.5, 10, 24, 2.8), (16, 4, 18, 2.2), (24, 20, 14, 1.4)]):
+    for k, (x0, y0, ln, h) in enumerate([]):
         wisp(x0, y0, ln, h, k + 2)
-    L.circle(14.5, 23.2, 0.5, "#0B0B0B", 12); L.circle(16.0, 23.6, 0.5, "#0B0B0B", 12)   # Geister-Augen
-    L.circle(14.0, 10.3, 0.45, "#0B0B0B", 12); L.circle(15.4, 10.6, 0.45, "#0B0B0B", 12)
     # schwarzer Druckbereich x 42..58: weisses Geistergesicht, weisser Stern, blauer Geist (Umriss)
     L.poly([(46, 22), (49, 26), (53, 25), (54, 21), (51, 16), (47, 17)], "#EDEDED")
     L.circle(49.0, 22.5, 0.7, "#0B0B0B", 12); L.circle(51.6, 22.0, 0.7, "#0B0B0B", 12)
@@ -551,7 +549,7 @@ def label_bag_alpha():
     L = Label("PG_film_alpha", BAG_L, W, "#FFFFFF")
     L.poly([(14.0, 2.5), (45.5, 2.5), (44.5, 25.5), (14.0, 25.5)], "#4A4A4A")   # Rand 2,5 cm bleibt schwarz bedruckt, damit die Kontur gerade durchlaeuft
     import random
-    for k, (x0, y0, ln, h) in enumerate([(13, 23, 22, 3.0), (15, 17, 26, 2.4), (13.5, 10, 24, 2.8), (16, 4, 18, 2.2), (24, 20, 14, 1.4)]):
+    for k, (x0, y0, ln, h) in enumerate([]):
         rnd = random.Random(k + 2)
         top, bot = [], []
         for i in range(9):
@@ -595,7 +593,14 @@ def bag_film_mat(col_img, a_img):
     bw = nt.nodes.new("ShaderNodeRGBToBW")
     nt.links.new(t.outputs[0], b.inputs["Base Color"])
     nt.links.new(ta.outputs[0], bw.inputs[0]); nt.links.new(bw.outputs[0], b.inputs["Alpha"])
-    b.inputs["Roughness"].default_value = 0.08
+    b.inputs["Roughness"].default_value = 0.05
+    # Knitterfalten: feines Rauschen als Bump, damit die Folie Lichtkanten wirft und als Plastik erkennbar ist
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 2.0
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.2; bp.inputs["Distance"].default_value = 0.004
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"]); nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    if "Coat Normal" in b.inputs: nt.links.new(bp.outputs["Normal"], b.inputs["Coat Normal"])
     for key in ("Coat Weight", "Clearcoat"):
         if key in b.inputs:
             b.inputs[key].default_value = 0.8; break
@@ -640,10 +645,24 @@ def build_bag():
         fe = bm.faces.new(end); fe.material_index = 1
     except ValueError:
         pass
+    # klarer Schweissrand (1,2 cm) an beiden Laengsseiten: zeigt, dass es eine Folientuete ist
+    for side in (0, ny):
+        sg = 1 if side == ny else -1
+        for i in range(nx):
+            xa, xb = BAG_L * i / nx, BAG_L * (i + 1) / nx
+            if xb <= 11.5: continue
+            oa = bm.verts.new((xa * CM, sg * (bag_w(xa) / 2 + 1.2) * CM, 0.05 * CM))
+            ob_ = bm.verts.new((xb * CM, sg * (bag_w(xb) / 2 + 1.2) * CM, 0.05 * CM))
+            fr = bm.faces.new((top[i][side], top[i + 1][side], ob_, oa)); fr.material_index = 2
     bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new("PG_Tuete", me)
     me.materials.append(bag_film_mat(label_bag_film(), label_bag_alpha()))
     me.materials.append(col_mat("PG_Folie_unten", "#0A0A0A", 0.15))
+    mk = bpy.data.materials.new("PG_Folie_klar"); mk.use_nodes = True; bk = mk.node_tree.nodes.get("Principled BSDF")
+    bk.inputs["Base Color"].default_value = (0.9, 0.9, 0.92, 1); bk.inputs["Roughness"].default_value = 0.05; bk.inputs["Alpha"].default_value = 0.3
+    if hasattr(mk, "surface_render_method"): mk.surface_render_method = "BLENDED"
+    elif hasattr(mk, "blend_method"): mk.blend_method = "BLEND"
+    me.materials.append(mk)
     return ob
 
 def build_pack(ghost, phantom):
@@ -767,6 +786,10 @@ hide_all(parts)
 bgn.inputs[0].default_value = (1, 1, 1, 1); bgn.inputs[1].default_value = 1.0
 floor_mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (0.92, 0.92, 0.92, 1)
 add_cam((0.43, -0.15, 1.2), (0.43, -0.15, 0.0), 40)
+# zwei schmale Lichtstreifen, die sich in der Folie spiegeln (Plastik-Glanz)
+for k, (lx, ly) in enumerate([(0.30, -0.02), (0.56, -0.24)]):
+    sl = add_light("Streif%d" % k, "AREA", (lx, ly, 0.9), 8, 0.04)
+    sl.data.shape = "RECTANGLE"; sl.data.size_y = 0.9; sl.rotation_euler.z = math.radians(-20)
 render("6_packung_wie_foto.png")
 add_cam((0.14, -0.30, 0.42), (0.20, -0.06, 0.02), 40)
 render("7_packung_nah.png")
