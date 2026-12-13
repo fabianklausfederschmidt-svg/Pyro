@@ -36,6 +36,8 @@ Quellen:
 - YouTube-Vorschaubilder (nur Bild, kein Video): Lucky No. 7 Nm-_lQWuoFc (echtes Foto, Dreiecks-Prisma bestätigt → 10.52); Golden Tiger tvBIxTwJx8Q (in der Hand, Größe → 10.53); Golden Hero vvPADJZYd1M (Packung Vorjahr → 6.3); weitere Videos SEsSAhbxFAE, uUuQUqripKQ.
 - discounto.de, prospektguru.de, folderfeest.nl: Prospektbilder früherer Jahre (Design-Vergleich).
 
+Video-Nachschau 13.12.2026 (stumm, Bilder alle 6 s + Einzelbilder): Phantoms and Ghosts bei 288–299 s (klare Tüte, unten pinkes Band); World Champion bei 197–212 s (lange klare Tüte, Kopfkarte „WORLD CHAMPION – Innovatives-Familien-Sortiment“, Schwarz-Rot-Gold-Band mit WECO-Siegel); Snap & Sparkle bei 304–312 s (klare Tüte, blaue Kopfkarte); Super Sonic nicht gefunden.
+
 Funde, die den Handzettel korrigieren: Golden Hero heißt „Golden Brocade“/„Golden Willow“ (nicht „Golden Bomb“); Standing Ovation ohne „BIG“, Aufdruck 487 g; Skyfall 472 g; Trinity of Fire ohne „BLAZE“; Jewels of the Sky: 8 Teile summieren sich zu 253 Schuss (2 × Saphir-Fontäne, 2 × Aquamarin 100, Smaragd 13, Rubin 15, Achat 12, Granat 13).
 
 ## Älterer Stand 06.12.2026 (Presse, ersetzt durch den Handzettel)
