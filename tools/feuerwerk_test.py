@@ -604,9 +604,10 @@ for i, o in enumerate(spooks + spectres):
     r = SPOOK["head_r"] if big else SPECTRE["head_r"]
     layer = 0 if i % 2 == 0 else 1
     idx = i // 2
-    flip = (i % 4) in (2, 3)
-    o.rotation_euler = (math.radians(-90 if not flip else 90), 0, 0)
-    o.location = ((-W / 2 + 1.8 + idx * 3.0) * CM, (-L_len / 2 + 1 if not flip else L_len / 2 - 1) * CM, (2.0 + r + layer * 2.6) * CM)
+    d = SPOOK if big else SPECTRE
+    tot = d["stick_l"] + 1.0 + d["head_l"] + d["cone_h"]
+    o.rotation_euler = (math.radians(90), 0, 0)   # alle gleich: Spitze zur Kopfkarte (-Y)
+    o.location = ((-W / 2 + 1.8 + idx * 3.0) * CM, (-L_len / 2 + 1 + tot) * CM, (2.0 + r + layer * 2.6) * CM)
     pk.append(o)
 tray.location = (0.25, 0, 0); foil.location = tray.location
 for o in pk:

@@ -147,7 +147,7 @@ Vorbild-Spalte nur zur Orientierung, **nicht** ins Modell schreiben. Layout W gi
 
 ## 6. Raketensortimente (F2, ab 18)
 
-Die Raketen sind im Handzettel ohne Packung abgebildet. **Packung im Spiel [Annahme]:** flache Kartonschale mit Klarsicht-Schrumpffolie, Raketen liegen nebeneinander (Köpfe abwechselnd oben/unten), oben eine eingesteckte Kopfkarte mit Name und Marke. Maß der Schale: Länge = längste Rakete + 2, Breite = Anzahl × Kopf-Ø / 2 (zwei Lagen) + 2, Höhe = 2 × Kopf-Ø. Wer die echte Packung kennt, ersetzt das.
+Die Raketen sind im Handzettel ohne Packung abgebildet. **Packung im Spiel [Annahme]:** flache Kartonschale mit Klarsicht-Schrumpffolie, Raketen liegen nebeneinander, **alle in dieselbe Richtung** (Spitzen zur Kopfkarte, Stäbe zum anderen Ende), oben eine eingesteckte Kopfkarte mit Name und Marke. Maß der Schale: Länge = längste Rakete + 2, Breite = Anzahl × Kopf-Ø / 2 (zwei Lagen) + 2, Höhe = 2 × Kopf-Ø. Wer die echte Packung kennt, ersetzt das.
 
 ### 6.1 NICO „Phantoms and Ghosts“, 11 Teile, 13,99 €
 - **6 × „Ghost“** (große Rakete) [Maße Annahme, Verhältnisse aus dem Bild]:
