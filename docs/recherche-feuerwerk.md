@@ -1,5 +1,25 @@
 # Recherche: Feuerwerk bei Lidl (Grundlage für docs/blender-produkte-feuerwerk.md)
 
+## Stand 13.12.2026: Lidl-Handzettel Silvester 2026/27 (maßgebend)
+
+Quelle: „Handzettel Feuerwerk_KW53_Influencer.pdf“ (von Fabian ins Projekt gelegt, `/mnt/project-files/`), 17 Seiten, Kalenderwoche 53/2026, 64 beworbene Artikel. Alle 17 Seiten habe ich als Bild gerendert und angesehen (Seiten in Hälften mit 170 dpi, Einzelheiten vergrößert).
+
+Was die Seiten belegen:
+- Hersteller: WECO, NICO und neu „ALBERT FEUERWERK“ (Linie „Mehr Neon“, 80er-Neon-Motive, geschlossener Deckel). Im Spiel: WECKO, NIKKO, ELBERT FEUERWERK.
+- Je Artikel: Name, Art (Batterie, Verbund, Fächer, Raketen, Sortiment, Jugend), Schuss-/Teilezahl, Effekthöhe, Brenndauer, Kaliber, Netto-Explosivmasse, Preis oder „Preis folgt“, Hinweise „Neu“, „nur regional“ (25 Artikel), „**“ = ab 18 (F2), „K“ = ab 12 (F1). Diese Werte stehen in der Anleitung unverändert.
+- Packungsbild: Farben, Motive, Schriftzüge, Anordnung (Kopfband, Siegel, Unterband, Röhren oben, Deckpappe) wie auf den Produktfotos.
+- Welcher Spiel-Name zu welchem Vorbild gehört, steht in der Anleitung bei jedem Artikel („Vorbild …“).
+
+Nicht belegt [Annahme]:
+- Alle Maße in cm: aus Seitenverhältnis im Foto + Kaliber/Schusszahl geschätzt (Methode in Abschnitt 1.1 der Anleitung).
+- Rückseiten, Böden und nicht sichtbare Seiten; Verpackung der Raketensets (Handzettel zeigt nur die Raketen, keine Packung).
+- Lage im Regal: nach Grundriss V4 und Regalplan V4 festgelegt, nicht aus dem Handzettel.
+- Ob die „nur regional“-Artikel in der Spiel-Filiale stehen: alle aufgenommen.
+
+Blender-Test (13.12.2026): `tools/feuerwerk_test.py` baut W1 (Batterie nach „Deamon Drums“) und 6.1 (Raketenset nach „Phantoms and Ghosts“); gelaufen mit Blender 5.3 auf Fabians PC, Renders in `/mnt/project-files/pyro/feuerwerk-test/`.
+
+## Älterer Stand 06.12.2026 (Presse, ersetzt durch den Handzettel)
+
 Stand: 06.12.2026. Quellen sind Presse- und Prospektberichte, keine Lidl-Originalseiten. Produktfotos habe ich **nicht** angesehen: supermarktcheck.de und lidl.de sind aus dem Cloud-Container gesperrt, Fabians Rechner war nicht verbunden.
 
 Belegt (Silvester 2025/26, laut Quellen 1–4):

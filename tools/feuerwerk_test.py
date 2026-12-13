@@ -361,7 +361,7 @@ def build_demon_beats():
     top = label_demon_top(); bottom = label_demon_bottom()
     mats = {"front": img_mat("DB_front", front), "back": img_mat("DB_back", back),
             "left": img_mat("DB_side", side), "right": img_mat("DB_side_r", side),
-            "top": img_mat("DB_top", top, rough=0.15, clear=0.6), "bottom": img_mat("DB_bot", bottom, rough=0.7, clear=0)}
+            "top": img_mat("DB_top", top, rough=0.35, clear=0.15), "bottom": img_mat("DB_bot", bottom, rough=0.7, clear=0)}
     return textured_box("W1_DemonBeats", DB_W, DB_T, DB_H, mats)
 
 # ================================================================ 6.1 SPOOKS & SPECTRES
@@ -575,7 +575,7 @@ add_cam((-0.42, -0.62, 0.48), (0.0, 0.0, 0.09), 50)
 render("1_demon_beats.png")
 
 # --- 2: Demon Beats von oben schräg (Oberseite mit Röhren + Deckpappe)
-add_cam((0.18, -0.32, 0.62), (0.0, 0.0, 0.12), 50)
+add_cam((-0.22, -0.48, 0.78), (0.0, 0.0, 0.1), 50)
 render("2_demon_beats_oben.png")
 
 # --- 3: Raketenset aufgefächert wie im Handzettel (6 Spook vorn, 5 Spectre dahinter)
