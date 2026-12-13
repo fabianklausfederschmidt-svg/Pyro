@@ -414,7 +414,7 @@ def cyl(bm, r1, r2, z0, z1, segs=12, mat=0, uvlay=None):
                 loop[uvlay].uv = c
     return ring0, ring1
 
-def rocket(name, head_r, cone_h, head_l, body_r, body_l, nozzle_l, stick_l, head_mat, motor_mat):
+def rocket(name, head_r, cone_h, head_l, body_r, body_l, nozzle_l, stick_l, head_mat, motor_mat, fuse_cap=False):
     """Rakete nach Foto: stumpfe schwarze Spitze, Etikett-Kopf, schwarzer Motor (Ghost) bzw. fast keiner (Phantom),
     rote Duesenkappe mit Kragen, gruene Zuendschnur, Holzstab. Ursprung = Stab-Unterkante, Achse +Z, Masse in cm."""
     me = bpy.data.meshes.new(name); bm = bmesh.new(); uv = bm.loops.layers.uv.new()
@@ -430,14 +430,16 @@ def rocket(name, head_r, cone_h, head_l, body_r, body_l, nozzle_l, stick_l, head
     cyl(bm, body_r * 1.18 * c, body_r * 1.18 * c, (z_body0 - 0.5) * c, z_body0 * c, 12, 3, uv)
     cyl(bm, body_r * 0.85 * c, body_r * 1.18 * c, z_noz0 * c, (z_body0 - 0.5) * c, 12, 3, uv)
     cyl(bm, 0.12 * c, 0.12 * c, (z_noz0 - 2.5) * c, z_noz0 * c, 6, 5, uv)
+    if fuse_cap: cyl(bm, 0.35 * c, 0.35 * c, (z_noz0 - 3.3) * c, (z_noz0 - 1.8) * c, 10, 3, uv)   # rote Kappe ueber der Lunte (Phantom)
     if body_l > 0:
         cyl(bm, body_r * c, body_r * c, z_body0 * c, z_body1 * c, 12, 2, uv)
     cyl(bm, body_r * c, head_r * c, z_body1 * c, z_head0 * c, 12, 2, uv)
     cyl(bm, head_r * c, head_r * c, z_head0 * c, z_head1 * c, 12, 1, uv)
-    # stumpfe, gerundete Spitze
-    cyl(bm, head_r * c, (head_r - 0.15) * c, z_head1 * c, (z_head1 + 0.15) * c, 12, 0, uv)
-    cyl(bm, (head_r - 0.15) * c, head_r * 0.6 * c, (z_head1 + 0.15) * c, (z_head1 + cone_h * 0.6) * c, 12, 0, uv)
-    cyl(bm, head_r * 0.6 * c, 0, (z_head1 + cone_h * 0.6) * c, (z_head1 + cone_h) * c, 12, 0, uv)
+    if cone_h <= 0: cyl(bm, head_r * c, 0, z_head1 * c, (z_head1 + 0.05) * c, 12, 1, uv)   # Phantom: oben flach, keine Kappe
+    # stumpfe, gerundete Spitze (nur Ghost)
+    if cone_h > 0: cyl(bm, head_r * c, (head_r - 0.15) * c, z_head1 * c, (z_head1 + 0.15) * c, 12, 0, uv)
+    if cone_h > 0: cyl(bm, (head_r - 0.15) * c, head_r * 0.6 * c, (z_head1 + 0.15) * c, (z_head1 + cone_h * 0.6) * c, 12, 0, uv)
+    if cone_h > 0: cyl(bm, head_r * 0.6 * c, 0, (z_head1 + cone_h * 0.6) * c, (z_head1 + cone_h) * c, 12, 0, uv)
     # Stab: Holzleiste 0,6 x 0,9 seitlich am Motor, endet 1 cm unter dem Kopf
     sx = (body_r + 0.3) * c
     r = bmesh.ops.create_cube(bm, size=1.0)
@@ -454,7 +456,7 @@ def rocket(name, head_r, cone_h, head_l, body_r, body_l, nozzle_l, stick_l, head
     return ob, z_head1 + cone_h
 
 GHOST = dict(head_r=1.7, cone_h=3.0, head_l=11.0, body_r=1.0, body_l=9.0, nozzle_l=2.5, stick_l=55.0)
-PHANTOM = dict(head_r=1.3, cone_h=2.2, head_l=16.0, body_r=1.1, body_l=0.0, nozzle_l=2.0, stick_l=45.0)
+PHANTOM = dict(head_r=1.3, cone_h=0.0, head_l=16.0, body_r=1.1, body_l=0.0, nozzle_l=2.0, stick_l=45.0)
 SPOOK, SPECTRE = GHOST, PHANTOM   # alte Namen fuer die Faecher-Renders
 # Etikettfarben (Grund, Explosion, NICO, NICO-Kontur) wie Handzettel + Foto
 GHOST_COLS = {"blau": ("#3E7FD6", "#F2E600", "#F2E600", None), "schwarz": ("#111111", "#E0218A", "#F2E600", None),
@@ -483,7 +485,7 @@ def build_rockets():
         if ("P", key) not in head_imgs:
             img = label_rocket_head("phantom_" + key, 2 * math.pi * PHANTOM["head_r"], PHANTOM["head_l"], PHANTOM_COLS[key], "#FFFFFF", "Phantom", "#C21A8C", "#FFFFFF", "#F2E600")
             head_imgs[("P", key)] = img_mat("phantom_" + key, img, rough=0.3, clear=0.4)
-        return rocket("Phantom_%d" % i, head_mat=head_imgs[("P", key)], motor_mat=motor_s, **PHANTOM)[0]
+        return rocket("Phantom_%d" % i, head_mat=head_imgs[("P", key)], motor_mat=motor_s, fuse_cap=True, **PHANTOM)[0]
     spooks = [ghost(i, k) for i, k in enumerate(SPOOK_COLS)]
     spectres = [phantom(i, k) for i, k in enumerate(SPECTRE_COLS)]
     return spooks, spectres, ghost, phantom
