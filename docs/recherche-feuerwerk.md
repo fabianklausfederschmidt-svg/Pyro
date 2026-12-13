@@ -24,6 +24,20 @@ Nicht belegt [Annahme]: alle Maße (kein Maßstab im Bild), das Tütenende (im F
 
 Blender-Test (13.12.2026): `tools/feuerwerk_test.py` baut W1 „Deamon Drums“ und 6.1 „Phantoms and Ghosts“; gelaufen mit Blender 5.3 auf Fabians PC, Renders in `/mnt/project-files/pyro/feuerwerk-test/`.
 
+## Detail-Anleitungen Abschnitt 10 (13.12.2026)
+
+Vorgehen nach Fabian: Handzettel ansehen → weitere Fotos aus anderen Winkeln suchen → Maße + Aussehen aufschreiben → bei Unsicherheit fragen. Nicht Gesehenes ist in der Anleitung mit ° oder [Annahme] markiert.
+
+Quellen:
+- Handzettel „Feuerwerk KW53 Influencer“ (Fabians PDF, 17 S.), alle Seiten bei 300 dpi gerendert und vergrößert gelesen (Namen, Grammzahlen, Texte).
+- YouTube, FireworksandBalloons, „Wir packen das KOMPLETTE Lidl-Feuerwerk 2026 aus!“ (https://www.youtube.com/watch?v=DzqPXrHa-jE), stumm angesehen, Einzelbilder per Canvas: Maße (Maßstab Kopfbreite ≈ 15 cm, Hand ≈ 8,5 cm), Oberseiten = bedrucktes Abdeckpapier statt offener Röhren, Raketensets in klaren Tüten mit Kopfkarte, CBP-Rückseite, Fantastic-Sky-Rückseite weiß-creme, Leuchtspektakel als Beutel.
+- feuerwerksvitrine.de: https://www.feuerwerksvitrine.de/shop/weco-discovery.html (Rückseite, Klapp-Standfuß, Haupt-/Ersatzanzündung → 10.14), https://www.feuerwerksvitrine.de/shop/weco-flash-bang-lidl.html (→ 10.1), Fantastic Sky img_8831_3 (→ 10.51).
+- pyrolux.de Golden Tiger (https://pyrolux.de/wp-content/uploads/2026/05/nico-golden-tiger-1024x768.jpg) → 10.53.
+- YouTube-Vorschaubilder (nur Bild, kein Video): Lucky No. 7 Nm-_lQWuoFc (echtes Foto, Dreiecks-Prisma bestätigt → 10.52); Golden Tiger tvBIxTwJx8Q (in der Hand, Größe → 10.53); Golden Hero vvPADJZYd1M (Packung Vorjahr → 6.3); weitere Videos SEsSAhbxFAE, uUuQUqripKQ.
+- discounto.de, prospektguru.de, folderfeest.nl: Prospektbilder früherer Jahre (Design-Vergleich).
+
+Funde, die den Handzettel korrigieren: Golden Hero heißt „Golden Brocade“/„Golden Willow“ (nicht „Golden Bomb“); Standing Ovation ohne „BIG“, Aufdruck 487 g; Skyfall 472 g; Trinity of Fire ohne „BLAZE“; Jewels of the Sky: 8 Teile summieren sich zu 253 Schuss (2 × Saphir-Fontäne, 2 × Aquamarin 100, Smaragd 13, Rubin 15, Achat 12, Granat 13).
+
 ## Älterer Stand 06.12.2026 (Presse, ersetzt durch den Handzettel)
 
 Stand: 06.12.2026. Quellen sind Presse- und Prospektberichte, keine Lidl-Originalseiten. Produktfotos habe ich **nicht** angesehen: supermarktcheck.de und lidl.de sind aus dem Cloud-Container gesperrt, Fabians Rechner war nicht verbunden.
