@@ -490,13 +490,13 @@ def build_rockets():
 
 # ---------------------------------------------------------------- Tuete (Folienbeutel) nach Foto
 BAG_L = 90.0            # Laenge in cm (Kopfende x = 0, Ende x = BAG_L) [Annahme, aus Raketenlaenge]
-def bag_w(x):           # Breite: 29 cm bis x = 40, dann gerade verjuengt auf 12 cm
-    return 29.0 if x <= 40 else 29.0 - 17.0 * (x - 40) / (BAG_L - 40)
+def bag_w(x):           # Breite: 29 cm bis x = 15 (Kopfkarte), dann in EINER geraden Linie auf 12 cm
+    return 29.0 if x <= 15 else 29.0 - 17.0 * (x - 15) / (BAG_L - 15)
 def bag_t(x):           # Hoehe Mitte: unter der Kopfkarte flach verschweisst, dann prall
     if x <= 11.5: return 0.3
     if x <= 15: return 0.3 + 7.2 * (x - 11.5) / 3.5
-    if x <= 40: return 7.5
-    return 7.5 - 5.5 * (x - 40) / (BAG_L - 40)
+    # (kein Plateau mehr: Hoehe faellt gerade ab)
+    return 7.5 - 5.5 * (x - 15) / (BAG_L - 15)
 
 def label_bag_film():
     """Bedruckte Oberseite der Tuete, abgewickelt: X = Laenge 0..85, Y = Breite 0..28 (0 = vordere Kante)."""
@@ -547,7 +547,7 @@ def label_bag_alpha():
     """Alpha-Maske der Oberseite: weiss = Druck (deckend), dunkelgrau = klare Folie, Schlieren weiss."""
     W = 28.0
     L = Label("PG_film_alpha", BAG_L, W, "#FFFFFF")
-    L.poly([(14.0, 0), (45.5, 0), (44.5, 28), (14.0, 28)], "#4A4A4A")
+    L.poly([(14.0, 2.5), (45.5, 2.5), (44.5, 25.5), (14.0, 25.5)], "#4A4A4A")   # Rand 2,5 cm bleibt schwarz bedruckt, damit die Kontur gerade durchlaeuft
     import random
     for k, (x0, y0, ln, h) in enumerate([(13, 23, 22, 3.0), (15, 17, 26, 2.4), (13.5, 10, 24, 2.8), (16, 4, 18, 2.2), (24, 20, 14, 1.4)]):
         rnd = random.Random(k + 2)
@@ -662,7 +662,7 @@ def build_pack(ghost, phantom):
     for i, (kind, key) in enumerate(PACK_ORDER):
         d = GHOST if kind == "G" else PHANTOM
         ob = ghost(100 + i, key) if kind == "G" else phantom(100 + i, key)
-        y = 11.5 - i * 23.0 / (n - 1)
+        y = 10.5 - i * 21.0 / (n - 1)
         x_tip = 16.0 + (0.6 * ((i * 7) % 3)) if kind == "G" else 23.5 + 0.5 * ((i * 5) % 3)
         z = d["head_r"] + 0.05 if i % 2 == 0 else 4.25   # gerade Plaetze unten, ungerade (Ghosts) oben
         tot = tot_len(d)

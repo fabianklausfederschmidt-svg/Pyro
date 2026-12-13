@@ -153,7 +153,7 @@ Die Raketen sind im Handzettel ohne Packung abgebildet. Für **6.1 Phantoms and 
 Nach Fabians Packungsfoto (13.12.2026). Aussehen = Foto; alle **Maße in cm sind Annahme** (aus Foto-Verhältnissen geschätzt, kein Maßstab im Bild).
 
 **Packung (Folientüte):**
-- Form: flache Tüte, **L 90**, an der Kopfkarte **29 breit**, ab Mitte (x = 40) gerade **auf 12 verjüngt**; prall gefüllt bis **7,5 hoch**, zum Ende auf 2 flacher. Die ersten 11,5 cm sind flach verschweißt (dort steckt die Kopfkarte). Das Tütenende ist auf dem Foto abgeschnitten [Annahme: gerade verschweißt].
+- Form: flache Tüte, **L 90**, an der Kopfkarte **29 breit**, direkt hinter der Kopfkarte (ab x = 15) in **einer geraden Linie auf 12 verjüngt**, keine Ausbuchtung (Fabian, 13.12.2026); Höhe direkt hinter der Karte **7,5**, ebenso gerade auf 2 am Ende abfallend. Das Sichtfenster lässt rundum einen **2,5 cm breiten schwarzen Rand**, damit die Kontur durchgehend gerade aussieht. Die ersten 11,5 cm sind flach verschweißt (dort steckt die Kopfkarte). Das Tütenende ist auf dem Foto abgeschnitten [Annahme: gerade verschweißt].
 - Folie: **schwarz glänzend** bedruckt (Roughness 0,15, leichter Glanzstreif). **Sichtfenster** x 14 – 45 über den Raketenköpfen: klar, darin weiße, halbtransparente **Geisterschwaden** (Wellenbänder quer).
 - Druck auf der Folie (von Kopfkarte zum Ende): weißes **Geistergesicht** (Sechseck, 2 schwarze Augen, Dreiecksmund) gleich hinter dem Fenster; weißer **Explosionsstern** mit schwarzem Kern; Umriss eines **blauen Geists** (#2E63C9, Linie); ab x = 58 **Magenta-Band** #C61C8C bis zum Ende mit „**Phantoms**“ (Magenta, weiße Kontur) und „**and Ghosts**“ (weiß), dunkler **Kapuzengeist** mit rosa Augen und „CATCH ME“, weißer Stern, **gelber Stern mit großer „11“** (schwarz).
 
@@ -167,7 +167,7 @@ Nach Fabians Packungsfoto (13.12.2026). Aussehen = Foto; alle **Maße in cm sind
   - Farben: Blau #3E7FD6 / gelbe Explosion; Schwarz / Pink #E0218A; Magenta #B3197F / schwarz; Gelb #F2E600 / blau (NICO blau, weiße Kontur).
 - **5 × „Phantom“**: Spitze H **2,2**; langer Kopf Ø **2,6**, L **16,0** direkt bis zur roten Kappe (kein sichtbarer Motor); rote Kappe (Kragen 0,5 + Kegel 2,0), grüne Zündschnur; Stab L **45**. Gesamt ≈ **64**. Grund Blau #3E7FD6 oder Schwarz, weiße Explosion, „Phantom“ Magenta #C21A8C mit weißer Kontur, „NICO“ gelb.
 - **Reihenfolge** quer in der Tüte (wie Foto): Ghost gelb, Ghost schwarz, Phantom blau, Ghost magenta, Phantom schwarz, Ghost blau, Phantom blau, Ghost schwarz, Phantom schwarz, Ghost blau, Phantom blau.
-- Lage: Ghost-Spitzen 16 cm, Phantom-Spitzen 23,5 cm vom Kopfende (leicht versetzt); Köpfe in zwei Lagen (jede zweite Rakete obenauf), Stäbe laufen zum schmalen Ende zusammen.
+- Lage: Ghost-Spitzen 16 cm, Phantom-Spitzen 23,5 cm vom Kopfende (leicht versetzt); quer verteilt auf 21 cm, Köpfe in zwei Lagen (jede zweite Rakete obenauf), Stäbe laufen zum schmalen Ende zusammen.
 - **Platz:** T01 (6 Stück), D02-F3 hochkant (3 Stück).
 
 ### 6.2 NICO „Heroes of Fire“, 27 Teile, 27,99 €
