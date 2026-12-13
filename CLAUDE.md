@@ -17,5 +17,5 @@ Story-Game, das den Feuerwerkseinkauf am 29.12. mit Freunden simuliert.
 ## Arbeitsregeln
 - Sprache: Deutsch.
 - Genauigkeit vor Tempo: Unbelegtes als [Inference]/[Unverified]/[Speculation] kennzeichnen.
-- Nur originales Design (fiktive Läden und Produkte).
+- Nur originales Design (fiktive Läden und Produkte). Ausnahme Feuerwerk: Original-Namen aus dem Lidl-Handzettel (Fabian, 13.12.2026).
 - Spielablauf aus `.claude/agents/pyro-game-dev.md` nicht ohne Rückfrage ändern.

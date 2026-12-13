@@ -1,6 +1,6 @@
 # Blender-Test: zwei Feuerwerksartikel nach docs/blender-produkte-feuerwerk.md
-#   W1  WECKO XXL "Demon Beats" (Batterie, Layout W)
-#   6.1 NIKKO "Spooks & Spectres" (Raketensortiment, 6 Spook + 5 Spectre, Packung = Annahme)
+#   W1  WECO XXL "Deamon Drums" (Batterie, Layout W)
+#   6.1 NICO "Phantoms and Ghosts" (Raketensortiment, 6 Ghost + 5 Phantom, Packung = Annahme)
 # Aufruf:  blender --background --python feuerwerk_test.py -- <ausgabeordner>
 # Reine 3D-Requisiten (Attrappen), keine Funktion.
 
@@ -183,10 +183,10 @@ def qr(L, x, y, s, seed=3):
             elif rnd.random() < 0.5:
                 L.rect(x + c + i * c, y + c + j * c, c, c, "#000000")
 
-def wecko_logo(L, x, y, w):
+def weco_logo(L, x, y, w):
     h = w * 0.42
     L.rect(x, y, w, h, "#0A0A0A")
-    L.text("wecko", x + w / 2, y + h * 0.36, h * 0.55, "#E6007E", F_BLACK, align="CENTER")
+    L.text("weco", x + w / 2, y + h * 0.36, h * 0.55, "#E6007E", F_BLACK, align="CENTER")
     L.text("feuerwerk", x + w / 2, y + h * 0.1, h * 0.2, "#9A9A9A", F_BOLD, align="CENTER")
 
 def siegel(L, cx, cy, r):
@@ -198,9 +198,9 @@ def siegel(L, cx, cy, r):
     # Daumen hoch (vereinfacht)
     L.rect(cx - r * 0.32, cy - r * 0.05, r * 0.18, r * 0.34, "#FFFFFF")
     L.poly([(cx - r * 0.1, cy - r * 0.05), (cx + r * 0.3, cy - r * 0.05), (cx + r * 0.3, cy + r * 0.25), (cx + r * 0.05, cy + r * 0.3), (cx + r * 0.02, cy + r * 0.55), (cx - r * 0.1, cy + r * 0.3)], "#FFFFFF")
-    L.text("von wecko", cx, cy - r * 0.45, r * 0.2, "#FFFFFF", F_BOLD, align="CENTER")
+    L.text("von weco", cx, cy - r * 0.45, r * 0.2, "#FFFFFF", F_BOLD, align="CENTER")
 
-# ================================================================ W1 DEMON BEATS
+# ================================================================ W1 DEAMON DRUMS
 # Maß 28 x 22 x 20 cm (Annahme laut Anleitung). Front = 28 x 20, Seite = 22 x 20, Oben = 28 x 22.
 DB_W, DB_T, DB_H = 28.0, 22.0, 20.0
 
@@ -235,11 +235,11 @@ def label_demon_front():
     L.quad([(6.0, 5.6), (15, 6.8), (15, 8.6), (6.0, 7.4)], "#1FB5A8")
     L.text("XXL-Multi-Effekt-Batterie", 10.2, 6.6, 1.15, "#FFFFFF", F_IMPACT, rot=7.5)
     # Name zweizeilig
-    L.text("DEMON", 15.0, 13.2, 3.6, "#7A0E2A", F_IMPACT, rot=8.0, shear=0.12, outline="#FFFFFF", ow=0.06)
-    L.text("BEATS", 15.6, 9.6, 3.6, "#FFFFFF", F_IMPACT, rot=8.0, shear=0.12, outline="#7A0E2A", ow=0.06)
-    # Siegel + WECKO-Feld rechts oben
+    L.text("DEAMON", 13.6, 13.2, 3.1, "#7A0E2A", F_IMPACT, rot=8.0, shear=0.12, outline="#FFFFFF", ow=0.06)
+    L.text("DRUMS", 14.4, 9.6, 3.3, "#FFFFFF", F_IMPACT, rot=8.0, shear=0.12, outline="#7A0E2A", ow=0.06)
+    # Siegel + WECO-Feld rechts oben
     siegel(L, 24.4, 16.6, 2.6)
-    wecko_logo(L, 22.0, 11.0, 5.4)
+    weco_logo(L, 22.0, 11.0, 5.4)
     # unteres Band: Schusszahl, Kästchen, QR
     L.text("42", 8.0, 1.5, 3.6, "#FFFFFF", F_IMPACT, shear=0.2, outline="#2A0E3A", ow=0.04)
     L.text("SCHUSS", 8.2, 0.5, 0.95, "#FFFFFF", F_IMPACT, shear=0.2)
@@ -271,10 +271,10 @@ def label_demon_back():
     L = Label("DB_back", DB_W, DB_H, "#1A0710")
     flames(L, 0, DB_W, 0, 14, seed=12)
     L.rect(0, 0, DB_W, 5.2, "#2A0E3A")
-    L.text("DEMON BEATS", DB_W / 2, 12.0, 2.6, "#FFFFFF", F_IMPACT, align="CENTER", outline="#7A0E2A")
+    L.text("DEAMON DRUMS", DB_W / 2, 12.0, 2.6, "#FFFFFF", F_IMPACT, align="CENTER", outline="#7A0E2A")
     for i in range(7):
         L.rect(2.0, 9.0 - i * 0.9, 24.0 * (0.6 + 0.4 * ((i * 37) % 10) / 10), 0.35, "#BBBBBB")
-    wecko_logo(L, 2.0, 14.5, 5.4)
+    weco_logo(L, 2.0, 14.5, 5.4)
     return L.render()
 
 def label_demon_top():
@@ -362,9 +362,9 @@ def build_demon_beats():
     mats = {"front": img_mat("DB_front", front), "back": img_mat("DB_back", back),
             "left": img_mat("DB_side", side), "right": img_mat("DB_side_r", side),
             "top": img_mat("DB_top", top, rough=0.35, clear=0.15), "bottom": img_mat("DB_bot", bottom, rough=0.7, clear=0)}
-    return textured_box("W1_DemonBeats", DB_W, DB_T, DB_H, mats)
+    return textured_box("W1_DeamonDrums", DB_W, DB_T, DB_H, mats)
 
-# ================================================================ 6.1 SPOOKS & SPECTRES
+# ================================================================ 6.1 PHANTOMS AND GHOSTS
 def label_rocket_head(name, circ, length, bg, burst, word, word_col, word_outline, nik_col, nik_outline=None):
     """Etikett um den Kopf: Breite = Umfang, Höhe = Kopflänge. Wort senkrecht von unten nach oben."""
     L = Label(name, circ, length, bg)
@@ -372,7 +372,7 @@ def label_rocket_head(name, circ, length, bg, burst, word, word_col, word_outlin
     L.star(cx, cy, length * 0.36, length * 0.17, 12, burst, rot=0.2)
     L.star(cx, cy, length * 0.26, length * 0.12, 9, burst, rot=0.7)
     L.text(word, cx + 0.05 * circ, length * 0.2, circ * 0.36, word_col, F_COMIC, rot=90, outline=word_outline, ow=0.09, valign="CENTER")
-    L.text("NIKKO", cx, length * 0.04, circ * 0.16, nik_col, F_IMPACT, align="CENTER", outline=nik_outline, ow=0.06)
+    L.text("NICO", cx, length * 0.04, circ * 0.16, nik_col, F_IMPACT, align="CENTER", outline=nik_outline, ow=0.06)
     # Rückseite: Warn-Kleintext als graue Linien
     for i in range(5):
         L.rect(circ * (0.12 + i * 0.05), length * 0.15, circ * 0.02, length * 0.6, "#888888")
@@ -467,19 +467,19 @@ def build_rockets():
     motor_s = img_mat("motor_s", label_motor("motor_s", 2 * math.pi * 0.8, 8.0), rough=0.4, clear=0.0)
     spooks, spectres = [], []
     for i, (bg, burst, nik, nik_o) in enumerate(SPOOK_COLS):
-        img = label_rocket_head("spook_%d" % i, 2 * math.pi * SPOOK["head_r"], SPOOK["head_l"], bg, burst, "Spook", "#FFFFFF", "#111111", nik, nik_o)
-        ob, top = rocket("Spook_%d" % i, head_mat=img_mat("spook_%d" % i, img), motor_mat=motor, noz_col="#D0201A", **SPOOK)
+        img = label_rocket_head("spook_%d" % i, 2 * math.pi * SPOOK["head_r"], SPOOK["head_l"], bg, burst, "Ghost", "#FFFFFF", "#111111", nik, nik_o)
+        ob, top = rocket("Ghost_%d" % i, head_mat=img_mat("spook_%d" % i, img), motor_mat=motor, noz_col="#D0201A", **SPOOK)
         spooks.append(ob)
     for i, bg in enumerate(SPECTRE_COLS):
-        img = label_rocket_head("spectre_%d" % i, 2 * math.pi * SPECTRE["head_r"], SPECTRE["head_l"], bg, "#FFFFFF", "Spectre", "#E0218A", "#FFFFFF", "#F2E600")
-        ob, top = rocket("Spectre_%d" % i, head_mat=img_mat("spectre_%d" % i, img), motor_mat=motor_s, noz_col="#D0201A", **SPECTRE)
+        img = label_rocket_head("spectre_%d" % i, 2 * math.pi * SPECTRE["head_r"], SPECTRE["head_l"], bg, "#FFFFFF", "Phantom", "#E0218A", "#FFFFFF", "#F2E600")
+        ob, top = rocket("Phantom_%d" % i, head_mat=img_mat("spectre_%d" % i, img), motor_mat=motor_s, noz_col="#D0201A", **SPECTRE)
         spectres.append(ob)
     return spooks, spectres
 
 def build_tray(n_spook=6, n_spectre=5):
     """Packung = Annahme laut Anleitung: Kartonschale + Schrumpffolie + Kopfkarte."""
     L_len = 73 + 2; W = n_spook * 3.4 / 2 + n_spectre * 2.6 / 2 + 2; H = 2 * 3.4
-    col = bpy.data.collections.new("PKG_SpooksSpectres")
+    col = bpy.data.collections.new("PKG_GhostsPhantoms")
     tray = bpy.data.objects.new("Tray", bpy.data.meshes.new("Tray"))
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -490,10 +490,10 @@ def build_tray(n_spook=6, n_spectre=5):
     col.objects.link(tray)
     # Kopfkarte
     L = Label("SS_header", W, 12, "#0B0B0B")
-    L.rect(0, 9.6, W, 2.4, "#F2E600"); L.text("NIKKO", W - 1.0, 10.1, 1.6, "#111111", F_IMPACT, align="RIGHT")
+    L.rect(0, 9.6, W, 2.4, "#F2E600"); L.text("NICO", W - 1.0, 10.1, 1.6, "#111111", F_IMPACT, align="RIGHT")
     flames(L, 0, W * 0.45, 9.6, 2.4, cols=("#F2B200", "#FFE14D"), n=5, seed=3)
-    L.text("SPOOKS", W / 2, 5.6, 2.6, "#FFFFFF", F_COMIC, align="CENTER", outline="#E0218A", ow=0.07)
-    L.text("& SPECTRES", W / 2, 2.8, 2.0, "#E0218A", F_COMIC, align="CENTER", outline="#FFFFFF", ow=0.07)
+    L.text("PHANTOMS", W / 2, 5.6, 2.6, "#FFFFFF", F_COMIC, align="CENTER", outline="#E0218A", ow=0.07)
+    L.text("AND GHOSTS", W / 2, 2.8, 2.0, "#E0218A", F_COMIC, align="CENTER", outline="#FFFFFF", ow=0.07)
     L.poly([(0.6, 0.5), (5.6, 0.5), (6.6, 1.5), (5.6, 2.5), (0.6, 2.5)], "#F2E600")
     L.text("11 Teile", 1.0, 0.9, 1.1, "#111111", F_BOLD)
     L.circle(W / 2, 10.6, 0.5, "#FFFFFF", 16)            # Eurolochung (angedeutet)
@@ -568,17 +568,17 @@ def hide_all(visible):
         if o.type == "MESH" and o.name != "Boden":
             o.hide_render = o not in visible
 
-# --- 1: Demon Beats im Studio (3/4 von vorn links oben)
+# --- 1: Deamon Drums im Studio (3/4 von vorn links oben)
 db.location = (0, 0, 0); db.rotation_euler.z = math.radians(-28)
 hide_all([db])
 add_cam((-0.42, -0.62, 0.48), (0.0, 0.0, 0.09), 50)
-render("1_demon_beats.png")
+render("1_deamon_drums.png")
 
-# --- 2: Demon Beats von oben schräg (Oberseite mit Röhren + Deckpappe)
+# --- 2: Deamon Drums von oben schräg (Oberseite mit Röhren + Deckpappe)
 add_cam((-0.22, -0.48, 0.78), (0.0, 0.0, 0.1), 50)
-render("2_demon_beats_oben.png")
+render("2_deamon_drums_oben.png")
 
-# --- 3: Raketenset aufgefächert wie im Handzettel (6 Spook vorn, 5 Spectre dahinter)
+# --- 3: Raketenset aufgefächert wie im Handzettel (6 Ghost vorn, 5 Phantom dahinter)
 hide_all(spooks + spectres)
 for i, o in enumerate(spooks):
     a = (i - 2.5) * 4.0
@@ -589,13 +589,13 @@ for i, o in enumerate(spectres):
     o.location = ((i - 2.0) * 0.035, 0.03, 0.0)
     o.rotation_euler = (0, math.radians(a), 0)
 add_cam((0.0, -1.55, 0.55), (0.0, 0.0, 0.52), 50)
-render("3_spooks_spectres_set.png")
+render("3_phantoms_ghosts_set.png")
 
 # --- 4: Nahaufnahme Köpfe
 add_cam((0.05, -0.55, 0.72), (0.0, 0.0, 0.66), 50)
-render("4_spooks_koepfe.png")
+render("4_ghosts_koepfe.png")
 
-# --- 5: Set in der Packung (Annahme) + Demon Beats daneben, wie es im Regal liegt
+# --- 5: Set in der Packung (Annahme) + Deamon Drums daneben, wie es im Regal liegt
 col, tray, head, foil, W, L_len, H = build_tray()
 MAIN.collection.children.link(col)
 pk = []
