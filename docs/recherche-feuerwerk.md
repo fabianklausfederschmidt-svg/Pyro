@@ -38,6 +38,8 @@ Quellen:
 
 Video-Nachschau 13.12.2026 (stumm, Bilder alle 6 s + Einzelbilder): Phantoms and Ghosts bei 288–299 s (klare Tüte, unten pinkes Band); World Champion bei 197–212 s (lange klare Tüte, Kopfkarte „WORLD CHAMPION – Innovatives-Familien-Sortiment“, Schwarz-Rot-Gold-Band mit WECO-Siegel); Snap & Sparkle bei 304–312 s (klare Tüte, blaue Kopfkarte); Super Sonic dort nicht gefunden; stattdessen Fabians Video https://www.youtube.com/watch?v=cYHVOk-T8j0 („SUPER SONIC von Lidl“, erste 40 s, stumm): klare Tüte, Kopfkarte „SUPER SONIC – 220 Einzelteile – Mega-Familien-Sortiment“.
 
+Nachmessung World Champion 14.12.2026 (gleiches Auspack-Video, stumm, Einzelbilder 198,5 s quer gehalten und 204–205,5 s senkrecht vor der Kamera): Tüte quer ≈ 2,3 × Schulterbreite des Auspackers → ≈ 110 cm lang; Kopfkarte ≈ 2,1 × Kopfbreite → ≈ 33–34 cm breit; Tüte darunter kaum schmaler; Deutschland-Band ≈ 15 cm hoch, Siegel Ø ≈ 16 cm. Alle Werte Annahme ±15 % (Maßstab Körpermaße, Perspektive grob ausgeglichen). Anlass: Fabian fand die Tüte im Render zu klein (Beipack ragte heraus).
+
 Funde, die den Handzettel korrigieren: Golden Hero heißt „Golden Brocade“/„Golden Willow“ (nicht „Golden Bomb“); Standing Ovation ohne „BIG“, Aufdruck 487 g; Skyfall 472 g; Trinity of Fire ohne „BLAZE“; Jewels of the Sky: 8 Teile summieren sich zu 253 Schuss (2 × Saphir-Fontäne, 2 × Aquamarin 100, Smaragd 13, Rubin 15, Achat 12, Granat 13).
 
 ## Älterer Stand 06.12.2026 (Presse, ersetzt durch den Handzettel)
