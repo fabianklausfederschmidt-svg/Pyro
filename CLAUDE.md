@@ -11,6 +11,7 @@ Story-Game, das den Feuerwerkseinkauf am 29.12. mit Freunden simuliert.
 - Regalplan (welche Abteilung steht wo, verbindlich): `docs/regalplan.md`
 - Blender-Produkte je Abteilung: `docs/blender-produkte-*.md` (obst-gemuese, brot, konserven, grundnahrung, fruehstueck, kuehlung, fleisch-wurst, tiefkuehl, getraenke, suesses-snacks, drogerie, haushalt, feuerwerk, aktion; Quellen in `docs/recherche-*.md`)
 - Zweiter Markt „PREISNORD“ (Vorbild Aldi Nord), Bauplan in 3 Teilen: `docs/blender-nord-1-aussen.md`, `docs/blender-nord-2-einrichtung.md` (Anordnung verbindlich), `docs/blender-nord-3-produkte.md`, Realismus-Nachtrag nach Produktfotos `docs/blender-nord-4-produkte-realistisch.md` (Recherche: `docs/recherche-aldi-nord.md`)
+- Begehbar machen in Godot (Klick-Anleitung: Blender-Export, First-Person, Licht backen): `docs/godot-begehbar.md` (Quellen: `docs/recherche-godot-export.md`)
 - Coding-Agent: `.claude/agents/pyro-game-dev.md`
 - Engine/Tech-Stack: **noch offen** (wird mit Fabian festgelegt, dann hier eintragen)
 
