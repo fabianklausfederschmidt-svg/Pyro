@@ -1,5 +1,49 @@
 # Recherche: Feuerwerk bei Lidl (Grundlage für docs/blender-produkte-feuerwerk.md)
 
+## Stand 13.12.2026: Lidl-Handzettel Silvester 2026/27 (maßgebend)
+
+Quelle: „Handzettel Feuerwerk_KW53_Influencer.pdf“ (von Fabian ins Projekt gelegt, `/mnt/project-files/`), 17 Seiten, Kalenderwoche 53/2026, 64 beworbene Artikel. Alle 17 Seiten habe ich als Bild gerendert und angesehen (Seiten in Hälften mit 170 dpi, Einzelheiten vergrößert).
+
+Was die Seiten belegen:
+- Hersteller: WECO, NICO und neu „ALBERT FEUERWERK“ (Linie „Mehr Neon“, 80er-Neon-Motive, geschlossener Deckel).
+- 13.12.2026: Fabian will die **Original-Namen** (Marken und Produkte wie im Handzettel). Die Nachmache-Namen (WECKO, NIKKO, ELBERT, „Demon Beats“, „Spooks & Spectres“ …) sind ersetzt.
+- Je Artikel: Name, Art (Batterie, Verbund, Fächer, Raketen, Sortiment, Jugend), Schuss-/Teilezahl, Effekthöhe, Brenndauer, Kaliber, Netto-Explosivmasse, Preis oder „Preis folgt“, Hinweise „Neu“, „nur regional“ (25 Artikel), „**“ = ab 18 (F2), „K“ = ab 12 (F1). Diese Werte stehen in der Anleitung unverändert.
+- Packungsbild: Farben, Motive, Schriftzüge, Anordnung (Kopfband, Siegel, Unterband, Röhren oben, Deckpappe) wie auf den Produktfotos.
+
+Nicht belegt [Annahme]:
+- Alle Maße in cm: aus Seitenverhältnis im Foto + Kaliber/Schusszahl geschätzt (Methode in Abschnitt 1.1 der Anleitung).
+- Rückseiten, Böden und nicht sichtbare Seiten; Verpackung der Raketensets (Handzettel zeigt nur die Raketen, keine Packung).
+- Lage im Regal: nach Grundriss V4 und Regalplan V4 festgelegt, nicht aus dem Handzettel.
+- Ob die „nur regional“-Artikel in der Spiel-Filiale stehen: alle aufgenommen.
+
+## Packungsfoto „Phantoms and Ghosts“ (13.12.2026)
+
+Quelle: Foto der echten NICO-Packung, von Fabian im Projekt-Thread geschickt (Upload 13.12.2026). Belegt durch das Foto: schwarze, glänzende Folientüte mit Sichtfenster über den Raketenköpfen (weiße Geisterschwaden), Kopfkarte am Kopfende (Magenta-Band, „Phantoms“/„and Ghosts“, „11 Sound-Raketen“, gelber Streifen „11-teiliges Raketensortiment“, NICO-Logo, Kapuzengeist „CATCH ME“, QR-Code), Magenta-Band am Tütenende mit großer „11“ im gelben Stern, alle Raketen mit der Spitze zur Kopfkarte, rote Kappen mit grüner Zündschnur, Ghost = dicker kurzer Kopf + dünner schwarzer Motor, Phantom = langer Kopf ohne sichtbaren Motor, Reihenfolge der Farben.
+
+Nicht belegt [Annahme]: alle Maße (kein Maßstab im Bild), das Tütenende (im Foto abgeschnitten), die Rückseite, Kleingedrucktes.
+
+Blender-Test (13.12.2026): `tools/feuerwerk_test.py` baut W1 „Deamon Drums“ und 6.1 „Phantoms and Ghosts“; gelaufen mit Blender 5.3 auf Fabians PC, Renders in `/mnt/project-files/pyro/feuerwerk-test/`.
+
+## Detail-Anleitungen Abschnitt 10 (13.12.2026)
+
+Vorgehen nach Fabian: Handzettel ansehen → weitere Fotos aus anderen Winkeln suchen → Maße + Aussehen aufschreiben → bei Unsicherheit fragen. Nicht Gesehenes ist in der Anleitung mit ° oder [Annahme] markiert.
+
+Quellen:
+- Handzettel „Feuerwerk KW53 Influencer“ (Fabians PDF, 17 S.), alle Seiten bei 300 dpi gerendert und vergrößert gelesen (Namen, Grammzahlen, Texte).
+- YouTube, FireworksandBalloons, „Wir packen das KOMPLETTE Lidl-Feuerwerk 2026 aus!“ (https://www.youtube.com/watch?v=DzqPXrHa-jE), stumm angesehen, Einzelbilder per Canvas: Maße (Maßstab Kopfbreite ≈ 15 cm, Hand ≈ 8,5 cm), Oberseiten = bedrucktes Abdeckpapier statt offener Röhren, Raketensets in klaren Tüten mit Kopfkarte, CBP-Rückseite, Fantastic-Sky-Rückseite weiß-creme, Leuchtspektakel als Beutel.
+- feuerwerksvitrine.de: https://www.feuerwerksvitrine.de/shop/weco-discovery.html (Rückseite, Klapp-Standfuß, Haupt-/Ersatzanzündung → 10.14), https://www.feuerwerksvitrine.de/shop/weco-flash-bang-lidl.html (→ 10.1), Fantastic Sky img_8831_3 (→ 10.51).
+- pyrolux.de Golden Tiger (https://pyrolux.de/wp-content/uploads/2026/05/nico-golden-tiger-1024x768.jpg) → 10.53.
+- YouTube-Vorschaubilder (nur Bild, kein Video): Lucky No. 7 Nm-_lQWuoFc (echtes Foto, Dreiecks-Prisma bestätigt → 10.52); Golden Tiger tvBIxTwJx8Q (in der Hand, Größe → 10.53); Golden Hero vvPADJZYd1M (Packung Vorjahr → 6.3); weitere Videos SEsSAhbxFAE, uUuQUqripKQ.
+- discounto.de, prospektguru.de, folderfeest.nl: Prospektbilder früherer Jahre (Design-Vergleich).
+
+Video-Nachschau 13.12.2026 (stumm, Bilder alle 6 s + Einzelbilder): Phantoms and Ghosts bei 288–299 s (klare Tüte, unten pinkes Band); World Champion bei 197–212 s (lange klare Tüte, Kopfkarte „WORLD CHAMPION – Innovatives-Familien-Sortiment“, Schwarz-Rot-Gold-Band mit WECO-Siegel); Snap & Sparkle bei 304–312 s (klare Tüte, blaue Kopfkarte); Super Sonic dort nicht gefunden; stattdessen Fabians Video https://www.youtube.com/watch?v=cYHVOk-T8j0 („SUPER SONIC von Lidl“, erste 40 s, stumm): klare Tüte, Kopfkarte „SUPER SONIC – 220 Einzelteile – Mega-Familien-Sortiment“.
+
+Nachmessung World Champion 14.12.2026 (gleiches Auspack-Video, stumm, Einzelbilder 198,5 s quer gehalten und 204–205,5 s senkrecht vor der Kamera): Tüte quer ≈ 2,3 × Schulterbreite des Auspackers → ≈ 110 cm lang; Kopfkarte ≈ 2,1 × Kopfbreite → ≈ 33–34 cm breit; Tüte darunter kaum schmaler; Deutschland-Band ≈ 15 cm hoch, Siegel Ø ≈ 16 cm. Alle Werte Annahme ±15 % (Maßstab Körpermaße, Perspektive grob ausgeglichen). Anlass: Fabian fand die Tüte im Render zu klein (Beipack ragte heraus).
+
+Funde, die den Handzettel korrigieren: Golden Hero heißt „Golden Brocade“/„Golden Willow“ (nicht „Golden Bomb“); Standing Ovation ohne „BIG“, Aufdruck 487 g; Skyfall 472 g; Trinity of Fire ohne „BLAZE“; Jewels of the Sky: 8 Teile summieren sich zu 253 Schuss (2 × Saphir-Fontäne, 2 × Aquamarin 100, Smaragd 13, Rubin 15, Achat 12, Granat 13).
+
+## Älterer Stand 06.12.2026 (Presse, ersetzt durch den Handzettel)
+
 Stand: 06.12.2026. Quellen sind Presse- und Prospektberichte, keine Lidl-Originalseiten. Produktfotos habe ich **nicht** angesehen: supermarktcheck.de und lidl.de sind aus dem Cloud-Container gesperrt, Fabians Rechner war nicht verbunden.
 
 Belegt (Silvester 2025/26, laut Quellen 1–4):
